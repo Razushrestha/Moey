@@ -26,4 +26,6 @@ export { Settings, SETTINGS_KEY } from "./settings";
 export type { Settings as SettingsDoc } from "./settings";
 export { Admin, ADMIN_ROLES } from "./admin";
 export type { Admin as AdminDoc, AdminRole } from "./admin";
+export { VerificationToken } from "./verification-token";
+export { AuthAccount } from "./auth-account";
 export type { LocalizedString } from "./shared";

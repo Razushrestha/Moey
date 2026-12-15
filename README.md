@@ -114,7 +114,23 @@ Bank transfers show the association's account details from the Settings
 document. Until those details exist, the page says so and offers no form.
 When they exist, the donor can register a **pending** pledge and receives a
 `MOEY-…` reference to put on the transfer. It becomes `paid` only after a
-person confirms the money arrived (Phase 6). No receipt is sent for a pledge.
+person confirms the money arrived in the admin (Dons → Marquer comme reçu).
+No receipt is sent for a pledge.
+
+## Admin (Phase 6)
+
+`/admin` is a French back office, not part of the public locale URLs.
+Sign-in is an Auth.js magic link (`next-auth` v5, Resend). Only addresses
+in the `Admin` collection can receive a link. `ADMIN_SEED_EMAILS` is inserted
+as owners on the first sign-in attempt.
+
+Set `AUTH_SECRET` and `MONGODB_URI`. With `RESEND_API_KEY` and `EMAIL_FROM`,
+the link is emailed. Without them, the link is printed in the server log
+(development only — do not run production that way).
+
+Editors can update elephants, campaigns, news, contact details and bank
+details, and confirm a pending bank transfer. Owners can also add editors.
+Public pages refresh from those edits (`revalidateTag`).
 
 Receipts are emailed from the webhook via **Resend** (`RESEND_API_KEY` +
 `EMAIL_FROM`); without them the payment is still recorded and a warning is

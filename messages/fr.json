@@ -459,5 +459,63 @@
     "successBody": "Votre don sera marqué comme reçu uniquement lorsque le virement apparaîtra sur le compte de l'association. Ce formulaire n'est pas un paiement.",
     "unavailable": "L'enregistrement des virements n'est pas encore activé sur ce site. Vous pouvez tout de même effectuer le virement avec les coordonnées ci-dessus.",
     "error": "Une erreur est survenue. Veuillez réessayer."
+  },
+  "Admin": {
+    "title": "Administration",
+    "nav": {
+      "home": "Tableau de bord",
+      "elephants": "Éléphants",
+      "campaigns": "Campagnes",
+      "news": "Actualités",
+      "donations": "Dons",
+      "settings": "Réglages",
+      "team": "Équipe",
+      "signOut": "Se déconnecter",
+      "viewSite": "Voir le site"
+    },
+    "login": {
+      "title": "Connexion",
+      "intro": "Un lien de connexion est envoyé uniquement aux adresses autorisées.",
+      "email": "Adresse e-mail",
+      "submit": "Recevoir le lien",
+      "sending": "Envoi…",
+      "sent": "Si cette adresse est autorisée, un lien vient d'être envoyé. Sans service d'e-mail configuré, le lien est écrit dans le journal du serveur.",
+      "denied": "Cette adresse n'est pas autorisée.",
+      "invalid": "Indiquez une adresse e-mail valide.",
+      "unavailable": "La connexion n'est pas disponible : la base de données ou AUTH_SECRET manque.",
+      "error": "Le lien n'a pas pu être envoyé. Réessayez."
+    },
+    "dashboard": {
+      "intro": "Contenus, dons et réglages du site."
+    },
+    "common": {
+      "new": "Nouveau",
+      "save": "Enregistrer",
+      "saved": "Enregistré.",
+      "slug": "Identifiant (URL)",
+      "name": "Nom",
+      "published": "Publié",
+      "storyFr": "Histoire (français)",
+      "storyEn": "Histoire (anglais)",
+      "needsFr": "Besoins (français)",
+      "needsEn": "Besoins (anglais)",
+      "video": "URL de la vidéo",
+      "order": "Ordre d'affichage",
+      "titleFr": "Titre (français)",
+      "titleEn": "Titre (anglais)",
+      "bodyFr": "Texte (français)",
+      "bodyEn": "Texte (anglais)",
+      "excerptFr": "Accroche (français)",
+      "excerptEn": "Accroche (anglais)",
+      "goal": "Objectif (centimes, 0 = à confirmer)",
+      "offline": "Montant hors site déjà reçu (centimes CHF)",
+      "status": "Statut",
+      "empty": "Rien pour le moment.",
+      "invalid": "Vérifiez les champs indiqués.",
+      "confirm": "Marquer comme reçu",
+      "confirmed": "Virement marqué comme reçu.",
+      "slugLocked": "L'identifiant d'URL ne change pas après la création.",
+      "currency": "Monnaie"
+    }
   }
 }
