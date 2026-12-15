@@ -85,6 +85,14 @@ every placeholder._
   team), Visit (sanctuary for visitors), Volunteer, News article covers.
 
 ## Migration (Phase 8)
+Redirects from the 15 December 2026 sitemap are in `src/lib/redirects.ts`
+and `docs/REDIRECTS.md`. The launch order is `docs/LAUNCH.md`.
 - [ ] **Existing recurring donations on WordPress.com** — inventory + move
-  plan before cancelling anything (spec §12).
+  plan before cancelling anything (spec §12). The site cannot see these.
 - [ ] **Email subscriber list export** from WordPress.com.
+- [ ] **WordPress WXR export** — run `scripts/import-wordpress.mjs` so news
+  posts exist before the old site is removed. Image files stay on
+  WordPress until they are uploaded to Cloudinary.
+- [ ] **Redirect targets without a matching page** (photos, sponsors, press,
+  search, individual action pages) currently land on the closest page.
+  Confirm or change them in `src/lib/redirects.ts`.

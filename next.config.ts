@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 import { analyticsOrigin, contentSecurityPolicy } from "./src/lib/security/csp";
+import { datedPostFallback, legacyRedirects } from "./src/lib/redirects";
 
 const withNextIntl = createNextIntlPlugin();
 
@@ -26,6 +27,12 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
+  },
+  async redirects() {
+    return [
+      ...legacyRedirects.map((item) => ({ ...item, permanent: true })),
+      { ...datedPostFallback, permanent: true },
+    ];
   },
   turbopack: {
     rules: {

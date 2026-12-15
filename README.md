@@ -176,7 +176,16 @@ Receipts are emailed from the webhook via **Resend** (`RESEND_API_KEY` +
 logged instead. The receipt wording — and any tax-deductibility statement —
 is TODO(client) and deliberately absent until supplied.
 
-## Deployment & backups
+## Deployment, redirects, launch
 
-Full deployment guide, launch checklist, redirects and the backup/restore
-procedure are written in Phase 8 (`docs/LAUNCH.md`, `docs/REDIRECTS.md`).
+`docs/LAUNCH.md` is the cutover checklist. WordPress.com stays online until
+recurring donations and newsletter subscribers have been exported.
+`docs/REDIRECTS.md` is the map from the current site (crawled 15 December
+2026). Old posts are imported only from a WordPress export:
+
+```bash
+node scripts/import-wordpress.mjs export.xml
+node scripts/import-wordpress.mjs export.xml --apply
+```
+
+Database dump and restore commands are in Backups and restore above.
