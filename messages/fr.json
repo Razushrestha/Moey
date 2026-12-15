@@ -364,9 +364,11 @@
     "majorGiftsTitle": "Ce que votre don rend possible",
     "otherWays": {
       "title": "Autres façons de donner",
-      "paypal": "les dons par PayPal arrivent bientôt.",
+      "paypal": "PayPal est proposé dans le formulaire ci-dessus, pour un don unique ou mensuel.",
       "bankTitle": "Virement bancaire",
-      "bank": "les coordonnées bancaires seront publiées ici prochainement."
+      "bankPending": "Les coordonnées bancaires seront publiées ici dès que l'association les aura fournies. Aucun virement n'est possible avant cela.",
+      "accountHolder": "Titulaire",
+      "bankName": "Banque"
     }
   },
   "DonateForm": {
@@ -397,7 +399,8 @@
     "submit": "Faire un don",
     "submitAmount": "Donner {amount}",
     "submitting": "Redirection vers le paiement…",
-    "secureNote": "Paiement sécurisé par Stripe. Vos données bancaires ne passent jamais par notre site.",
+    "secureNote": "Paiement sécurisé par Stripe ou PayPal. Vos données bancaires ne passent jamais par notre site.",
+    "paypalSubmit": "Payer avec PayPal",
     "cancelled": "Votre paiement a été annulé — aucun montant n'a été prélevé.",
     "unavailable": {
       "title": "Les paiements en ligne ne sont pas encore activés",
@@ -429,6 +432,11 @@
       "body": "Si vous venez de finaliser un don, merci ! En cas de question, contactez-nous via la page Contact.",
       "bodyUnknownSession": "Nous n'avons pas pu vérifier cette session de paiement. En cas de question ou de doute, contactez-nous via la page Contact."
     },
+    "paypal": {
+      "acceptedTitle": "PayPal a accepté votre paiement",
+      "acceptedBody": "La confirmation définitive et le reçu par e-mail partent dès que notre serveur enregistre l'avis de PayPal. Si vous avez annulé, aucun montant n'est prélevé.",
+      "incompleteBody": "PayPal n'a pas confirmé le paiement. Aucun montant n'a été prélevé si vous avez annulé."
+    },
     "backHome": "Retour à l'accueil",
     "seeElephants": "Voir nos éléphants"
   },
@@ -441,5 +449,15 @@
     "frequencyMonthly": "don mensuel",
     "closing": "Cet e-mail confirme la réception de votre paiement. Pour toute question, écrivez-nous via la page contact de notre site.",
     "signature": "L'équipe de l'Association Moey"
+  },
+  "BankPledge": {
+    "amount": "Montant du virement",
+    "presetsHint": "Vous pouvez aussi choisir un des montants proposés :",
+    "submit": "J'envoie ce virement",
+    "submitting": "Enregistrement…",
+    "successTitle": "Merci. Utilisez cette référence dans le motif du virement.",
+    "successBody": "Votre don sera marqué comme reçu uniquement lorsque le virement apparaîtra sur le compte de l'association. Ce formulaire n'est pas un paiement.",
+    "unavailable": "L'enregistrement des virements n'est pas encore activé sur ce site. Vous pouvez tout de même effectuer le virement avec les coordonnées ci-dessus.",
+    "error": "Une erreur est survenue. Veuillez réessayer."
   }
 }

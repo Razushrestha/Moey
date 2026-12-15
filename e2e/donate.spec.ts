@@ -97,6 +97,29 @@ test.describe("donate page (fr)", () => {
     ).toBeVisible();
   });
 
+  test("offers PayPal and says bank details are not published yet", async ({
+    page,
+  }) => {
+    await page.goto("/fr/donate");
+    await expect(
+      page.getByRole("button", { name: "Payer avec PayPal" }),
+    ).toBeVisible();
+    await expect(page.getByText(/Aucun virement n'est possible/)).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "J'envoie ce virement" }),
+    ).toHaveCount(0);
+  });
+
+  test("PayPal answers honestly when it is not configured", async ({ page }) => {
+    await page.goto("/fr/donate");
+    await page.getByLabel("Votre nom").fill("Jean Dupont");
+    await page.getByLabel("Votre adresse e-mail").fill("jean@example.org");
+    await page.getByRole("button", { name: "Payer avec PayPal" }).click();
+    await expect(
+      page.getByText("Les paiements en ligne ne sont pas encore activés"),
+    ).toBeVisible();
+  });
+
   test("shows the cancelled note after a cancelled checkout", async ({
     page,
   }) => {
@@ -126,6 +149,16 @@ test.describe("thank-you page", () => {
     await expect(
       page.getByRole("link", { name: "Voir nos éléphants" }),
     ).toBeVisible();
+  });
+
+  test("PayPal return does not claim the gift is recorded yet", async ({
+    page,
+  }) => {
+    await page.goto("/fr/thank-you?paypal=accepted");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "PayPal a accepté votre paiement",
+    );
+    await expect(page.getByText(/reçu par e-mail/)).toBeVisible();
   });
 
   test("renders in English", async ({ page }) => {

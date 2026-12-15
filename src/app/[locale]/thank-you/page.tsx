@@ -37,10 +37,10 @@ export default async function ThankYouPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ session_id?: string }>;
+  searchParams: Promise<{ session_id?: string; paypal?: string }>;
 }) {
   const { locale } = await params;
-  const { session_id: sessionId } = await searchParams;
+  const { session_id: sessionId, paypal } = await searchParams;
 
   let summary: SessionSummary | null = null;
   if (sessionId && process.env.STRIPE_SECRET_KEY) {
@@ -61,15 +61,23 @@ export default async function ThankYouPage({
     }
   }
 
-  return <ThankYouView summary={summary} hadSessionId={Boolean(sessionId)} />;
+  return (
+    <ThankYouView
+      summary={summary}
+      hadSessionId={Boolean(sessionId)}
+      paypal={paypal ?? null}
+    />
+  );
 }
 
 function ThankYouView({
   summary,
   hadSessionId,
+  paypal,
 }: {
   summary: SessionSummary | null;
   hadSessionId: boolean;
+  paypal: string | null;
 }) {
   const t = useTranslations("ThankYouPage");
 
@@ -90,6 +98,28 @@ function ThankYouView({
               <p className="leading-relaxed text-ink-700">{t("paid.monthlyNote")}</p>
             )}
             <p className="leading-relaxed text-ink-700">{t("paid.emailNote")}</p>
+          </>
+        ) : paypal === "accepted" ? (
+          <>
+            <h1 id="thankyou-title" className="font-serif text-4xl text-ink-900 sm:text-5xl">
+              {t("paypal.acceptedTitle")}
+            </h1>
+            <p className="leading-relaxed text-ink-700">{t("paypal.acceptedBody")}</p>
+          </>
+        ) : paypal === "incomplete" || paypal === "unknown" ? (
+          <>
+            <h1 id="thankyou-title" className="font-serif text-4xl text-ink-900 sm:text-5xl">
+              {t("notPaid.title")}
+            </h1>
+            <p className="leading-relaxed text-ink-700">{t("paypal.incompleteBody")}</p>
+            <p>
+              <Link
+                href="/donate"
+                className="inline-flex h-12 items-center justify-center rounded-full bg-donate-600 px-8 font-semibold text-white transition-colors hover:bg-donate-700"
+              >
+                {t("notPaid.retry")}
+              </Link>
+            </p>
           </>
         ) : summary && !summary.paid ? (
           <>

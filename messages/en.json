@@ -364,9 +364,11 @@
     "majorGiftsTitle": "What your gift makes possible",
     "otherWays": {
       "title": "Other ways to give",
-      "paypal": "donations via PayPal are coming soon.",
+      "paypal": "PayPal is offered in the form above, for a one-off or monthly gift.",
       "bankTitle": "Bank transfer",
-      "bank": "the bank details will be published here soon."
+      "bankPending": "Bank details will be published here once the association provides them. No transfer is possible before that.",
+      "accountHolder": "Account holder",
+      "bankName": "Bank"
     }
   },
   "DonateForm": {
@@ -397,7 +399,8 @@
     "submit": "Donate",
     "submitAmount": "Give {amount}",
     "submitting": "Redirecting to payment…",
-    "secureNote": "Secure payment by Stripe. Your card details never pass through our site.",
+    "secureNote": "Secure payment by Stripe or PayPal. Your card details never pass through our site.",
+    "paypalSubmit": "Pay with PayPal",
     "cancelled": "Your payment was cancelled — no amount was charged.",
     "unavailable": {
       "title": "Online payments are not enabled yet",
@@ -429,6 +432,11 @@
       "body": "If you have just completed a donation, thank you! For any question, contact us via the Contact page.",
       "bodyUnknownSession": "We could not verify this payment session. If in doubt, contact us via the Contact page."
     },
+    "paypal": {
+      "acceptedTitle": "PayPal accepted your payment",
+      "acceptedBody": "The final confirmation and the email receipt are sent once our server records PayPal's notice. If you cancelled, nothing was charged.",
+      "incompleteBody": "PayPal did not confirm the payment. Nothing was charged if you cancelled."
+    },
     "backHome": "Back to the homepage",
     "seeElephants": "Meet our elephants"
   },
@@ -441,5 +449,15 @@
     "frequencyMonthly": "monthly donation",
     "closing": "This email confirms the receipt of your payment. For any question, write to us via the contact page on our site.",
     "signature": "The Association Moey team"
+  },
+  "BankPledge": {
+    "amount": "Transfer amount",
+    "presetsHint": "You can also pick one of the suggested amounts:",
+    "submit": "I am sending this transfer",
+    "submitting": "Saving…",
+    "successTitle": "Thank you. Use this reference in the transfer message.",
+    "successBody": "Your gift is marked as received only when the transfer shows on the association's account. This form is not a payment.",
+    "unavailable": "Recording transfers is not enabled on this site yet. You can still send the transfer using the details above.",
+    "error": "Something went wrong. Please try again."
   }
 }

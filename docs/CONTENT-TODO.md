@@ -56,7 +56,8 @@ every placeholder._
   account exists, confirm its settlement currency is CHF and implement
   balance-transaction-based conversion (see `src/lib/donations/webhook.ts`).
 - [ ] **Bank transfer details** — account holder, IBAN, BIC, bank name,
-  reference note (FR/EN).
+  reference note (FR/EN). Until the Settings document has an IBAN, `/donate`
+  shows an honest placeholder and no pledge form.
 
 ## Contact & legal
 - [ ] **Contact details** — email, WhatsApp number, postal address (FR/EN).

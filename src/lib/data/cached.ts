@@ -1,5 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
 import {
+  fetchBankDetails,
   fetchCampaignBySlug,
   fetchCampaigns,
   fetchContactSettings,
@@ -11,6 +12,7 @@ import {
 } from "./queries";
 import type {
   CampaignView,
+  BankDetailsView,
   ContactSettingsView,
   DonationSettingsView,
   ElephantView,
@@ -70,6 +72,13 @@ export async function getContactSettings(): Promise<ContactSettingsView> {
   cacheLife("hours");
   cacheTag("settings");
   return fetchContactSettings();
+}
+
+export async function getBankDetails(): Promise<BankDetailsView> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("settings");
+  return fetchBankDetails();
 }
 
 export async function getDonationSettings(): Promise<DonationSettingsView> {

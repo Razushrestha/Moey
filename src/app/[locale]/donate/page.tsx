@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import { getDonationSettings } from "@/lib/data/cached";
-import type { DonationSettingsView } from "@/lib/data/types";
+import { getBankDetails, getDonationSettings } from "@/lib/data/cached";
+import type { BankDetailsView, DonationSettingsView } from "@/lib/data/types";
+import { BankPledgeForm } from "@/components/forms/bank-pledge-form";
 import { MAJOR_GIFT_DEFAULTS } from "@/lib/donations/config";
 import { formatMoney } from "@/lib/money";
 import { Section } from "@/components/ui/section";
@@ -20,8 +21,11 @@ export async function generateMetadata({
 }
 
 export default async function DonatePage() {
-  const settings = await getDonationSettings();
-  return <DonateView settings={settings} />;
+  const [settings, bank] = await Promise.all([
+    getDonationSettings(),
+    getBankDetails(),
+  ]);
+  return <DonateView settings={settings} bank={bank} />;
 }
 
 /** Placeholder shown while the client form hydrates (it reads the URL). */
@@ -34,10 +38,17 @@ function DonateFormSkeleton() {
   );
 }
 
-function DonateView({ settings }: { settings: DonationSettingsView }) {
+function DonateView({
+  settings,
+  bank,
+}: {
+  settings: DonationSettingsView;
+  bank: BankDetailsView;
+}) {
   const t = useTranslations("DonatePage");
   const tAmounts = useTranslations("Home.amounts");
-  const locale = useLocale();
+  const locale = useLocale() as "fr" | "en";
+  const bankReady = Boolean(bank.iban);
 
   return (
     <>
@@ -91,17 +102,56 @@ function DonateView({ settings }: { settings: DonationSettingsView }) {
           <h2 id="other-ways-title" className="font-serif text-2xl text-ink-900">
             {t("otherWays.title")}
           </h2>
-          <div className="mt-4 flex flex-col gap-4">
-            <p className="leading-relaxed text-ink-700">
-              <span className="font-semibold text-ink-900">PayPal — </span>
-              {t("otherWays.paypal")}
-            </p>
-            <p className="leading-relaxed text-ink-700">
-              <span className="font-semibold text-ink-900">
-                {t("otherWays.bankTitle")} —{" "}
-              </span>
-              {t("otherWays.bank")}
-            </p>
+          <div className="mt-4 flex flex-col gap-6">
+            <p className="leading-relaxed text-ink-700">{t("otherWays.paypal")}</p>
+            <div>
+              <h3 className="font-semibold text-ink-900">
+                {t("otherWays.bankTitle")}
+              </h3>
+              {bankReady ? (
+                <>
+                  <dl className="mt-3 grid gap-2 text-ink-700">
+                    <div>
+                      <dt className="inline font-medium text-ink-900">
+                        {t("otherWays.accountHolder")}:{" "}
+                      </dt>
+                      <dd className="inline">{bank.accountHolder}</dd>
+                    </div>
+                    <div>
+                      <dt className="inline font-medium text-ink-900">IBAN: </dt>
+                      <dd className="inline font-mono">{bank.iban}</dd>
+                    </div>
+                    {bank.bic && (
+                      <div>
+                        <dt className="inline font-medium text-ink-900">BIC: </dt>
+                        <dd className="inline font-mono">{bank.bic}</dd>
+                      </div>
+                    )}
+                    {bank.bankName && (
+                      <div>
+                        <dt className="inline font-medium text-ink-900">
+                          {t("otherWays.bankName")}:{" "}
+                        </dt>
+                        <dd className="inline">{bank.bankName}</dd>
+                      </div>
+                    )}
+                  </dl>
+                  {bank.note[locale] && (
+                    <p className="mt-3 leading-relaxed text-ink-700">
+                      {bank.note[locale]}
+                    </p>
+                  )}
+                  <BankPledgeForm
+                    onceAmounts={settings.onceAmounts}
+                    customMinimumMinor={settings.customMinimumMinor}
+                  />
+                </>
+              ) : (
+                <p className="mt-2 leading-relaxed text-ink-700">
+                  {t("otherWays.bankPending")}
+                </p>
+              )}
+            </div>
           </div>
         </div>
       </Section>

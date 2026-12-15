@@ -52,6 +52,15 @@ export interface AmountOptionView {
   impactLine: LocalizedString;
 }
 
+/** Empty until the association supplies them (TODO(client)). */
+export interface BankDetailsView {
+  accountHolder: string;
+  iban: string;
+  bic: string;
+  bankName: string;
+  note: LocalizedString;
+}
+
 /** Donate-page amounts: Settings document when configured, spec §6 defaults otherwise. */
 export interface DonationSettingsView {
   monthlyAmounts: Record<Currency, AmountOptionView[]>;

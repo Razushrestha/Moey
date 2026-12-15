@@ -100,6 +100,22 @@ Production: create the webhook endpoint in the Stripe dashboard
 `invoice.paid` and `customer.subscription.deleted`, then set
 `STRIPE_WEBHOOK_SECRET`.
 
+## Donations (PayPal and bank transfer, Phase 5)
+
+PayPal uses the REST API (no browser SDK). One-off gifts are Orders v2;
+monthly gifts create a billing plan and a subscription, then redirect to
+PayPal's approval page. The return route (`/api/paypal/return`) captures a
+one-off order. The donation is recorded only by the verified webhook
+(`src/app/api/webhooks/paypal/route.ts`), from `PAYMENT.CAPTURE.COMPLETED`
+or `PAYMENT.SALE.COMPLETED`. Register that URL in the PayPal app with those
+two events and set `PAYPAL_WEBHOOK_ID`.
+
+Bank transfers show the association's account details from the Settings
+document. Until those details exist, the page says so and offers no form.
+When they exist, the donor can register a **pending** pledge and receives a
+`MOEY-…` reference to put on the transfer. It becomes `paid` only after a
+person confirms the money arrived (Phase 6). No receipt is sent for a pledge.
+
 Receipts are emailed from the webhook via **Resend** (`RESEND_API_KEY` +
 `EMAIL_FROM`); without them the payment is still recorded and a warning is
 logged instead. The receipt wording — and any tax-deductibility statement —

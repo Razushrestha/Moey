@@ -3,7 +3,8 @@
 import { useActionState, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { createCheckoutSession, type DonateState } from "@/lib/actions/donate";
+import { startDonation } from "@/lib/actions/checkout";
+import type { DonateState } from "@/lib/actions/donate";
 import {
   DONATION_DESIGNATIONS,
   type DonationDesignation,
@@ -33,7 +34,7 @@ export function DonateForm({
   const locale = useLocale() as "fr" | "en";
   const searchParams = useSearchParams();
   const [state, formAction, isPending] = useActionState(
-    createCheckoutSession,
+    startDonation,
     initialState,
   );
 
@@ -279,6 +280,8 @@ export function DonateForm({
       <div className="flex flex-col gap-3">
         <button
           type="submit"
+          name="provider"
+          value="stripe"
           disabled={isPending}
           className="inline-flex h-14 items-center justify-center rounded-full bg-donate-600 px-8 text-lg font-semibold text-white transition-colors hover:bg-donate-700 disabled:opacity-60"
         >
@@ -287,6 +290,15 @@ export function DonateForm({
             : formattedAmount
               ? t("submitAmount", { amount: formattedAmount })
               : t("submit")}
+        </button>
+        <button
+          type="submit"
+          name="provider"
+          value="paypal"
+          disabled={isPending}
+          className="inline-flex h-12 items-center justify-center rounded-full border-2 border-ink-900/20 bg-white px-8 font-semibold text-ink-900 transition-colors hover:bg-sand-100 disabled:opacity-60"
+        >
+          {t("paypalSubmit")}
         </button>
         <p className="text-center text-sm text-ink-500">{t("secureNote")}</p>
       </div>

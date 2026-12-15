@@ -23,6 +23,7 @@ import { CURRENCIES, type Currency } from "@/lib/money";
 import type {
   AmountOptionView,
   CampaignView,
+  BankDetailsView,
   ContactSettingsView,
   DonationSettingsView,
   ElephantView,
@@ -216,6 +217,30 @@ export async function fetchDonationSettings(): Promise<DonationSettingsView> {
       EUR: doc.customMinimumMinor?.EUR ?? DEFAULT_CUSTOM_MINIMUM_MINOR.EUR,
       USD: doc.customMinimumMinor?.USD ?? DEFAULT_CUSTOM_MINIMUM_MINOR.USD,
     },
+  };
+}
+
+const emptyBankDetails: BankDetailsView = {
+  accountHolder: "",
+  iban: "",
+  bic: "",
+  bankName: "",
+  note: { fr: "", en: "" },
+};
+
+/** Bank details for the donate page. Empty until the association fills Settings. */
+export async function fetchBankDetails(): Promise<BankDetailsView> {
+  if (!hasDatabase()) return emptyBankDetails;
+  await dbConnect();
+  const doc = await Settings.findOne({ key: SETTINGS_KEY }).lean();
+  const bank = doc?.bankDetails;
+  if (!bank?.iban) return emptyBankDetails;
+  return {
+    accountHolder: bank.accountHolder ?? "",
+    iban: bank.iban ?? "",
+    bic: bank.bic ?? "",
+    bankName: bank.bankName ?? "",
+    note: { fr: bank.note?.fr ?? "", en: bank.note?.en ?? "" },
   };
 }
 
