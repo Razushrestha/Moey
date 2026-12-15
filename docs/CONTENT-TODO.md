@@ -3,8 +3,10 @@
 Everything below needs client input or approval. Nothing may be invented
 (spec §0). Each item lists where the placeholder lives.
 
-_Status: Phase 2 built the layout + homepage with placeholders from this
-list — search the code for `TODO(client)` to find every placeholder._
+_Status: Phase 2 built the layout + homepage, Phase 3 built the Elephants /
+Campaigns / News / About / Impact / Visit / Volunteer / Contact pages with
+placeholders from this list — search the code for `TODO(client)` to find
+every placeholder._
 
 ## Brand & design
 - [ ] **Logo file** — needed to sample the exact brand blue. Provisional
@@ -16,6 +18,16 @@ list — search the code for `TODO(client)` to find every placeholder._
 ## Facts & stories
 - [ ] **Lucky Kali's age** — public sources disagree; confirm what to publish
   (elephant detail page).
+- [ ] **Lucky Kali's full story & current needs** — elephant detail page
+  shows "à confirmer" / "to be confirmed" until provided.
+- [ ] **Moey's story** — the About page only states the founding fact; the
+  full story of Moey needs client copy (`messages/*` → `AboutPage.blocks.moey`).
+- [ ] **Governance & transparency** — committee/board list, statutes, annual
+  reports for the About page.
+- [ ] **Impact figures** — number of elephants helped, annual-report figures,
+  donation breakdown for the Impact page (currently an honest note).
+- [ ] **Night-shelter campaign goal** — progress bars show "to be confirmed"
+  everywhere until the goal amount is provided.
 - [ ] **Day timeline order & details** — confirm the moments of the sanctuary
   day used on the homepage (spec §2).
 - [ ] **Homepage headline** — EN draft approved? ("Lucky and Begam are off
@@ -39,16 +51,28 @@ list — search the code for `TODO(client)` to find every placeholder._
 
 ## Contact & legal
 - [ ] **Contact details** — email, WhatsApp number, postal address (FR/EN).
+  Until provided, /contact, /visit and /volunteer show honest placeholders
+  and no WhatsApp button (`Settings` document / seed contact).
+- [ ] **Visit practical info** — opening times, prices, visitor rules (e.g.
+  no riding / no direct contact), how to get to Sauraha (Visit page).
+- [ ] **Volunteer conditions** — duration, tasks, accommodation, costs
+  (Volunteer page).
 - [ ] **Privacy / Cookies / Legal pages** — content + Swiss data-protection
   (nLPD) and GDPR legal review.
 - [ ] **Newsletter mechanism** — where do sign-ups go (provider, list)?
   Existing WordPress.com subscribers must be migrated first (spec §12).
+- [ ] **Sponsors/partners list** — if any organisations may be named or shown
+  beyond WAP / King Baudouin Foundation, supply names + permissions.
 
 ## Assets
 - [ ] **Elephant photos & videos** — the association's own photos with
   permission (no stock). Hero photo of Lucky + Begam needed for Phase 2.
+  Detail pages can show one video each (`Elephant.videoUrl`) — loads only on
+  click (spec §10); provide the URLs.
 - [ ] **Sanctuary/day-timeline photos** — morning meal, foot care, earth
   bath/forest walk, night shelter.
+- [ ] **Photo list for new pages** — campaign covers, About (Moey / founding
+  team), Visit (sanctuary for visitors), Volunteer, News article covers.
 
 ## Migration (Phase 8)
 - [ ] **Existing recurring donations on WordPress.com** — inventory + move

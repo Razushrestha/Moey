@@ -5,7 +5,41 @@
   },
   "Metadata": {
     "title": "Association Moey — Sanctuaire pour éléphants au Népal",
-    "description": "L'Association Moey aide les éléphants captifs d'Asie, principalement au Népal : soins des pieds, programmes sans contact, formation des cornacs, meilleure nourriture et abris. Son sanctuaire de Sauraha, au bord du parc national de Chitwan, a ouvert en 2024."
+    "description": "L'Association Moey aide les éléphants captifs d'Asie, principalement au Népal : soins des pieds, programmes sans contact, formation des cornacs, meilleure nourriture et abris. Son sanctuaire de Sauraha, au bord du parc national de Chitwan, a ouvert en 2024.",
+    "pages": {
+      "elephants": {
+        "title": "Nos éléphants — Lucky Kali et Begam Kali",
+        "description": "Découvrez l'histoire de Lucky Kali et Begam Kali, les éléphants du sanctuaire de l'Association Moey à Sauraha, au Népal."
+      },
+      "campaigns": {
+        "title": "Campagnes",
+        "description": "Les campagnes de l'Association Moey : financez des projets concrets pour les éléphants du sanctuaire de Sauraha, au Népal."
+      },
+      "news": {
+        "title": "Actualités",
+        "description": "Des nouvelles de Lucky, de Begam et de la vie du sanctuaire de l'Association Moey à Sauraha, au Népal."
+      },
+      "about": {
+        "title": "À propos",
+        "description": "L'Association Moey, association suisse à but non lucratif fondée en 2013 par Lena Quénard en mémoire de l'éléphant Moey, aide les éléphants captifs d'Asie, principalement au Népal."
+      },
+      "impact": {
+        "title": "Nos actions",
+        "description": "Soins des pieds, programmes sans contact, formation des cornacs, meilleure nourriture et abris : les actions de l'Association Moey pour les éléphants captifs d'Asie."
+      },
+      "visit": {
+        "title": "Visiter le sanctuaire",
+        "description": "Préparez votre visite du sanctuaire de l'Association Moey à Sauraha, au bord du parc national de Chitwan, au Népal."
+      },
+      "volunteer": {
+        "title": "Devenir bénévole",
+        "description": "Donnez du temps au sanctuaire de l'Association Moey et à ses éléphants, à Sauraha, au Népal."
+      },
+      "contact": {
+        "title": "Contact",
+        "description": "Contactez l'Association Moey : questions, visites du sanctuaire, bénévolat, partenariats."
+      }
+    }
   },
   "Nav": {
     "elephants": "Éléphants",
@@ -154,6 +188,165 @@
       "invalid": "Veuillez saisir une adresse e-mail valide.",
       "unavailable": "L'inscription à la newsletter sera activée prochainement. En attendant, vous pouvez nous écrire via la page Contact.",
       "privacy": "Nous n'envoyons que des nouvelles du sanctuaire. Désinscription possible à tout moment."
+    }
+  },
+  "ElephantsPage": {
+    "title": "Nos éléphants",
+    "intro": "Lucky Kali et Begam Kali vivent au sanctuaire de Sauraha, au bord du parc national de Chitwan, au Népal. Découvrez leurs histoires.",
+    "readStory": "Découvrir son histoire",
+    "sponsor": "La parrainer",
+    "photoCaption": "TODO(client) : photo de {name}"
+  },
+  "ElephantDetail": {
+    "backLink": "Tous les éléphants",
+    "storyTitle": "Son histoire",
+    "needsTitle": "Ses besoins",
+    "sponsorCta": "Soutenir {name}",
+    "photoCaption": "TODO(client) : photo de {name}",
+    "videoTitle": "En vidéo",
+    "playVideo": "Lire la vidéo",
+    "videoPlaceholder": "La vidéo se charge uniquement si vous cliquez."
+  },
+  "CampaignsPage": {
+    "title": "Campagnes",
+    "intro": "Les campagnes de l'Association Moey financent des projets concrets pour les éléphants du sanctuaire.",
+    "empty": "Aucune campagne à afficher pour le moment.",
+    "viewCampaign": "Voir la campagne",
+    "donate": "Faire un don",
+    "progressLabel": "Progression de la campagne",
+    "goalToBeConfirmed": "Objectif de la campagne : à confirmer par l'association.",
+    "raisedOfGoal": "{raised} récoltés sur {goal}",
+    "status": {
+      "draft": "En préparation",
+      "active": "En cours",
+      "completed": "Terminée"
+    }
+  },
+  "CampaignDetail": {
+    "backLink": "Toutes les campagnes",
+    "coverCaption": "TODO(client) : photo de la campagne",
+    "progressLabel": "Progression de la campagne",
+    "goalToBeConfirmed": "Objectif de la campagne : à confirmer par l'association.",
+    "raisedOfGoal": "{raised} récoltés sur {goal}",
+    "deadlineLabel": "Échéance : {date}",
+    "donateCta": "Je contribue",
+    "updatesTitle": "Nouvelles de la campagne",
+    "updatesEmpty": "Les nouvelles de cette campagne seront publiées ici.",
+    "status": {
+      "draft": "En préparation",
+      "active": "En cours",
+      "completed": "Terminée"
+    }
+  },
+  "NewsPage": {
+    "title": "Actualités",
+    "intro": "Des nouvelles de Lucky, de Begam et de la vie du sanctuaire.",
+    "empty": "Les premières actualités du nouveau site arriveront bientôt.",
+    "coverCaption": "TODO(client) : photo de couverture de l'article",
+    "backLink": "Toutes les actualités",
+    "donateTitle": "Soutenir le sanctuaire",
+    "donateBody": "Votre don aide à nourrir et soigner Lucky et Begam, loin des chaînes.",
+    "donateCta": "Faire un don"
+  },
+  "AboutPage": {
+    "title": "À propos",
+    "intro": "L'Association Moey est une association suisse à but non lucratif, fondée en 2013, qui vient en aide aux éléphants captifs d'Asie, principalement au Népal.",
+    "photoCaption": "TODO(client) : photo de Moey ou de l'équipe fondatrice",
+    "blocks": {
+      "moey": {
+        "title": "En mémoire de Moey",
+        "text": "L'Association Moey a été fondée en 2013 par Lena Quénard, en mémoire de l'éléphant Moey.\nTODO(client) : raconter l'histoire complète de Moey."
+      },
+      "mission": {
+        "title": "Notre mission",
+        "text": "Nous aidons les éléphants captifs d'Asie, principalement au Népal : soins des pieds, programmes sans contact, formation des cornacs, meilleure nourriture et abris."
+      },
+      "sanctuary": {
+        "title": "Le sanctuaire de Sauraha",
+        "text": "En 2024, l'association a ouvert un sanctuaire à Sauraha, au bord du parc national de Chitwan, au Népal. Lucky Kali et Begam Kali y vivent, loin des chaînes."
+      }
+    },
+    "governance": {
+      "title": "Gouvernance et transparence",
+      "text": "TODO(client) : publier la liste du comité, les statuts et les rapports annuels.",
+      "cta": "Nous contacter"
+    }
+  },
+  "ImpactPage": {
+    "title": "Nos actions",
+    "intro": "L'Association Moey aide les éléphants captifs d'Asie, principalement au Népal, sur le terrain et dans la durée.",
+    "actions": {
+      "footCare": {
+        "title": "Soins des pieds",
+        "text": "Les soins des pieds font partie du travail quotidien auprès des éléphants."
+      },
+      "noContact": {
+        "title": "Programmes sans contact",
+        "text": "Des programmes sans contact, pour le bien-être des éléphants."
+      },
+      "mahoutTraining": {
+        "title": "Formation des cornacs",
+        "text": "La formation des cornacs qui s'occupent des éléphants."
+      },
+      "food": {
+        "title": "Meilleure nourriture",
+        "text": "Une nourriture adaptée, y compris des repas spécialement préparés pour Begam, qui n'a plus de dents."
+      },
+      "shelter": {
+        "title": "Abris",
+        "text": "Des abris sûrs, comme l'abri de nuit que nous finançons pour Begam."
+      }
+    },
+    "figuresNote": "Les chiffres détaillés de l'association (rapports annuels, répartition des dons) seront publiés ici dès qu'ils seront fournis."
+  },
+  "VisitPage": {
+    "title": "Visiter le sanctuaire",
+    "intro": "Venez à la rencontre de Lucky et Begam au sanctuaire de Sauraha, au bord du parc national de Chitwan, au Népal.",
+    "photoCaption": "TODO(client) : photo du sanctuaire pour les visiteurs",
+    "practical": {
+      "title": "Informations pratiques",
+      "location": "Le sanctuaire se trouve à Sauraha, au bord du parc national de Chitwan, au Népal.",
+      "toBeConfirmed": "Horaires, tarifs et règles de visite : à confirmer par l'association."
+    },
+    "whatsappCta": "Écrire sur WhatsApp",
+    "formTitle": "Préparer votre visite",
+    "formIntro": "Écrivez-nous pour organiser votre visite du sanctuaire."
+  },
+  "VolunteerPage": {
+    "title": "Devenir bénévole",
+    "intro": "Envie de donner du temps au sanctuaire et à ses éléphants ?",
+    "photoCaption": "TODO(client) : photo illustrant le bénévolat",
+    "conditions": {
+      "title": "Conditions",
+      "toBeConfirmed": "Les conditions de volontariat (durée, missions, hébergement, frais) seront précisées par l'association."
+    },
+    "whatsappCta": "Écrire sur WhatsApp",
+    "formTitle": "Proposer votre aide",
+    "formIntro": "Présentez-vous et dites-nous comment vous aimeriez aider."
+  },
+  "ContactPage": {
+    "title": "Contact",
+    "intro": "Une question, une proposition, un projet ? Écrivez-nous.",
+    "emailLabel": "E-mail :",
+    "whatsappLabel": "WhatsApp :",
+    "addressLabel": "Adresse :",
+    "detailsToBeConfirmed": "Les coordonnées de l'association seront publiées ici prochainement.",
+    "formTitle": "Nous écrire"
+  },
+  "EnquiryForm": {
+    "name": "Votre nom",
+    "email": "Votre adresse e-mail",
+    "message": "Votre message",
+    "submit": "Envoyer",
+    "submitting": "Envoi…",
+    "success": "Merci ! Votre message a bien été envoyé. Nous vous répondrons dès que possible.",
+    "unavailable": "L'envoi de messages n'est pas encore activé sur ce site. Merci de réessayer plus tard.",
+    "error": "Une erreur est survenue. Veuillez réessayer.",
+    "honeypot": "Site web (ne pas remplir)",
+    "errors": {
+      "name": "Veuillez indiquer votre nom.",
+      "email": "Veuillez saisir une adresse e-mail valide.",
+      "message": "Veuillez écrire un message."
     }
   }
 }

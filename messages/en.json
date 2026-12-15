@@ -5,7 +5,41 @@
   },
   "Metadata": {
     "title": "Association Moey — Elephant sanctuary in Nepal",
-    "description": "Association Moey helps captive elephants in Asia, mainly in Nepal: foot care, hands-off programmes, mahout training, better food and shelter. Its sanctuary in Sauraha, on the edge of Chitwan National Park, opened in 2024."
+    "description": "Association Moey helps captive elephants in Asia, mainly in Nepal: foot care, hands-off programmes, mahout training, better food and shelter. Its sanctuary in Sauraha, on the edge of Chitwan National Park, opened in 2024.",
+    "pages": {
+      "elephants": {
+        "title": "Our elephants — Lucky Kali and Begam Kali",
+        "description": "Discover the stories of Lucky Kali and Begam Kali, the elephants of the Association Moey sanctuary in Sauraha, Nepal."
+      },
+      "campaigns": {
+        "title": "Campaigns",
+        "description": "Association Moey campaigns: fund concrete projects for the elephants of the Sauraha sanctuary, Nepal."
+      },
+      "news": {
+        "title": "News",
+        "description": "News from Lucky, Begam and life at the Association Moey sanctuary in Sauraha, Nepal."
+      },
+      "about": {
+        "title": "About",
+        "description": "Association Moey, a Swiss non-profit founded in 2013 by Lena Quénard in memory of the elephant Moey, helps captive elephants in Asia, mainly in Nepal."
+      },
+      "impact": {
+        "title": "Our impact",
+        "description": "Foot care, hands-off programmes, mahout training, better food and shelter: Association Moey's work for captive elephants in Asia."
+      },
+      "visit": {
+        "title": "Visit the sanctuary",
+        "description": "Plan your visit to the Association Moey sanctuary in Sauraha, on the edge of Chitwan National Park, Nepal."
+      },
+      "volunteer": {
+        "title": "Volunteer",
+        "description": "Give your time to the Association Moey sanctuary and its elephants in Sauraha, Nepal."
+      },
+      "contact": {
+        "title": "Contact",
+        "description": "Contact Association Moey: questions, sanctuary visits, volunteering, partnerships."
+      }
+    }
   },
   "Nav": {
     "elephants": "Elephants",
@@ -154,6 +188,165 @@
       "invalid": "Please enter a valid email address.",
       "unavailable": "Newsletter signup will be enabled soon. In the meantime, you can reach us via the Contact page.",
       "privacy": "We only send sanctuary news. You can unsubscribe at any time."
+    }
+  },
+  "ElephantsPage": {
+    "title": "Our elephants",
+    "intro": "Lucky Kali and Begam Kali live at the Sauraha sanctuary, on the edge of Chitwan National Park, Nepal. Discover their stories.",
+    "readStory": "Read her story",
+    "sponsor": "Sponsor her",
+    "photoCaption": "TODO(client): photo of {name}"
+  },
+  "ElephantDetail": {
+    "backLink": "All elephants",
+    "storyTitle": "Her story",
+    "needsTitle": "Her needs",
+    "sponsorCta": "Support {name}",
+    "photoCaption": "TODO(client): photo of {name}",
+    "videoTitle": "On video",
+    "playVideo": "Play video",
+    "videoPlaceholder": "The video only loads if you click."
+  },
+  "CampaignsPage": {
+    "title": "Campaigns",
+    "intro": "Association Moey campaigns fund concrete projects for the sanctuary's elephants.",
+    "empty": "No campaigns to display at the moment.",
+    "viewCampaign": "View campaign",
+    "donate": "Donate",
+    "progressLabel": "Campaign progress",
+    "goalToBeConfirmed": "Campaign goal: to be confirmed by the association.",
+    "raisedOfGoal": "{raised} raised of {goal}",
+    "status": {
+      "draft": "In preparation",
+      "active": "Active",
+      "completed": "Completed"
+    }
+  },
+  "CampaignDetail": {
+    "backLink": "All campaigns",
+    "coverCaption": "TODO(client): campaign photo",
+    "progressLabel": "Campaign progress",
+    "goalToBeConfirmed": "Campaign goal: to be confirmed by the association.",
+    "raisedOfGoal": "{raised} raised of {goal}",
+    "deadlineLabel": "Deadline: {date}",
+    "donateCta": "Contribute",
+    "updatesTitle": "Campaign updates",
+    "updatesEmpty": "Updates about this campaign will be published here.",
+    "status": {
+      "draft": "In preparation",
+      "active": "Active",
+      "completed": "Completed"
+    }
+  },
+  "NewsPage": {
+    "title": "News",
+    "intro": "News from Lucky, Begam and life at the sanctuary.",
+    "empty": "The new site's first stories are coming soon.",
+    "coverCaption": "TODO(client): article cover photo",
+    "backLink": "All news",
+    "donateTitle": "Support the sanctuary",
+    "donateBody": "Your donation helps feed and care for Lucky and Begam, far from chains.",
+    "donateCta": "Donate"
+  },
+  "AboutPage": {
+    "title": "About",
+    "intro": "Association Moey is a Swiss non-profit, founded in 2013, that helps captive elephants in Asia, mainly in Nepal.",
+    "photoCaption": "TODO(client): photo of Moey or the founding team",
+    "blocks": {
+      "moey": {
+        "title": "In memory of Moey",
+        "text": "Association Moey was founded in 2013 by Lena Quénard, in memory of the elephant Moey.\nTODO(client): tell Moey's full story."
+      },
+      "mission": {
+        "title": "Our mission",
+        "text": "We help captive elephants in Asia, mainly in Nepal: foot care, hands-off programmes, mahout training, better food and shelter."
+      },
+      "sanctuary": {
+        "title": "The Sauraha sanctuary",
+        "text": "In 2024, the association opened a sanctuary in Sauraha, on the edge of Chitwan National Park, Nepal. Lucky Kali and Begam Kali live there, far from chains."
+      }
+    },
+    "governance": {
+      "title": "Governance and transparency",
+      "text": "TODO(client): publish the committee list, statutes and annual reports.",
+      "cta": "Contact us"
+    }
+  },
+  "ImpactPage": {
+    "title": "Our impact",
+    "intro": "Association Moey helps captive elephants in Asia, mainly in Nepal, on the ground and for the long term.",
+    "actions": {
+      "footCare": {
+        "title": "Foot care",
+        "text": "Foot care is part of the daily work with the elephants."
+      },
+      "noContact": {
+        "title": "Hands-off programmes",
+        "text": "Hands-off programmes, for the elephants' wellbeing."
+      },
+      "mahoutTraining": {
+        "title": "Mahout training",
+        "text": "Training for the mahouts who look after the elephants."
+      },
+      "food": {
+        "title": "Better food",
+        "text": "Adapted food, including specially prepared meals for Begam, who has no teeth."
+      },
+      "shelter": {
+        "title": "Shelter",
+        "text": "Safe shelters, like the night shelter we are funding for Begam."
+      }
+    },
+    "figuresNote": "The association's detailed figures (annual reports, breakdown of donations) will be published here as soon as they are provided."
+  },
+  "VisitPage": {
+    "title": "Visit the sanctuary",
+    "intro": "Come and meet Lucky and Begam at the Sauraha sanctuary, on the edge of Chitwan National Park, Nepal.",
+    "photoCaption": "TODO(client): photo of the sanctuary for visitors",
+    "practical": {
+      "title": "Practical information",
+      "location": "The sanctuary is in Sauraha, on the edge of Chitwan National Park, Nepal.",
+      "toBeConfirmed": "Opening times, prices and visitor rules: to be confirmed by the association."
+    },
+    "whatsappCta": "Message on WhatsApp",
+    "formTitle": "Plan your visit",
+    "formIntro": "Write to us to arrange your visit to the sanctuary."
+  },
+  "VolunteerPage": {
+    "title": "Volunteer",
+    "intro": "Want to give your time to the sanctuary and its elephants?",
+    "photoCaption": "TODO(client): photo illustrating volunteering",
+    "conditions": {
+      "title": "Conditions",
+      "toBeConfirmed": "Volunteering conditions (duration, tasks, accommodation, costs) will be detailed by the association."
+    },
+    "whatsappCta": "Message on WhatsApp",
+    "formTitle": "Offer your help",
+    "formIntro": "Introduce yourself and tell us how you would like to help."
+  },
+  "ContactPage": {
+    "title": "Contact",
+    "intro": "A question, a suggestion, a project? Write to us.",
+    "emailLabel": "Email:",
+    "whatsappLabel": "WhatsApp:",
+    "addressLabel": "Address:",
+    "detailsToBeConfirmed": "The association's contact details will be published here soon.",
+    "formTitle": "Write to us"
+  },
+  "EnquiryForm": {
+    "name": "Your name",
+    "email": "Your email address",
+    "message": "Your message",
+    "submit": "Send",
+    "submitting": "Sending…",
+    "success": "Thank you! Your message has been sent. We will reply as soon as possible.",
+    "unavailable": "Messaging is not enabled on this site yet. Please try again later.",
+    "error": "Something went wrong. Please try again.",
+    "honeypot": "Website (do not fill in)",
+    "errors": {
+      "name": "Please enter your name.",
+      "email": "Please enter a valid email address.",
+      "message": "Please write a message."
     }
   }
 }

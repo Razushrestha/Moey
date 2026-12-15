@@ -1,0 +1,165 @@
+import { dbConnect } from "@/lib/db/mongoose";
+import {
+  Campaign,
+  Elephant,
+  Enquiry,
+  Post,
+  Settings,
+  SETTINGS_KEY,
+  type EnquiryType,
+} from "@/lib/db/models";
+import {
+  seedCampaigns,
+  seedContact,
+  seedElephants,
+  seedPosts,
+} from "@/lib/content/seed";
+import type {
+  CampaignView,
+  ContactSettingsView,
+  ElephantView,
+  PostView,
+} from "./types";
+
+/*
+ * Plain data queries (no caching directives — those live in cached.ts, so
+ * this module stays unit-testable outside Next.js).
+ *
+ * Until MONGODB_URI is configured, queries fall back to the seed content so
+ * the site is fully reviewable. Once the database exists and is seeded, the
+ * same functions read from MongoDB (and Phase 6 admin edits go live).
+ */
+
+export function hasDatabase(): boolean {
+  return Boolean(process.env.MONGODB_URI);
+}
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+function toElephantView(doc: any): ElephantView {
+  return {
+    slug: doc.slug,
+    name: doc.name,
+    story: { fr: doc.story?.fr ?? "", en: doc.story?.en ?? "" },
+    needs: { fr: doc.needs?.fr ?? "", en: doc.needs?.en ?? "" },
+    photos: doc.photos ?? [],
+    videoUrl: doc.videoUrl ?? "",
+    order: doc.order ?? 0,
+  };
+}
+
+function toCampaignView(doc: any): CampaignView {
+  return {
+    slug: doc.slug,
+    title: { fr: doc.title?.fr ?? "", en: doc.title?.en ?? "" },
+    body: { fr: doc.body?.fr ?? "", en: doc.body?.en ?? "" },
+    goalMinor: doc.goalMinor ?? 0,
+    currency: doc.currency ?? "CHF",
+    raisedMinor: doc.raisedMinor ?? 0,
+    offlineRaisedMinor: doc.offlineRaisedMinor ?? 0,
+    deadline: doc.deadline ? new Date(doc.deadline).toISOString() : null,
+    status: doc.status ?? "draft",
+    coverImage: doc.coverImage ?? "",
+  };
+}
+
+function toPostView(doc: any): PostView {
+  return {
+    slug: doc.slug,
+    title: { fr: doc.title?.fr ?? "", en: doc.title?.en ?? "" },
+    excerpt: { fr: doc.excerpt?.fr ?? "", en: doc.excerpt?.en ?? "" },
+    body: { fr: doc.body?.fr ?? "", en: doc.body?.en ?? "" },
+    cover: doc.cover ?? "",
+    publishedAt: doc.publishedAt ? new Date(doc.publishedAt).toISOString() : null,
+  };
+}
+/* eslint-enable @typescript-eslint/no-explicit-any */
+
+export async function fetchElephants(): Promise<ElephantView[]> {
+  if (!hasDatabase()) return seedElephants;
+  await dbConnect();
+  const docs = await Elephant.find({ published: true }).sort({ order: 1 }).lean();
+  return docs.map(toElephantView);
+}
+
+export async function fetchElephantBySlug(
+  slug: string,
+): Promise<ElephantView | null> {
+  if (!hasDatabase()) {
+    return seedElephants.find((elephant) => elephant.slug === slug) ?? null;
+  }
+  await dbConnect();
+  const doc = await Elephant.findOne({ slug, published: true }).lean();
+  return doc ? toElephantView(doc) : null;
+}
+
+/** Campaigns visible to visitors: active or completed, never drafts. */
+export async function fetchCampaigns(): Promise<CampaignView[]> {
+  if (!hasDatabase()) return seedCampaigns;
+  await dbConnect();
+  const docs = await Campaign.find({ status: { $ne: "draft" } })
+    .sort({ createdAt: -1 })
+    .lean();
+  return docs.map(toCampaignView);
+}
+
+export async function fetchCampaignBySlug(
+  slug: string,
+): Promise<CampaignView | null> {
+  if (!hasDatabase()) {
+    return seedCampaigns.find((campaign) => campaign.slug === slug) ?? null;
+  }
+  await dbConnect();
+  const doc = await Campaign.findOne({ slug, status: { $ne: "draft" } }).lean();
+  return doc ? toCampaignView(doc) : null;
+}
+
+export async function fetchPublishedPosts(): Promise<PostView[]> {
+  if (!hasDatabase()) return seedPosts;
+  await dbConnect();
+  const docs = await Post.find({ publishedAt: { $ne: null } })
+    .sort({ publishedAt: -1 })
+    .lean();
+  return docs.map(toPostView);
+}
+
+export async function fetchPostBySlug(slug: string): Promise<PostView | null> {
+  if (!hasDatabase()) {
+    return seedPosts.find((post) => post.slug === slug) ?? null;
+  }
+  await dbConnect();
+  const doc = await Post.findOne({ slug, publishedAt: { $ne: null } }).lean();
+  return doc ? toPostView(doc) : null;
+}
+
+export async function fetchContactSettings(): Promise<ContactSettingsView> {
+  if (!hasDatabase()) return seedContact;
+  await dbConnect();
+  const doc = await Settings.findOne({ key: SETTINGS_KEY }).lean();
+  if (!doc) return seedContact;
+  return {
+    email: doc.contact?.email ?? "",
+    whatsapp: doc.contact?.whatsapp ?? "",
+    address: {
+      fr: doc.contact?.address?.fr ?? "",
+      en: doc.contact?.address?.en ?? "",
+    },
+  };
+}
+
+export async function saveEnquiryRecord(input: {
+  type: EnquiryType;
+  name: string;
+  email: string;
+  message: string;
+}): Promise<{ ok: boolean; reason?: "no-db" | "error" }> {
+  if (!hasDatabase()) {
+    return { ok: false, reason: "no-db" };
+  }
+  try {
+    await dbConnect();
+    await Enquiry.create(input);
+    return { ok: true };
+  } catch {
+    return { ok: false, reason: "error" };
+  }
+}

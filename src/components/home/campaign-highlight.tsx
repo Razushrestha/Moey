@@ -34,7 +34,8 @@ export function CampaignHighlight() {
               locale={locale}
               label={t("progressLabel")}
               goalToBeConfirmedLabel={t("goalToBeConfirmed")}
-              raisedOfGoalLabel={t("raisedOfGoal")}
+              // raw: ProgressBar fills {raised}/{goal} itself
+              raisedOfGoalLabel={t.raw("raisedOfGoal")}
             />
           </div>
           <p className="mt-2">
