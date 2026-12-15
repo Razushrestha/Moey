@@ -1,0 +1,53 @@
+# Content TODO(client) — tracker
+
+Everything below needs client input or approval. Nothing may be invented
+(spec §0). Each item lists where the placeholder lives.
+
+## Brand & design
+- [ ] **Logo file** — needed to sample the exact brand blue. Provisional
+  token: `--color-brand-*` in `src/app/[locale]/globals.css` (currently a
+  generic blue scale).
+- [ ] **Typefaces** — currently Inter (body) + Source Serif 4 (headings),
+  both with latin-ext for French accents. Confirm or replace.
+
+## Facts & stories
+- [ ] **Lucky Kali's age** — public sources disagree; confirm what to publish
+  (elephant detail page).
+- [ ] **Day timeline order & details** — confirm the moments of the sanctuary
+  day used on the homepage (spec §2).
+- [ ] **Homepage headline** — EN draft approved? ("Lucky and Begam are off
+  their chains. Help keep them that way.") FR translation to confirm
+  (`messages/fr.json` → `HomePage.title`).
+
+## Trust & finance
+- [ ] **World Animal Protection listing** — exact wording + permission to
+  show the logo.
+- [ ] **King Baudouin Foundation support** — exact wording + logo permission.
+- [ ] **"Where your money goes" figures** — client-supplied numbers only.
+- [ ] **Donation amounts CHF & EUR** (monthly + once) and **all impact lines**
+  — defaults exist only for USD (monthly 15/30/60, once 33/100/500, spec §6).
+- [ ] **"Feed for a day" = 33** — approve the 1,000/month ÷ ~30 derivation.
+- [ ] **Major gifts list** — confirm the 7 USD amounts from the current
+  donate page (spec §6).
+- [ ] **Tax receipt & deductibility text** — do NOT publish any tax claim
+  until confirmed in writing.
+- [ ] **Bank transfer details** — account holder, IBAN, BIC, bank name,
+  reference note (FR/EN).
+
+## Contact & legal
+- [ ] **Contact details** — email, WhatsApp number, postal address (FR/EN).
+- [ ] **Privacy / Cookies / Legal pages** — content + Swiss data-protection
+  (nLPD) and GDPR legal review.
+- [ ] **Newsletter mechanism** — where do sign-ups go (provider, list)?
+  Existing WordPress.com subscribers must be migrated first (spec §12).
+
+## Assets
+- [ ] **Elephant photos & videos** — the association's own photos with
+  permission (no stock). Hero photo of Lucky + Begam needed for Phase 2.
+- [ ] **Sanctuary/day-timeline photos** — morning meal, foot care, earth
+  bath/forest walk, night shelter.
+
+## Migration (Phase 8)
+- [ ] **Existing recurring donations on WordPress.com** — inventory + move
+  plan before cancelling anything (spec §12).
+- [ ] **Email subscriber list export** from WordPress.com.

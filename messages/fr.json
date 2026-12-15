@@ -1,0 +1,24 @@
+{
+  "Site": {
+    "name": "Association Moey",
+    "tagline": "Sanctuaire pour éléphants — Sauraha, Népal"
+  },
+  "Metadata": {
+    "title": "Association Moey — Sanctuaire pour éléphants au Népal",
+    "description": "L'Association Moey aide les éléphants captifs d'Asie, principalement au Népal : soins des pieds, programmes sans contact, formation des cornacs, meilleure nourriture et abris. Son sanctuaire de Sauraha, au bord du parc national de Chitwan, a ouvert en 2024."
+  },
+  "Nav": {
+    "elephants": "Éléphants",
+    "impact": "Nos actions",
+    "visit": "Visiter",
+    "news": "Actualités",
+    "donate": "Faire un don",
+    "skipToContent": "Aller au contenu principal"
+  },
+  "HomePage": {
+    "title": "Lucky et Begam ne sont plus enchaînées. Aidons-les à le rester.",
+    "subtitle": "Un sanctuaire pour éléphants à Sauraha, au bord du parc national de Chitwan, au Népal.",
+    "giveMonthly": "Don mensuel",
+    "giveOnce": "Don unique"
+  }
+}

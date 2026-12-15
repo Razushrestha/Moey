@@ -1,0 +1,24 @@
+{
+  "Site": {
+    "name": "Association Moey",
+    "tagline": "Elephant sanctuary — Sauraha, Nepal"
+  },
+  "Metadata": {
+    "title": "Association Moey — Elephant sanctuary in Nepal",
+    "description": "Association Moey helps captive elephants in Asia, mainly in Nepal: foot care, hands-off programmes, mahout training, better food and shelter. Its sanctuary in Sauraha, on the edge of Chitwan National Park, opened in 2024."
+  },
+  "Nav": {
+    "elephants": "Elephants",
+    "impact": "Our impact",
+    "visit": "Visit",
+    "news": "News",
+    "donate": "Donate",
+    "skipToContent": "Skip to main content"
+  },
+  "HomePage": {
+    "title": "Lucky and Begam are off their chains. Help keep them that way.",
+    "subtitle": "A sanctuary for elephants in Sauraha, on the edge of Chitwan National Park, Nepal.",
+    "giveMonthly": "Give monthly",
+    "giveOnce": "Give once"
+  }
+}

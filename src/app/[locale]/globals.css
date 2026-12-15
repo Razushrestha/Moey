@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens — Association Moey (spec §4)
+ * Calm, warm, documentary. The elephants' photos are the main visual.
+ */
+@theme {
+  /*
+   * Brand blue (the logo blue).
+   * TODO(client): provisional value — sample the exact blue from the logo
+   * file once supplied, then update this scale.
+   */
+  --color-brand-50: #eff6fb;
+  --color-brand-100: #d9eaf5;
+  --color-brand-200: #b3d5ea;
+  --color-brand-500: #32729f;
+  --color-brand-600: #27618c;
+  --color-brand-700: #205073;
+  --color-brand-800: #1a4059;
+  --color-brand-900: #142f42;
+
+  /* Forest green — Chitwan's forest, secondary identity colour */
+  --color-forest-50: #f2f7f3;
+  --color-forest-100: #dfeee2;
+  --color-forest-200: #c0dcc7;
+  --color-forest-500: #4a7d5d;
+  --color-forest-600: #3a684c;
+  --color-forest-700: #30553e;
+  --color-forest-800: #284433;
+  --color-forest-900: #1f3629;
+
+  /*
+   * Warm accent — used ONLY for donate actions (spec §4).
+   * White text on donate-600+ passes WCAG AA contrast.
+   */
+  --color-donate-50: #fdf5ee;
+  --color-donate-100: #f9e5d3;
+  --color-donate-500: #cf6a2a;
+  --color-donate-600: #b85a1f;
+  --color-donate-700: #96491a;
+  --color-donate-800: #6f3513;
+
+  /* Near-neutral surfaces and ink */
+  --color-sand-50: #faf8f5;
+  --color-sand-100: #f3efe9;
+  --color-sand-200: #e7e0d6;
+  --color-ink-500: #78716c;
+  --color-ink-700: #44403c;
+  --color-ink-900: #1c1917;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
+}
+
+@layer base {
+  /* Visible keyboard focus everywhere (WCAG 2.2 AA) */
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* Respect prefers-reduced-motion (spec §4) */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
