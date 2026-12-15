@@ -6,6 +6,7 @@ import { getAppEnv } from "@/lib/env";
 import { getStripe } from "@/lib/donations/stripe";
 import { DESIGNATION_LINKS } from "@/lib/donations/config";
 import { parseDonationInput, type DonationField } from "@/lib/donations/input";
+import { readConsentedUtm, recordAnalytics } from "@/lib/analytics/record";
 
 /*
  * Donate form action (spec §6/§8): validates server-side, then creates a
@@ -15,7 +16,7 @@ import { parseDonationInput, type DonationField } from "@/lib/donations/input";
  */
 
 export type DonateState = {
-  status: "idle" | "invalid" | "unavailable" | "error";
+  status: "idle" | "invalid" | "unavailable" | "limited" | "error";
   fieldErrors?: Partial<Record<DonationField, true>>;
 };
 
@@ -38,6 +39,13 @@ export async function createCheckoutSession(
     return { status: "invalid", fieldErrors: parsed.fieldErrors };
   }
   const input = parsed.data;
+  const utm = await readConsentedUtm();
+  await recordAnalytics({
+    event: "checkout_start",
+    locale: input.locale,
+    path: `/${input.locale}/donate`,
+    ...utm,
+  });
 
   let stripe;
   try {
@@ -72,6 +80,9 @@ export async function createCheckoutSession(
     newsletterConsent: input.newsletterConsent ? "yes" : "no",
     campaignSlug: DESIGNATION_LINKS[input.designation].campaignSlug ?? "",
     elephantSlug: DESIGNATION_LINKS[input.designation].elephantSlug ?? "",
+    utmSource: utm.utmSource ?? "",
+    utmMedium: utm.utmMedium ?? "",
+    utmCampaign: utm.utmCampaign ?? "",
   };
 
   let checkoutUrl: string | null;

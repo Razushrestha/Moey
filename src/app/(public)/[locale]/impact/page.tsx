@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { Section } from "@/components/ui/section";
@@ -12,7 +13,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Metadata.pages.impact" });
-  return { title: t("title"), description: t("description") };
+  return pageMetadata(locale, "/impact", { title: t("title"), description: t("description") });
 }
 
 export default function ImpactPage() {

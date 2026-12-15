@@ -195,6 +195,8 @@
       "submitting": "Envoi…",
       "invalid": "Veuillez saisir une adresse e-mail valide.",
       "unavailable": "L'inscription à la newsletter sera activée prochainement. En attendant, vous pouvez nous écrire via la page Contact.",
+      "limited": "Trop de tentatives. Réessayez dans quelques minutes.",
+      "honeypot": "Site web (ne pas remplir)",
       "privacy": "Nous n'envoyons que des nouvelles du sanctuaire. Désinscription possible à tout moment."
     }
   },
@@ -349,6 +351,7 @@
     "submitting": "Envoi…",
     "success": "Merci ! Votre message a bien été envoyé. Nous vous répondrons dès que possible.",
     "unavailable": "L'envoi de messages n'est pas encore activé sur ce site. Merci de réessayer plus tard.",
+    "limited": "Trop de tentatives. Réessayez dans quelques minutes.",
     "error": "Une erreur est survenue. Veuillez réessayer.",
     "honeypot": "Site web (ne pas remplir)",
     "errors": {
@@ -407,6 +410,8 @@
       "body": "Nous finalisons la configuration des paiements. Merci de réessayer très bientôt."
     },
     "error": "Une erreur est survenue. Veuillez réessayer.",
+    "limited": "Trop de tentatives. Réessayez dans quelques minutes.",
+    "honeypot": "Site web (ne pas remplir)",
     "productMonthly": "Don mensuel — {designation}",
     "errors": {
       "amount": "Veuillez choisir un montant d'au moins {minimum}.",
@@ -483,6 +488,7 @@
       "denied": "Cette adresse n'est pas autorisée.",
       "invalid": "Indiquez une adresse e-mail valide.",
       "unavailable": "La connexion n'est pas disponible : la base de données ou AUTH_SECRET manque.",
+      "limited": "Trop de tentatives. Réessayez dans quelques minutes.",
       "error": "Le lien n'a pas pu être envoyé. Réessayez."
     },
     "dashboard": {
@@ -516,6 +522,48 @@
       "confirmed": "Virement marqué comme reçu.",
       "slugLocked": "L'identifiant d'URL ne change pas après la création.",
       "currency": "Monnaie"
+    }
+  },
+  "NotFound": {
+    "title": "Page introuvable",
+    "body": "Cette adresse ne correspond à aucune page.",
+    "home": "Retour à l'accueil"
+  },
+  "CookieBanner": {
+    "text": "Si vous acceptez, le site retient le lien de campagne (utm) qui vous a amené ici, afin de mesurer les dons. Aucun cookie publicitaire n'est déposé sans cet accord.",
+    "accept": "Accepter",
+    "decline": "Refuser"
+  },
+  "LegalPage": {
+    "pending": "TODO(client) : ce texte doit être relu par un juriste au regard de la nLPD et du RGPD avant d'être considéré comme la politique de l'association.",
+    "privacy": {
+      "title": "Confidentialité",
+      "intro": "Cette page décrit les données que le site enregistre aujourd'hui. Ce n'est pas encore la politique officielle de l'association.",
+      "items": [
+        "Un message (contact, visite ou bénévolat) enregistre le nom, l'adresse e-mail et le texte envoyé.",
+        "Un don enregistre le nom, l'adresse e-mail, le montant, la monnaie, la fréquence et l'affectation. Les numéros de carte ne sont pas enregistrés : le paiement se fait chez Stripe ou PayPal.",
+        "La case newsletter n'enregistre une date de consentement que si vous la cochez.",
+        "Après votre accord, un événement de mesure peut enregistrer le type d'action (clic sur un don, début de paiement, don confirmé), la page et les paramètres utm du lien. Ni l'adresse IP ni l'e-mail ne sont stockés dans cet événement.",
+        "Aucun script d'analyse externe n'est chargé tant que l'association n'en a pas configuré un et que vous n'avez pas accepté."
+      ]
+    },
+    "cookies": {
+      "title": "Cookies",
+      "intro": "Le site se lit sans cookie. Deux cookies internes existent seulement si vous acceptez la mesure des liens de campagne.",
+      "items": [
+        "moey_consent mémorise votre choix (accepter ou refuser) pendant six mois.",
+        "moey_utm mémorise la source, le medium et la campagne du lien que vous avez ouvert, uniquement après acceptation.",
+        "Si un outil d'analyse est configuré par l'association, son script n'est ajouté qu'après acceptation."
+      ]
+    },
+    "legal": {
+      "title": "Mentions",
+      "intro": "Association Moey, association suisse à but non lucratif fondée en 2013 par Lena Quénard, en mémoire de l'éléphant Moey. Le sanctuaire de Sauraha, au Népal, a ouvert en 2024.",
+      "items": [
+        "TODO(client) : adresse du siège, numéro IDE et personne responsable de la publication.",
+        "Les dons en ligne sont encaissés par Stripe ou PayPal. Un virement bancaire n'est compté qu'après confirmation par l'association.",
+        "TODO(client) : déductibilité fiscale — rien n'est affirmé tant que l'association ne l'a pas confirmé par écrit."
+      ]
     }
   }
 }

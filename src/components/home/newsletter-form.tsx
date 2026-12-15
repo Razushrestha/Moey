@@ -17,7 +17,11 @@ export function NewsletterForm() {
   );
 
   return (
-    <form action={formAction} className="flex w-full max-w-md flex-col gap-3">
+    <form action={formAction} noValidate className="flex w-full max-w-md flex-col gap-3">
+      <div aria-hidden="true" className="hidden">
+        <label htmlFor="newsletter-website">{t("honeypot")}</label>
+        <input id="newsletter-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
       <label htmlFor="newsletter-email" className="font-medium text-ink-900">
         {t("emailLabel")}
       </label>
@@ -44,6 +48,11 @@ export function NewsletterForm() {
       {state.status === "invalid" && (
         <p id="newsletter-status" role="alert" className="text-sm font-medium text-donate-700">
           {t("invalid")}
+        </p>
+      )}
+      {state.status === "limited" && (
+        <p id="newsletter-status" role="alert" className="text-sm font-medium text-donate-700">
+          {t("limited")}
         </p>
       )}
       {state.status === "unavailable" && (

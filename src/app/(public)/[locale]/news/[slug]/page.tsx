@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { useLocale, useTranslations } from "next-intl";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
@@ -25,10 +26,10 @@ export async function generateMetadata({
   const post = await getPost(slug);
   if (!post) return {};
   const resolvedLocale = locale as "fr" | "en";
-  return {
+  return pageMetadata(locale, `/news/${slug}`, {
     title: post.title[resolvedLocale],
     description: post.excerpt[resolvedLocale].slice(0, 160),
-  };
+  });
 }
 
 export default async function PostPage({

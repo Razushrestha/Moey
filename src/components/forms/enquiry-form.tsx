@@ -140,6 +140,11 @@ export function EnquiryForm({ type }: { type: EnquiryType }) {
           {t("unavailable")}
         </p>
       )}
+      {state.status === "limited" && (
+        <p role="alert" className="text-sm font-medium text-donate-700">
+          {t("limited")}
+        </p>
+      )}
       {state.status === "error" && (
         <p role="alert" className="text-sm font-medium text-donate-700">
           {t("error")}

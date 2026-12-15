@@ -2,6 +2,7 @@
 
 import { saveBankPledge } from "@/lib/donations/bank";
 import { parseDonationInput, type DonationField } from "@/lib/donations/input";
+import { allowRequest, isHoneypotFilled } from "@/lib/security/request";
 
 /*
  * "I am sending a bank transfer" — records a PENDING donation with a
@@ -10,7 +11,7 @@ import { parseDonationInput, type DonationField } from "@/lib/donations/input";
  */
 
 export type BankPledgeState = {
-  status: "idle" | "invalid" | "success" | "unavailable" | "error";
+  status: "idle" | "invalid" | "success" | "unavailable" | "limited" | "error";
   reference?: string;
   fieldErrors?: Partial<Record<DonationField, true>>;
 };
@@ -19,6 +20,12 @@ export async function pledgeBankTransfer(
   _previous: BankPledgeState,
   formData: FormData,
 ): Promise<BankPledgeState> {
+  if (isHoneypotFilled(formData)) {
+    return { status: "success" };
+  }
+  if (!(await allowRequest("bank"))) {
+    return { status: "limited" };
+  }
   const parsed = parseDonationInput({
     frequency: "once",
     currency: formData.get("currency"),

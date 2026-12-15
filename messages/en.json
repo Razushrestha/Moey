@@ -195,6 +195,8 @@
       "submitting": "Sending…",
       "invalid": "Please enter a valid email address.",
       "unavailable": "Newsletter signup will be enabled soon. In the meantime, you can reach us via the Contact page.",
+      "limited": "Too many attempts. Please try again in a few minutes.",
+      "honeypot": "Website (do not fill in)",
       "privacy": "We only send sanctuary news. You can unsubscribe at any time."
     }
   },
@@ -349,6 +351,7 @@
     "submitting": "Sending…",
     "success": "Thank you! Your message has been sent. We will reply as soon as possible.",
     "unavailable": "Messaging is not enabled on this site yet. Please try again later.",
+    "limited": "Too many attempts. Please try again in a few minutes.",
     "error": "Something went wrong. Please try again.",
     "honeypot": "Website (do not fill in)",
     "errors": {
@@ -407,6 +410,8 @@
       "body": "We are finishing the payment setup. Please try again very soon."
     },
     "error": "Something went wrong. Please try again.",
+    "limited": "Too many attempts. Please try again in a few minutes.",
+    "honeypot": "Website (do not fill in)",
     "productMonthly": "Monthly donation — {designation}",
     "errors": {
       "amount": "Please choose an amount of at least {minimum}.",
@@ -459,5 +464,47 @@
     "successBody": "Your gift is marked as received only when the transfer shows on the association's account. This form is not a payment.",
     "unavailable": "Recording transfers is not enabled on this site yet. You can still send the transfer using the details above.",
     "error": "Something went wrong. Please try again."
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "body": "This address does not match any page.",
+    "home": "Back to the homepage"
+  },
+  "CookieBanner": {
+    "text": "If you accept, the site remembers the campaign link (utm) that brought you here, so donations can be measured. No advertising cookie is set without that agreement.",
+    "accept": "Accept",
+    "decline": "Decline"
+  },
+  "LegalPage": {
+    "pending": "TODO(client): a lawyer must review this text against the Swiss nLPD and the GDPR before it can stand as the association's policy.",
+    "privacy": {
+      "title": "Privacy",
+      "intro": "This page describes the data the site stores today. It is not yet the association's official policy.",
+      "items": [
+        "A message (contact, visit or volunteer) stores the name, email address and the text you send.",
+        "A donation stores the name, email address, amount, currency, frequency and designation. Card numbers are not stored: payment happens at Stripe or PayPal.",
+        "The newsletter box stores a consent date only if you tick it.",
+        "After you agree, a measurement event may store the kind of action (donate click, checkout start, confirmed donation), the page and the link's utm parameters. That event does not store an IP address or an email.",
+        "No external analytics script loads unless the association has configured one and you have accepted."
+      ]
+    },
+    "cookies": {
+      "title": "Cookies",
+      "intro": "The site can be read with no cookie. Two first-party cookies exist only if you accept campaign-link measurement.",
+      "items": [
+        "moey_consent remembers your choice (accept or decline) for six months.",
+        "moey_utm remembers the source, medium and campaign of the link you opened, only after you accept.",
+        "If the association configures an analytics tool, its script is added only after you accept."
+      ]
+    },
+    "legal": {
+      "title": "Legal notice",
+      "intro": "Association Moey, a Swiss non-profit founded in 2013 by Lena Quénard in memory of the elephant Moey. The sanctuary in Sauraha, Nepal, opened in 2024.",
+      "items": [
+        "TODO(client): registered address, IDE number and the person responsible for publication.",
+        "Online donations are collected by Stripe or PayPal. A bank transfer is counted only after the association confirms it.",
+        "TODO(client): tax deductibility — nothing is claimed until the association confirms it in writing."
+      ]
+    }
   }
 }

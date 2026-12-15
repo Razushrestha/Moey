@@ -54,7 +54,8 @@ First e2e run needs browsers once: `npx playwright install chromium`.
 
 ```
 messages/            fr.json + en.json (all interface text — no hardcoded UI strings)
-src/app/[locale]/    all public pages, locale-prefixed
+src/app/(public)/[locale]/  public pages, URLs stay /fr and /en
+src/app/(admin)/admin/      French back office at /admin
 src/i18n/            routing, request config, navigation (next-intl)
 src/lib/db/          Mongoose connection + models (spec §7)
 src/lib/env.ts       grouped lazy env validation (Zod)
@@ -131,6 +132,44 @@ the link is emailed. Without them, the link is printed in the server log
 Editors can update elephants, campaigns, news, contact details and bank
 details, and confirm a pending bank transfer. Owners can also add editors.
 Public pages refresh from those edits (`revalidateTag`).
+
+## SEO, privacy and security (Phase 7)
+
+`/sitemap.xml` and `/robots.txt` cover the public pages in both languages.
+`/admin`, `/api` and the thank-you page are not indexed. Each public page
+sets a canonical URL and `hreflang` for `fr` and `en`. The share image is
+generated (`opengraph-image`). Organisation structured data uses only the
+published facts (name, 2013, Lena Quénard, Sauraha).
+
+`/privacy`, `/cookies` and `/legal` describe what the software stores and
+are marked `TODO(client)` until a lawyer reviews them (nLPD and GDPR).
+
+A cookie banner gates a first-party `utm` cookie and any analytics script
+from `NEXT_PUBLIC_ANALYTICS_SRC`. Donate clicks, checkout starts and
+confirmed donations are stored as events (no IP, no email) when MongoDB is
+configured. Forms and checkout creation are rate-limited per IP, and the
+donate, bank and newsletter forms use the same honeypot as enquiries.
+Stored articles are plain text (tags stripped). Security headers, including
+a Content-Security-Policy, are set in `next.config.ts`.
+
+## Backups and restore
+
+Before a migration, dump the database:
+
+```bash
+mongodump --uri "$MONGODB_URI" --archive=moey.archive.gz --gzip
+```
+
+Restore into a database you have already checked is the one you mean
+(`--drop` replaces matching collections):
+
+```bash
+mongorestore --uri "$MONGODB_URI" --archive=moey.archive.gz --gzip --drop
+```
+
+On Atlas, prefer a snapshot or point-in-time restore when the cluster
+provides it, and confirm donations and admin accounts on the restored
+database before the site uses it.
 
 Receipts are emailed from the webhook via **Resend** (`RESEND_API_KEY` +
 `EMAIL_FROM`); without them the payment is still recorded and a warning is

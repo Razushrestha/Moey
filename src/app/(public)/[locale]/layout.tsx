@@ -4,6 +4,8 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
+import { pageMetadata, siteUrl } from "@/lib/seo/metadata";
+import { PrivacyAnalytics } from "@/components/analytics/privacy-analytics";
 import { SkipLink } from "@/components/layout/skip-link";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -37,10 +39,15 @@ export async function generateMetadata({
 }: Pick<LayoutProps, "params">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Metadata" });
-
-  return {
+  const home = pageMetadata(locale, "", {
     title: t("title"),
     description: t("description"),
+  });
+
+  return {
+    metadataBase: new URL(siteUrl()),
+    ...home,
+    title: { default: t("title"), template: "%s — Association Moey" },
   };
 }
 
@@ -49,6 +56,22 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
   if (!hasLocale(routing.locales, locale)) {
     notFound();
   }
+  const t = await getTranslations({ locale, namespace: "Metadata" });
+  const organization = {
+    "@context": "https://schema.org",
+    "@type": "NGO",
+    name: "Association Moey",
+    url: siteUrl(),
+    foundingDate: "2013",
+    founder: { "@type": "Person", name: "Lena Quénard" },
+    description: t("description"),
+    areaServed: "Nepal",
+    location: {
+      "@type": "Place",
+      name: "Sauraha",
+      address: { addressLocality: "Sauraha", addressCountry: "NP" },
+    },
+  };
 
   return (
     <html
@@ -66,6 +89,13 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
           </main>
           <SiteFooter />
           <MobileDonateBar />
+          <PrivacyAnalytics scriptSrc={process.env.NEXT_PUBLIC_ANALYTICS_SRC ?? ""} />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(organization).replace(/</g, "\\u003c"),
+            }}
+          />
         </NextIntlClientProvider>
       </body>
     </html>

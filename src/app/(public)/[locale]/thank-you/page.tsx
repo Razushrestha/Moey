@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -23,7 +24,11 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Metadata.pages.thankYou" });
   // A payment confirmation is not content to index.
-  return { title: t("title"), description: t("description"), robots: { index: false } };
+  return pageMetadata(locale, "/thank-you", {
+    title: t("title"),
+    description: t("description"),
+    index: false,
+  });
 }
 
 interface SessionSummary {

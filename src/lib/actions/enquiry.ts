@@ -3,11 +3,12 @@
 import { z } from "zod";
 import { ENQUIRY_TYPES } from "@/lib/db/models";
 import { saveEnquiryRecord } from "@/lib/data/queries";
+import { allowRequest, isHoneypotFilled } from "@/lib/security/request";
 
 /*
  * Contact / visit / volunteer enquiry forms (spec §5.7/§5.9).
  * - Server-side Zod validation (never trust the browser, spec §8 mindset)
- * - Honeypot anti-spam (spec §11); rate limiting arrives with Phase 7
+ * - Honeypot and a per-IP rate limit (spec §11)
  * - Persists to MongoDB when configured; otherwise answers honestly that
  *   the form is not connected yet. A success is NEVER faked for users
  *   (only for bots, whose submissions are silently dropped).
@@ -21,7 +22,7 @@ const enquirySchema = z.object({
 });
 
 export type EnquiryState = {
-  status: "idle" | "success" | "invalid" | "unavailable" | "error";
+  status: "idle" | "success" | "invalid" | "unavailable" | "limited" | "error";
   fieldErrors?: Partial<Record<"name" | "email" | "message", true>>;
 };
 
@@ -31,9 +32,11 @@ export async function submitEnquiry(
 ): Promise<EnquiryState> {
   // Honeypot: bots fill the invisible "website" field. Pretend it worked
   // and store nothing.
-  const honeypot = formData.get("website");
-  if (typeof honeypot === "string" && honeypot.length > 0) {
+  if (isHoneypotFilled(formData)) {
     return { status: "success" };
+  }
+  if (!(await allowRequest("enquiry"))) {
+    return { status: "limited" };
   }
 
   const parsed = enquirySchema.safeParse({

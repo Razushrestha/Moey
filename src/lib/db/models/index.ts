@@ -28,4 +28,6 @@ export { Admin, ADMIN_ROLES } from "./admin";
 export type { Admin as AdminDoc, AdminRole } from "./admin";
 export { VerificationToken } from "./verification-token";
 export { AuthAccount } from "./auth-account";
+export { AnalyticsEvent, ANALYTICS_EVENTS } from "./analytics-event";
+export type { AnalyticsEvent as AnalyticsEventDoc, AnalyticsEventName } from "./analytics-event";
 export type { LocalizedString } from "./shared";

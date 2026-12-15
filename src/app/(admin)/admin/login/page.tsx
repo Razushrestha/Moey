@@ -22,7 +22,9 @@ export default async function AdminLoginPage({
           ? t.invalid
           : error === "unavailable"
             ? t.unavailable
-            : error
+            : error === "limited"
+              ? t.limited
+              : error
               ? t.error
               : null;
 

@@ -1,6 +1,7 @@
 "use server";
 
 import { z } from "zod";
+import { allowRequest, isHoneypotFilled } from "@/lib/security/request";
 
 /*
  * Newsletter signup — STUB.
@@ -15,13 +16,19 @@ const emailSchema = z.object({
 });
 
 export type NewsletterState = {
-  status: "idle" | "invalid" | "unavailable";
+  status: "idle" | "invalid" | "unavailable" | "limited";
 };
 
 export async function subscribeNewsletter(
   _previous: NewsletterState,
   formData: FormData,
 ): Promise<NewsletterState> {
+  if (isHoneypotFilled(formData)) {
+    return { status: "unavailable" };
+  }
+  if (!(await allowRequest("newsletter", 5))) {
+    return { status: "limited" };
+  }
   const parsed = emailSchema.safeParse({ email: formData.get("email") });
   if (!parsed.success) {
     return { status: "invalid" };

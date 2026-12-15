@@ -12,6 +12,7 @@ import {
   postInputSchema,
   settingsInputSchema,
 } from "@/lib/admin/schemas";
+import { toPlainText } from "@/lib/security/text";
 
 function numberField(formData: FormData, name: string): number {
   return Number(formData.get(name));
@@ -37,9 +38,9 @@ export async function saveElephant(formData: FormData): Promise<void> {
     { slug: input.slug },
     {
       $set: {
-        name: input.name,
-        story: { fr: input.storyFr, en: input.storyEn },
-        needs: { fr: input.needsFr, en: input.needsEn },
+        name: toPlainText(input.name),
+        story: { fr: toPlainText(input.storyFr), en: toPlainText(input.storyEn) },
+        needs: { fr: toPlainText(input.needsFr), en: toPlainText(input.needsEn) },
         videoUrl: input.videoUrl,
         order: input.order,
         published: input.published,
@@ -72,8 +73,8 @@ export async function saveCampaign(formData: FormData): Promise<void> {
     { slug: input.slug },
     {
       $set: {
-        title: { fr: input.titleFr, en: input.titleEn },
-        body: { fr: input.bodyFr, en: input.bodyEn },
+        title: { fr: toPlainText(input.titleFr), en: toPlainText(input.titleEn) },
+        body: { fr: toPlainText(input.bodyFr), en: toPlainText(input.bodyEn) },
         goalMinor: input.goalMinor,
         offlineRaisedMinor: input.offlineRaisedMinor,
         currency: input.currency,
@@ -110,9 +111,9 @@ export async function savePost(formData: FormData): Promise<void> {
     { slug: input.slug },
     {
       $set: {
-        title: { fr: input.titleFr, en: input.titleEn },
-        excerpt: { fr: input.excerptFr, en: input.excerptEn },
-        body: { fr: input.bodyFr, en: input.bodyEn },
+        title: { fr: toPlainText(input.titleFr), en: toPlainText(input.titleEn) },
+        excerpt: { fr: toPlainText(input.excerptFr), en: toPlainText(input.excerptEn) },
+        body: { fr: toPlainText(input.bodyFr), en: toPlainText(input.bodyEn) },
         publishedAt,
       },
       $setOnInsert: { slug: input.slug },
@@ -147,14 +148,14 @@ export async function saveSettings(formData: FormData): Promise<void> {
         contact: {
           email: input.email,
           whatsapp: input.whatsapp,
-          address: { fr: input.addressFr, en: input.addressEn },
+          address: { fr: toPlainText(input.addressFr), en: toPlainText(input.addressEn) },
         },
         bankDetails: {
-          accountHolder: input.accountHolder,
+          accountHolder: toPlainText(input.accountHolder),
           iban: input.iban,
           bic: input.bic,
-          bankName: input.bankName,
-          note: { fr: input.noteFr, en: input.noteEn },
+          bankName: toPlainText(input.bankName),
+          note: { fr: toPlainText(input.noteFr), en: toPlainText(input.noteEn) },
         },
       },
       $setOnInsert: { key: SETTINGS_KEY },

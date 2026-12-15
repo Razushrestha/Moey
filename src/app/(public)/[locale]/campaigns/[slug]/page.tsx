@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { useLocale, useTranslations } from "next-intl";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
@@ -31,7 +32,10 @@ export async function generateMetadata({
   const campaign = await getCampaign(slug);
   if (!campaign) return {};
   const title = campaign.title[locale as "fr" | "en"];
-  return { title, description: campaign.body[locale as "fr" | "en"].slice(0, 160) };
+  return pageMetadata(locale, `/campaigns/${slug}`, {
+    title,
+    description: campaign.body[locale as "fr" | "en"].slice(0, 160),
+  });
 }
 
 export default async function CampaignDetailPage({

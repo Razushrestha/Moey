@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { useLocale, useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { getContactSettings } from "@/lib/data/cached";
@@ -13,7 +14,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Metadata.pages.contact" });
-  return { title: t("title"), description: t("description") };
+  return pageMetadata(locale, "/contact", { title: t("title"), description: t("description") });
 }
 
 export default async function ContactPage() {

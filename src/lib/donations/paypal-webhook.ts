@@ -94,6 +94,12 @@ export async function handlePaypalEvent(
         elephantSlug: links.elephantSlug,
       });
       if (created) {
+        const { recordAnalytics } = await import("@/lib/analytics/record");
+        await recordAnalytics({
+          event: "donation_completed",
+          locale: meta.locale,
+          path: "/donate",
+        });
         await sendReceipt({
           to: meta.email,
           name: meta.name,

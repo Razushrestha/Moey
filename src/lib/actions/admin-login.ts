@@ -6,6 +6,7 @@ import { signIn } from "@/lib/auth";
 import { ensureSeedAdmins } from "@/lib/auth";
 import { dbConnect } from "@/lib/db/mongoose";
 import { Admin } from "@/lib/db/models";
+import { allowRequest } from "@/lib/security/request";
 
 function fail(code: string): never {
   redirect(`/admin/login?error=${code}`);
@@ -15,6 +16,7 @@ function fail(code: string): never {
 export async function requestMagicLink(formData: FormData): Promise<void> {
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   if (!z.email().safeParse(email).success) fail("invalid");
+  if (!(await allowRequest("admin-login", 5))) fail("limited");
   if (!process.env.MONGODB_URI || !process.env.AUTH_SECRET) fail("unavailable");
 
   await ensureSeedAdmins();

@@ -56,6 +56,10 @@ export function BankPledgeForm({
   return (
     <form action={formAction} noValidate className="mt-6 flex flex-col gap-5">
       <input type="hidden" name="locale" value={locale} />
+      <div aria-hidden="true" className="hidden">
+        <label htmlFor="bank-website">{tForm("honeypot")}</label>
+        <input id="bank-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
       <input type="hidden" name="currency" value={currency} />
       <input type="hidden" name="amountMinor" value={amountMinor} />
 
@@ -201,6 +205,9 @@ export function BankPledgeForm({
         <p role="status" className="text-sm text-ink-700">
           {t("unavailable")}
         </p>
+      )}
+      {state.status === "limited" && (
+        <p role="alert" className="text-sm font-medium text-donate-700">{tForm("limited")}</p>
       )}
       {state.status === "error" && (
         <p role="alert" className="text-sm font-medium text-donate-700">

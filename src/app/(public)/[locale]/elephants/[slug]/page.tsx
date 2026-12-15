@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { useLocale, useTranslations } from "next-intl";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
@@ -31,7 +32,10 @@ export async function generateMetadata({
   const elephant = await getElephant(slug);
   if (!elephant) return {};
   const story = elephant.story[locale as "fr" | "en"];
-  return { title: elephant.name, description: story.slice(0, 160) };
+  return pageMetadata(locale, `/elephants/${slug}`, {
+    title: elephant.name,
+    description: story.slice(0, 160),
+  });
 }
 
 export default async function ElephantDetailPage({

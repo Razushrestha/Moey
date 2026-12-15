@@ -116,6 +116,15 @@ export async function handleStripeEvent(
         elephantSlug: metadata.elephantSlug || undefined,
       });
       if (created) {
+        const { recordAnalytics } = await import("@/lib/analytics/record");
+        await recordAnalytics({
+          event: "donation_completed",
+          locale: metadata.locale === "en" ? "en" : "fr",
+          path: "/donate",
+          utmSource: metadata.utmSource || undefined,
+          utmMedium: metadata.utmMedium || undefined,
+          utmCampaign: metadata.utmCampaign || undefined,
+        });
         await deps.sendReceipt({
           to: email,
           name: metadata.donorName ?? session.customer_details?.name ?? "",
@@ -174,6 +183,15 @@ export async function handleStripeEvent(
           elephantSlug: metadata.elephantSlug || undefined,
         });
         if (created) {
+          const { recordAnalytics } = await import("@/lib/analytics/record");
+          await recordAnalytics({
+            event: "donation_completed",
+            locale: metadata.locale === "en" ? "en" : "fr",
+            path: "/donate",
+            utmSource: metadata.utmSource || undefined,
+            utmMedium: metadata.utmMedium || undefined,
+            utmCampaign: metadata.utmCampaign || undefined,
+          });
           await deps.sendReceipt({
             to: email,
             name: metadata.donorName ?? "",

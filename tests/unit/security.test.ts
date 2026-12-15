@@ -1,0 +1,50 @@
+import { describe, expect, it } from "vitest";
+import { contentSecurityPolicy } from "@/lib/security/csp";
+import { rateLimit, resetRateLimits } from "@/lib/security/rate-limit";
+import { toPlainText } from "@/lib/security/text";
+import { pageMetadata, siteUrl } from "@/lib/seo/metadata";
+
+describe("rate limit", () => {
+  it("blocks once the window is full", () => {
+    resetRateLimits();
+    expect(rateLimit("enquiry:1", 2, 1_000, 0)).toBe(true);
+    expect(rateLimit("enquiry:1", 2, 1_000, 10)).toBe(true);
+    expect(rateLimit("enquiry:1", 2, 1_000, 20)).toBe(false);
+    expect(rateLimit("enquiry:1", 2, 1_000, 1_000)).toBe(true);
+  });
+});
+
+describe("plain text", () => {
+  it("strips tags before content is stored", () => {
+    expect(toPlainText("  Bonjour <script>alert(1)</script> ")).toBe("Bonjour alert(1)");
+  });
+});
+
+describe("content security policy", () => {
+  it("allows eval only in development and frames only the nocookie player", () => {
+    const production = contentSecurityPolicy({ dev: false });
+    expect(production).not.toContain("unsafe-eval");
+    expect(production).toContain("frame-ancestors 'none'");
+    expect(production).toContain("https://www.youtube-nocookie.com");
+    expect(contentSecurityPolicy({ dev: true })).toContain("unsafe-eval");
+  });
+});
+
+describe("page metadata", () => {
+  it("publishes a canonical URL and both languages", () => {
+    const previous = process.env.NEXT_PUBLIC_BASE_URL;
+    process.env.NEXT_PUBLIC_BASE_URL = "https://association-moey.example";
+    const meta = pageMetadata("en", "/about", {
+      title: "About",
+      description: "The association",
+    });
+    expect(siteUrl()).toBe("https://association-moey.example");
+    expect(meta.alternates?.canonical).toBe("https://association-moey.example/en/about");
+    expect(meta.alternates?.languages).toMatchObject({
+      fr: "https://association-moey.example/fr/about",
+      en: "https://association-moey.example/en/about",
+      "x-default": "https://association-moey.example/fr/about",
+    });
+    process.env.NEXT_PUBLIC_BASE_URL = previous;
+  });
+});

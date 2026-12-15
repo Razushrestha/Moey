@@ -10,6 +10,7 @@ import {
 } from "@/lib/donations/paypal";
 import { encodePaypalMeta } from "@/lib/donations/paypal-meta";
 import { parseDonationInput } from "@/lib/donations/input";
+import { readConsentedUtm, recordAnalytics } from "@/lib/analytics/record";
 import type { DonateState } from "./donate";
 
 /*
@@ -39,6 +40,13 @@ export async function createPaypalCheckout(
   if (!parsed.ok) {
     return { status: "invalid", fieldErrors: parsed.fieldErrors };
   }
+  const utm = await readConsentedUtm();
+  await recordAnalytics({
+    event: "checkout_start",
+    locale: parsed.data.locale,
+    path: `/${parsed.data.locale}/donate`,
+    ...utm,
+  });
   const input = parsed.data;
 
   try {

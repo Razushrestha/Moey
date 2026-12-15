@@ -80,6 +80,10 @@ export function DonateForm({
       <input type="hidden" name="currency" value={currency} />
       <input type="hidden" name="amountMinor" value={amountMinor} />
       <input type="hidden" name="locale" value={locale} />
+      <div aria-hidden="true" className="hidden">
+        <label htmlFor="donate-website">{t("honeypot")}</label>
+        <input id="donate-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
 
       {cancelled && (
         <p
@@ -315,6 +319,11 @@ export function DonateForm({
       {state.status === "error" && (
         <p role="alert" className="text-sm font-medium text-donate-700">
           {t("error")}
+        </p>
+      )}
+      {state.status === "limited" && (
+        <p role="alert" className="text-sm font-medium text-donate-700">
+          {t("limited")}
         </p>
       )}
     </form>
