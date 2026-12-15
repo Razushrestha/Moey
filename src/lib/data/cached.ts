@@ -3,6 +3,7 @@ import {
   fetchCampaignBySlug,
   fetchCampaigns,
   fetchContactSettings,
+  fetchDonationSettings,
   fetchElephantBySlug,
   fetchElephants,
   fetchPostBySlug,
@@ -11,6 +12,7 @@ import {
 import type {
   CampaignView,
   ContactSettingsView,
+  DonationSettingsView,
   ElephantView,
   PostView,
 } from "./types";
@@ -68,4 +70,11 @@ export async function getContactSettings(): Promise<ContactSettingsView> {
   cacheLife("hours");
   cacheTag("settings");
   return fetchContactSettings();
+}
+
+export async function getDonationSettings(): Promise<DonationSettingsView> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("settings");
+  return fetchDonationSettings();
 }

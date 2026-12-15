@@ -40,12 +40,21 @@ every placeholder._
 - [ ] **King Baudouin Foundation support** — exact wording + logo permission.
 - [ ] **"Where your money goes" figures** — client-supplied numbers only.
 - [ ] **Donation amounts CHF & EUR** (monthly + once) and **all impact lines**
-  — defaults exist only for USD (monthly 15/30/60, once 33/100/500, spec §6).
+  — spec §6 defines USD only (monthly 15/30/60, once 33/100/500); the same
+  numbers are used provisionally for CHF/EUR in `src/lib/donations/config.ts`.
+  Once confirmed, edit them in admin settings (Phase 6) or that file.
 - [ ] **"Feed for a day" = 33** — approve the 1,000/month ÷ ~30 derivation.
-- [ ] **Major gifts list** — confirm the 7 USD amounts from the current
-  donate page (spec §6).
+- [ ] **Major gifts list** — confirm the 8 USD amounts from the current
+  donate page (spec §6, `MAJOR_GIFT_DEFAULTS` in `src/lib/donations/config.ts`).
 - [ ] **Tax receipt & deductibility text** — do NOT publish any tax claim
-  until confirmed in writing.
+  until confirmed in writing. The receipt email (`src/lib/email/receipt.ts`)
+  currently confirms the payment only.
+- [ ] **Receipt email wording** — approve the FR/EN text in
+  `messages/*` → `ReceiptEmail`, and the verified sender (`EMAIL_FROM`).
+- [ ] **FX / CHF base amounts** — non-CHF donations store no CHF conversion
+  yet (`Donation.baseAmountMinor` is empty for them). Once the live Stripe
+  account exists, confirm its settlement currency is CHF and implement
+  balance-transaction-based conversion (see `src/lib/donations/webhook.ts`).
 - [ ] **Bank transfer details** — account holder, IBAN, BIC, bank name,
   reference note (FR/EN).
 

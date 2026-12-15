@@ -75,6 +75,36 @@ docs/CONTENT-TODO.md client placeholders that must not be invented
 - Missing client content is a marked `TODO(client)` listed in
   `docs/CONTENT-TODO.md` — never invent facts.
 
+## Donations (Stripe, Phase 4)
+
+The donate flow uses **Stripe Checkout** (hosted payment page — card data
+never touches this app). A donation is recorded **only** when Stripe's
+webhook confirms the payment (`src/app/api/webhooks/stripe/route.ts`);
+handlers are idempotent. Monthly gifts are Stripe subscriptions; renewals
+are recorded from `invoice.paid` (`billing_reason = subscription_cycle`).
+
+Local development with real test-mode payments:
+
+```bash
+# 1. Fill in .env.local: STRIPE_SECRET_KEY (test key) + NEXT_PUBLIC_BASE_URL
+# 2. Forward webhooks to the app:
+stripe listen --forward-to localhost:3000/api/webhooks/stripe
+# 3. Copy the printed whsec_... into STRIPE_WEBHOOK_SECRET
+# 4. Donate with the test card 4242 4242 4242 4242, any future date/CVC
+```
+
+Production: create the webhook endpoint in the Stripe dashboard
+(Développeurs → Webhooks) pointing to
+`https://<domain>/api/webhooks/stripe` with the events
+`checkout.session.completed`, `checkout.session.async_payment_succeeded`,
+`invoice.paid` and `customer.subscription.deleted`, then set
+`STRIPE_WEBHOOK_SECRET`.
+
+Receipts are emailed from the webhook via **Resend** (`RESEND_API_KEY` +
+`EMAIL_FROM`); without them the payment is still recorded and a warning is
+logged instead. The receipt wording — and any tax-deductibility statement —
+is TODO(client) and deliberately absent until supplied.
+
 ## Deployment & backups
 
 Full deployment guide, launch checklist, redirects and the backup/restore

@@ -24,8 +24,11 @@ const donationSchema = new Schema(
     // Amount charged, in the donation currency's minor units.
     amountMinor: minorUnitsField,
     currency: { type: String, enum: CURRENCY_VALUES, required: true },
-    // Amount converted to the base currency (CHF) for campaign totals (spec §8).
-    baseAmountMinor: minorUnitsField,
+    // Amount converted to the base currency (CHF) for campaign totals
+    // (spec §8). Optional: set exactly for CHF donations; non-CHF conversions
+    // come from Stripe balance transactions once the live account exists —
+    // never from invented rates (TODO(client) FX, see docs/CONTENT-TODO.md).
+    baseAmountMinor: { ...minorUnitsField, required: false },
     frequency: { type: String, enum: DONATION_FREQUENCIES, required: true },
     provider: { type: String, enum: DONATION_PROVIDERS, required: true },
     // Provider-side reference (Stripe session/payment intent, PayPal order,

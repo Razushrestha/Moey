@@ -1,0 +1,110 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
+import { getDonationSettings } from "@/lib/data/cached";
+import type { DonationSettingsView } from "@/lib/data/types";
+import { MAJOR_GIFT_DEFAULTS } from "@/lib/donations/config";
+import { formatMoney } from "@/lib/money";
+import { Section } from "@/components/ui/section";
+import { DonateForm } from "@/components/forms/donate-form";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata.pages.donate" });
+  return { title: t("title"), description: t("description") };
+}
+
+export default async function DonatePage() {
+  const settings = await getDonationSettings();
+  return <DonateView settings={settings} />;
+}
+
+/** Placeholder shown while the client form hydrates (it reads the URL). */
+function DonateFormSkeleton() {
+  return (
+    <div
+      aria-hidden="true"
+      className="h-[42rem] animate-pulse rounded-2xl bg-sand-100"
+    />
+  );
+}
+
+function DonateView({ settings }: { settings: DonationSettingsView }) {
+  const t = useTranslations("DonatePage");
+  const tAmounts = useTranslations("Home.amounts");
+  const locale = useLocale();
+
+  return (
+    <>
+      <Section labelledBy="donate-title">
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:items-start">
+          <div className="flex flex-col gap-4">
+            <h1
+              id="donate-title"
+              className="font-serif text-4xl text-ink-900 sm:text-5xl"
+            >
+              {t("title")}
+            </h1>
+            <p className="text-lg leading-relaxed text-ink-700">{t("intro")}</p>
+            <p className="leading-relaxed text-ink-700">{t("monthlyNote")}</p>
+          </div>
+          <Suspense fallback={<DonateFormSkeleton />}>
+            <DonateForm {...settings} />
+          </Suspense>
+        </div>
+      </Section>
+
+      <Section labelledBy="major-gifts-title" className="bg-white pt-0">
+        <div className="max-w-2xl">
+          <h2 id="major-gifts-title" className="font-serif text-2xl text-ink-900">
+            {t("majorGiftsTitle")}
+          </h2>
+          <p className="mt-2 leading-relaxed text-ink-700">
+            {tAmounts("intro")}
+          </p>
+        </div>
+        <ul className="mt-8 divide-y divide-ink-900/10 border-y border-ink-900/10">
+          {MAJOR_GIFT_DEFAULTS.map((gift) => (
+            <li
+              key={gift.key}
+              className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-8"
+            >
+              <span className="w-32 shrink-0 font-serif text-2xl text-forest-800">
+                {formatMoney(gift.amountMinor, "USD", locale)}
+              </span>
+              <span className="leading-relaxed text-ink-700">
+                {tAmounts(`items.${gift.key}`)}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 text-sm italic text-ink-500">{tAmounts("footnote")}</p>
+      </Section>
+
+      <Section labelledBy="other-ways-title" className="pt-0">
+        <div className="max-w-2xl">
+          <h2 id="other-ways-title" className="font-serif text-2xl text-ink-900">
+            {t("otherWays.title")}
+          </h2>
+          <div className="mt-4 flex flex-col gap-4">
+            <p className="leading-relaxed text-ink-700">
+              <span className="font-semibold text-ink-900">PayPal — </span>
+              {t("otherWays.paypal")}
+            </p>
+            <p className="leading-relaxed text-ink-700">
+              <span className="font-semibold text-ink-900">
+                {t("otherWays.bankTitle")} —{" "}
+              </span>
+              {t("otherWays.bank")}
+            </p>
+          </div>
+        </div>
+      </Section>
+    </>
+  );
+}

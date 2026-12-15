@@ -46,3 +46,15 @@ export interface ContactSettingsView {
   whatsapp: string;
   address: LocalizedString;
 }
+
+export interface AmountOptionView {
+  amountMinor: number;
+  impactLine: LocalizedString;
+}
+
+/** Donate-page amounts: Settings document when configured, spec §6 defaults otherwise. */
+export interface DonationSettingsView {
+  monthlyAmounts: Record<Currency, AmountOptionView[]>;
+  onceAmounts: Record<Currency, AmountOptionView[]>;
+  customMinimumMinor: Record<Currency, number>;
+}

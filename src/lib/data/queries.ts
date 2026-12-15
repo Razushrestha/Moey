@@ -14,9 +14,17 @@ import {
   seedElephants,
   seedPosts,
 } from "@/lib/content/seed";
+import {
+  DEFAULT_CUSTOM_MINIMUM_MINOR,
+  DEFAULT_MONTHLY_AMOUNTS,
+  DEFAULT_ONCE_AMOUNTS,
+} from "@/lib/donations/config";
+import { CURRENCIES, type Currency } from "@/lib/money";
 import type {
+  AmountOptionView,
   CampaignView,
   ContactSettingsView,
+  DonationSettingsView,
   ElephantView,
   PostView,
 } from "./types";
@@ -142,6 +150,71 @@ export async function fetchContactSettings(): Promise<ContactSettingsView> {
     address: {
       fr: doc.contact?.address?.fr ?? "",
       en: doc.contact?.address?.en ?? "",
+    },
+  };
+}
+
+const defaultAmountsView = (amounts: number[]): AmountOptionView[] =>
+  amounts.map((amountMinor) => ({ amountMinor, impactLine: { fr: "", en: "" } }));
+
+/*
+ * Donate-page amounts: the Settings document wins once admin configures it
+ * (Phase 6); until then the spec §6 defaults apply. Per currency, an empty
+ * configured list falls back to the defaults so a partially configured
+ * document never breaks the form.
+ */
+export async function fetchDonationSettings(): Promise<DonationSettingsView> {
+  const fallback: DonationSettingsView = {
+    monthlyAmounts: {
+      CHF: defaultAmountsView(DEFAULT_MONTHLY_AMOUNTS.CHF),
+      EUR: defaultAmountsView(DEFAULT_MONTHLY_AMOUNTS.EUR),
+      USD: defaultAmountsView(DEFAULT_MONTHLY_AMOUNTS.USD),
+    },
+    onceAmounts: {
+      CHF: defaultAmountsView(DEFAULT_ONCE_AMOUNTS.CHF),
+      EUR: defaultAmountsView(DEFAULT_ONCE_AMOUNTS.EUR),
+      USD: defaultAmountsView(DEFAULT_ONCE_AMOUNTS.USD),
+    },
+    customMinimumMinor: { ...DEFAULT_CUSTOM_MINIMUM_MINOR },
+  };
+
+  if (!hasDatabase()) return fallback;
+  await dbConnect();
+  const doc = await Settings.findOne({ key: SETTINGS_KEY }).lean();
+  if (!doc) return fallback;
+
+  const resolve = (
+    configured: { amountMinor: number; impactLine?: { fr?: string; en?: string } }[] | undefined,
+    defaults: number[],
+  ): AmountOptionView[] =>
+    configured && configured.length > 0
+      ? configured.map((option) => ({
+          amountMinor: option.amountMinor,
+          impactLine: {
+            fr: option.impactLine?.fr ?? "",
+            en: option.impactLine?.en ?? "",
+          },
+        }))
+      : defaultAmountsView(defaults);
+
+  const perCurrency = (
+    source: Record<Currency, { amountMinor: number }[] | undefined> | undefined,
+    defaults: Record<Currency, number[]>,
+  ): Record<Currency, AmountOptionView[]> =>
+    Object.fromEntries(
+      CURRENCIES.map((currency) => [
+        currency,
+        resolve(source?.[currency], defaults[currency]),
+      ]),
+    ) as Record<Currency, AmountOptionView[]>;
+
+  return {
+    monthlyAmounts: perCurrency(doc.monthlyAmounts, DEFAULT_MONTHLY_AMOUNTS),
+    onceAmounts: perCurrency(doc.onceAmounts, DEFAULT_ONCE_AMOUNTS),
+    customMinimumMinor: {
+      CHF: doc.customMinimumMinor?.CHF ?? DEFAULT_CUSTOM_MINIMUM_MINOR.CHF,
+      EUR: doc.customMinimumMinor?.EUR ?? DEFAULT_CUSTOM_MINIMUM_MINOR.EUR,
+      USD: doc.customMinimumMinor?.USD ?? DEFAULT_CUSTOM_MINIMUM_MINOR.USD,
     },
   };
 }

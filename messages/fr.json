@@ -38,6 +38,14 @@
       "contact": {
         "title": "Contact",
         "description": "Contactez l'Association Moey : questions, visites du sanctuaire, bénévolat, partenariats."
+      },
+      "donate": {
+        "title": "Faire un don",
+        "description": "Soutenez Lucky Kali et Begam Kali : don unique ou mensuel pour la nourriture, les soins et les abris du sanctuaire de l'Association Moey à Sauraha, au Népal."
+      },
+      "thankYou": {
+        "title": "Merci",
+        "description": "Confirmation de votre don à l'Association Moey."
       }
     }
   },
@@ -348,5 +356,90 @@
       "email": "Veuillez saisir une adresse e-mail valide.",
       "message": "Veuillez écrire un message."
     }
+  },
+  "DonatePage": {
+    "title": "Faire un don",
+    "intro": "Votre don aide Lucky, Begam et le sanctuaire de Sauraha : nourriture adaptée, soins des pieds, abris sûrs — loin des chaînes.",
+    "monthlyNote": "Le don mensuel est le plus utile : il nous permet de planifier les repas et les soins dans la durée.",
+    "majorGiftsTitle": "Ce que votre don rend possible",
+    "otherWays": {
+      "title": "Autres façons de donner",
+      "paypal": "les dons par PayPal arrivent bientôt.",
+      "bankTitle": "Virement bancaire",
+      "bank": "les coordonnées bancaires seront publiées ici prochainement."
+    }
+  },
+  "DonateForm": {
+    "frequencyLabel": "Fréquence",
+    "frequency": {
+      "monthly": "Don mensuel",
+      "once": "Don unique",
+      "monthlyHint": "Le plus utile"
+    },
+    "currencyLabel": "Monnaie",
+    "amountLabel": "Montant",
+    "customAmountLabel": "Autre montant",
+    "customAmountHint": "Minimum {minimum}.",
+    "designationLabel": "Affectation",
+    "designations": {
+      "general": "Là où le besoin est le plus urgent",
+      "feed-day": "Nourrir un éléphant pour une journée",
+      "vet-care": "Soins vétérinaires",
+      "night-shelter": "Un abri de nuit pour Begam",
+      "lucky-kali": "Parrainer Lucky Kali",
+      "begam-kali": "Parrainer Begam Kali"
+    },
+    "donorTitle": "Vos coordonnées",
+    "name": "Votre nom",
+    "email": "Votre adresse e-mail",
+    "newsletterLabel": "Je souhaite recevoir des nouvelles du sanctuaire par e-mail.",
+    "newsletterNote": "Nous n'envoyons que des nouvelles du sanctuaire. Désinscription possible à tout moment.",
+    "submit": "Faire un don",
+    "submitAmount": "Donner {amount}",
+    "submitting": "Redirection vers le paiement…",
+    "secureNote": "Paiement sécurisé par Stripe. Vos données bancaires ne passent jamais par notre site.",
+    "cancelled": "Votre paiement a été annulé — aucun montant n'a été prélevé.",
+    "unavailable": {
+      "title": "Les paiements en ligne ne sont pas encore activés",
+      "body": "Nous finalisons la configuration des paiements. Merci de réessayer très bientôt."
+    },
+    "error": "Une erreur est survenue. Veuillez réessayer.",
+    "productMonthly": "Don mensuel — {designation}",
+    "errors": {
+      "amount": "Veuillez choisir un montant d'au moins {minimum}.",
+      "name": "Veuillez indiquer votre nom.",
+      "email": "Veuillez saisir une adresse e-mail valide."
+    }
+  },
+  "ThankYouPage": {
+    "paid": {
+      "title": "Merci pour votre don !",
+      "body": "Votre paiement est confirmé. Merci de soutenir Lucky, Begam et le sanctuaire de Sauraha.",
+      "bodyAmount": "Votre paiement de {amount} est confirmé. Merci de soutenir Lucky, Begam et le sanctuaire de Sauraha.",
+      "monthlyNote": "Votre don mensuel est maintenant actif. Pour toute question ou pour le modifier, contactez-nous.",
+      "emailNote": "Vous recevrez une confirmation par e-mail."
+    },
+    "notPaid": {
+      "title": "Le paiement n'a pas abouti",
+      "body": "Aucun montant n'a été prélevé. Vous pouvez réessayer quand vous le souhaitez.",
+      "retry": "Réessayer"
+    },
+    "generic": {
+      "title": "Merci !",
+      "body": "Si vous venez de finaliser un don, merci ! En cas de question, contactez-nous via la page Contact.",
+      "bodyUnknownSession": "Nous n'avons pas pu vérifier cette session de paiement. En cas de question ou de doute, contactez-nous via la page Contact."
+    },
+    "backHome": "Retour à l'accueil",
+    "seeElephants": "Voir nos éléphants"
+  },
+  "ReceiptEmail": {
+    "subject": "Merci pour votre don — Association Moey",
+    "greeting": "Bonjour,",
+    "greetingNamed": "Bonjour {name},",
+    "confirmation": "Nous confirmons la réception de votre {frequency} de {amount} — affectation : {designation}. Merci de soutenir Lucky, Begam et le sanctuaire de Sauraha.",
+    "frequencyOnce": "don unique",
+    "frequencyMonthly": "don mensuel",
+    "closing": "Cet e-mail confirme la réception de votre paiement. Pour toute question, écrivez-nous via la page contact de notre site.",
+    "signature": "L'équipe de l'Association Moey"
   }
 }

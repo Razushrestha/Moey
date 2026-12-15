@@ -2,6 +2,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Section } from "@/components/ui/section";
 import { formatMoney } from "@/lib/money";
+import { MAJOR_GIFT_DEFAULTS } from "@/lib/donations/config";
 
 /**
  * "What your gift makes possible" (spec §5/§6). The figures come from the
@@ -9,16 +10,6 @@ import { formatMoney } from "@/lib/money";
  * are marked TODO(client) to confirm. Amounts in USD (spec §6).
  * TODO(client): confirm every line, incl. the 33 "feed for a day" figure.
  */
-const ITEMS = [
-  { amountMinor: 3300, key: "feedDay" },
-  { amountMinor: 10000, key: "vet" },
-  { amountMinor: 20000, key: "tools" },
-  { amountMinor: 50000, key: "supplements" },
-  { amountMinor: 100000, key: "monthFood" },
-  { amountMinor: 200000, key: "security" },
-  { amountMinor: 250000, key: "soilSand" },
-  { amountMinor: 1200000, key: "yearFood" },
-] as const;
 
 export function AmountsImpact() {
   const t = useTranslations("Home.amounts");
@@ -37,7 +28,7 @@ export function AmountsImpact() {
       </div>
 
       <ul className="mt-10 divide-y divide-ink-900/10 border-y border-ink-900/10">
-        {ITEMS.map((item) => (
+        {MAJOR_GIFT_DEFAULTS.map((item) => (
           <li
             key={item.key}
             className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-8"
