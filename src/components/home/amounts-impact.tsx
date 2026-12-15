@@ -27,16 +27,16 @@ export function AmountsImpact() {
         <p className="mt-4 text-lg leading-relaxed text-ink-700">{t("intro")}</p>
       </div>
 
-      <ul className="mt-10 divide-y divide-ink-900/10 border-y border-ink-900/10">
+      <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {MAJOR_GIFT_DEFAULTS.map((item) => (
           <li
             key={item.key}
-            className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-8"
+            className="flex flex-col gap-2 rounded-2xl border border-ink-900/10 bg-sand-50 px-4 py-5"
           >
-            <span className="w-32 shrink-0 font-serif text-2xl text-forest-800">
+            <span className="font-serif text-2xl text-forest-800">
               {formatMoney(item.amountMinor, "USD", locale)}
             </span>
-            <span className="leading-relaxed text-ink-700">
+            <span className="text-sm leading-snug text-ink-700">
               {t(`items.${item.key}`)}
             </span>
           </li>
