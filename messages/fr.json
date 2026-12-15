@@ -12,13 +12,148 @@
     "impact": "Nos actions",
     "visit": "Visiter",
     "news": "Actualités",
+    "about": "À propos",
+    "contact": "Contact",
+    "privacy": "Confidentialité",
+    "cookies": "Cookies",
+    "legal": "Mentions légales",
     "donate": "Faire un don",
     "skipToContent": "Aller au contenu principal"
   },
-  "HomePage": {
-    "title": "Lucky et Begam ne sont plus enchaînées. Aidons-les à le rester.",
-    "subtitle": "Un sanctuaire pour éléphants à Sauraha, au bord du parc national de Chitwan, au Népal.",
-    "giveMonthly": "Don mensuel",
-    "giveOnce": "Don unique"
+  "Layout": {
+    "primaryNav": "Navigation principale",
+    "openMenu": "Ouvrir le menu"
+  },
+  "Footer": {
+    "explore": "Explorer",
+    "legal": "Informations",
+    "founded": "Association suisse à but non lucratif, fondée en 2013."
+  },
+  "Home": {
+    "hero": {
+      "title": "Lucky et Begam ne sont plus enchaînées. Aidons-les à le rester.",
+      "subtitle": "Un sanctuaire pour éléphants à Sauraha, au bord du parc national de Chitwan, au Népal.",
+      "giveMonthly": "Don mensuel",
+      "giveOnce": "Don unique",
+      "photoCaption": "TODO(client) : photo de Lucky et Begam au sanctuaire"
+    },
+    "timeline": {
+      "title": "Une journée au sanctuaire",
+      "intro": "Chaque moment de la journée de Lucky et Begam correspond à une façon de les aider.",
+      "moments": {
+        "morning": {
+          "label": "Le matin",
+          "title": "Le repas du matin",
+          "text": "Chaque matin, l'équipe prépare les repas. Pour Begam, qui n'a plus de dents, chaque repas est spécialement préparé.",
+          "cta": "Nourrir un éléphant pour une journée",
+          "photoCaption": "TODO(client) : photo du repas du matin"
+        },
+        "midday": {
+          "label": "Le midi",
+          "title": "Les soins des pieds",
+          "text": "Les soins des pieds font partie du travail quotidien du sanctuaire auprès des éléphants.",
+          "cta": "Contribuer aux soins vétérinaires",
+          "photoCaption": "TODO(client) : photo des soins des pieds"
+        },
+        "afternoon": {
+          "label": "L'après-midi",
+          "title": "Bain de terre et marche en forêt",
+          "text": "L'après-midi est le temps des bains de terre et des promenades en forêt, loin des chaînes.",
+          "cta": "Devenir Gardien·ne du sanctuaire",
+          "photoCaption": "TODO(client) : photo du bain de terre ou de la marche en forêt"
+        },
+        "night": {
+          "label": "La nuit",
+          "title": "L'abri de nuit de Begam",
+          "text": "La nuit, Begam a besoin d'un abri sûr. C'est la campagne que nous menons en ce moment.",
+          "cta": "Financer l'abri de nuit de Begam",
+          "photoCaption": "TODO(client) : photo de l'abri de nuit ou de son emplacement"
+        }
+      }
+    },
+    "elephants": {
+      "title": "Nos éléphants",
+      "readStory": "Découvrir son histoire",
+      "sponsor": "La parrainer",
+      "lucky": {
+        "name": "Lucky Kali",
+        "facts": "Retraitée du travail touristique. Son âge : à confirmer.",
+        "photoCaption": "TODO(client) : photo de Lucky Kali"
+      },
+      "begam": {
+        "name": "Begam Kali",
+        "facts": "Environ 70 ans. Arrivée au sanctuaire en mars 2026. N'ayant plus de dents, elle a besoin de repas spécialement préparés.",
+        "photoCaption": "TODO(client) : photo de Begam Kali"
+      }
+    },
+    "campaign": {
+      "kicker": "Campagne en cours",
+      "title": "Un abri de nuit pour Begam",
+      "text": "Arrivée au sanctuaire en mars 2026, Begam a besoin d'un abri sûr pour la nuit. Cette campagne finance sa construction.",
+      "cta": "Je contribue",
+      "progressLabel": "Progression de la campagne",
+      "goalToBeConfirmed": "Objectif de la campagne : à confirmer par l'association.",
+      "raisedOfGoal": "{raised} récoltés sur {goal}",
+      "photoCaption": "TODO(client) : photo de Begam ou de l'emplacement de l'enclos de nuit"
+    },
+    "amounts": {
+      "title": "Ce que votre don rend possible",
+      "intro": "Chaque montant correspond à un besoin concret du sanctuaire.",
+      "items": {
+        "feedDay": "Nourrir un éléphant pendant une journée",
+        "vet": "Une consultation vétérinaire",
+        "tools": "Six mois d'outillage pour le sanctuaire",
+        "supplements": "Un an de compléments alimentaires pour un éléphant",
+        "monthFood": "Un mois de nourriture pour un éléphant",
+        "security": "Un an de sécurité sur site",
+        "soilSand": "Un an de terre et de sable pour un enclos de nuit",
+        "yearFood": "Un an de nourriture quotidienne pour un éléphant (parrainage)"
+      },
+      "footnote": "Montants en USD issus de la page de don actuelle — à confirmer par l'association.",
+      "cta": "Faire un don"
+    },
+    "trust": {
+      "title": "Reconnue et soutenue",
+      "wap": {
+        "title": "World Animal Protection",
+        "text": "L'association figure dans les références de World Animal Protection (formulation exacte à confirmer)."
+      },
+      "kbf": {
+        "title": "Fondation Roi Baudouin",
+        "text": "L'association est soutenue par la Fondation Roi Baudouin (formulation exacte à confirmer)."
+      },
+      "moneyNote": "« Où va votre argent » : la répartition détaillée des dons sera publiée ici avec les chiffres fournis par l'association."
+    },
+    "news": {
+      "title": "Actualités",
+      "empty": "Les premières actualités du nouveau site arriveront bientôt.",
+      "allNews": "Toutes les actualités"
+    },
+    "visit": {
+      "title": "Visiter et aider",
+      "visit": {
+        "title": "Visiter le sanctuaire",
+        "text": "Le sanctuaire se trouve à Sauraha, au bord du parc national de Chitwan, au Népal.",
+        "cta": "Préparer ma visite",
+        "photoCaption": "TODO(client) : photo du sanctuaire pour les visites"
+      },
+      "volunteer": {
+        "title": "Devenir bénévole",
+        "text": "Envie de donner du temps au sanctuaire ? Écrivez-nous.",
+        "cta": "Proposer mon aide",
+        "photoCaption": "TODO(client) : photo illustrant le bénévolat"
+      }
+    },
+    "newsletter": {
+      "title": "Restons en contact",
+      "text": "Recevez des nouvelles de Lucky, de Begam et de la vie du sanctuaire.",
+      "emailLabel": "Adresse e-mail",
+      "emailPlaceholder": "vous@exemple.org",
+      "submit": "S'inscrire",
+      "submitting": "Envoi…",
+      "invalid": "Veuillez saisir une adresse e-mail valide.",
+      "unavailable": "L'inscription à la newsletter sera activée prochainement. En attendant, vous pouvez nous écrire via la page Contact.",
+      "privacy": "Nous n'envoyons que des nouvelles du sanctuaire. Désinscription possible à tout moment."
+    }
   }
 }

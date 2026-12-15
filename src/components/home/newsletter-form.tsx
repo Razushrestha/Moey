@@ -1,0 +1,56 @@
+"use client";
+
+import { useActionState } from "react";
+import { useTranslations } from "next-intl";
+import {
+  subscribeNewsletter,
+  type NewsletterState,
+} from "@/lib/actions/newsletter";
+
+const initialState: NewsletterState = { status: "idle" };
+
+export function NewsletterForm() {
+  const t = useTranslations("Home.newsletter");
+  const [state, formAction, isPending] = useActionState(
+    subscribeNewsletter,
+    initialState,
+  );
+
+  return (
+    <form action={formAction} className="flex w-full max-w-md flex-col gap-3">
+      <label htmlFor="newsletter-email" className="font-medium text-ink-900">
+        {t("emailLabel")}
+      </label>
+      <div className="flex flex-col gap-3 sm:flex-row">
+        <input
+          id="newsletter-email"
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          aria-describedby="newsletter-note newsletter-status"
+          className="h-12 min-w-0 flex-1 rounded-full border border-ink-900/20 bg-white px-5 text-ink-900 placeholder:text-ink-500"
+          placeholder={t("emailPlaceholder")}
+        />
+        <button
+          type="submit"
+          disabled={isPending}
+          className="inline-flex h-12 shrink-0 items-center justify-center rounded-full bg-forest-700 px-7 font-semibold text-white transition-colors hover:bg-forest-800 disabled:opacity-60"
+        >
+          {isPending ? t("submitting") : t("submit")}
+        </button>
+      </div>
+
+      {state.status === "invalid" && (
+        <p id="newsletter-status" role="alert" className="text-sm font-medium text-donate-700">
+          {t("invalid")}
+        </p>
+      )}
+      {state.status === "unavailable" && (
+        <p id="newsletter-status" role="status" className="text-sm text-ink-700">
+          {t("unavailable")}
+        </p>
+      )}
+    </form>
+  );
+}

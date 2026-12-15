@@ -3,6 +3,9 @@
 Everything below needs client input or approval. Nothing may be invented
 (spec §0). Each item lists where the placeholder lives.
 
+_Status: Phase 2 built the layout + homepage with placeholders from this
+list — search the code for `TODO(client)` to find every placeholder._
+
 ## Brand & design
 - [ ] **Logo file** — needed to sample the exact brand blue. Provisional
   token: `--color-brand-*` in `src/app/[locale]/globals.css` (currently a

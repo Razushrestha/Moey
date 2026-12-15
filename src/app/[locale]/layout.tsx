@@ -4,6 +4,10 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
+import { SkipLink } from "@/components/layout/skip-link";
+import { SiteHeader } from "@/components/layout/site-header";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { MobileDonateBar } from "@/components/layout/mobile-donate-bar";
 import "./globals.css";
 
 // Two typefaces at most (spec §4), both with latin-ext for French accents.
@@ -40,10 +44,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function LocaleLayout({
-  children,
-  params,
-}: LayoutProps) {
+export default async function LocaleLayout({ children, params }: LayoutProps) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) {
     notFound();
@@ -55,7 +56,17 @@ export default async function LocaleLayout({
       className={`${inter.variable} ${sourceSerif.variable} h-full`}
     >
       <body className="flex min-h-full flex-col bg-sand-50 font-sans text-ink-900 antialiased">
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          <SkipLink />
+          <SiteHeader />
+          {/* Bottom padding reserves space for the sticky mobile Donate bar,
+              so it never covers content or form fields (spec §4). */}
+          <main id="content" className="flex-1 pb-20 md:pb-0">
+            {children}
+          </main>
+          <SiteFooter />
+          <MobileDonateBar />
+        </NextIntlClientProvider>
       </body>
     </html>
   );

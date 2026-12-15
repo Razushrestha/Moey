@@ -12,13 +12,148 @@
     "impact": "Our impact",
     "visit": "Visit",
     "news": "News",
+    "about": "About",
+    "contact": "Contact",
+    "privacy": "Privacy",
+    "cookies": "Cookies",
+    "legal": "Legal notice",
     "donate": "Donate",
     "skipToContent": "Skip to main content"
   },
-  "HomePage": {
-    "title": "Lucky and Begam are off their chains. Help keep them that way.",
-    "subtitle": "A sanctuary for elephants in Sauraha, on the edge of Chitwan National Park, Nepal.",
-    "giveMonthly": "Give monthly",
-    "giveOnce": "Give once"
+  "Layout": {
+    "primaryNav": "Primary navigation",
+    "openMenu": "Open menu"
+  },
+  "Footer": {
+    "explore": "Explore",
+    "legal": "Information",
+    "founded": "Swiss non-profit association, founded in 2013."
+  },
+  "Home": {
+    "hero": {
+      "title": "Lucky and Begam are off their chains. Help keep them that way.",
+      "subtitle": "A sanctuary for elephants in Sauraha, on the edge of Chitwan National Park, Nepal.",
+      "giveMonthly": "Give monthly",
+      "giveOnce": "Give once",
+      "photoCaption": "TODO(client): photo of Lucky and Begam at the sanctuary"
+    },
+    "timeline": {
+      "title": "A day at the sanctuary",
+      "intro": "Every moment of Lucky and Begam's day leads to a way to help.",
+      "moments": {
+        "morning": {
+          "label": "Morning",
+          "title": "The morning meal",
+          "text": "Every morning, the team prepares the meals. For Begam, who has no teeth, every meal is specially prepared.",
+          "cta": "Feed one elephant for a day",
+          "photoCaption": "TODO(client): photo of the morning meal"
+        },
+        "midday": {
+          "label": "Midday",
+          "title": "Foot care",
+          "text": "Foot care is part of the sanctuary's daily work with the elephants.",
+          "cta": "Contribute to veterinary care",
+          "photoCaption": "TODO(client): photo of foot care"
+        },
+        "afternoon": {
+          "label": "Afternoon",
+          "title": "Earth bath and forest walk",
+          "text": "Afternoons are for earth baths and walks in the forest, far from chains.",
+          "cta": "Become a monthly Guardian",
+          "photoCaption": "TODO(client): photo of the earth bath or forest walk"
+        },
+        "night": {
+          "label": "Night",
+          "title": "Begam's night shelter",
+          "text": "At night, Begam needs a safe shelter. This is the campaign we are running right now.",
+          "cta": "Fund Begam's night shelter",
+          "photoCaption": "TODO(client): photo of the night shelter or its site"
+        }
+      }
+    },
+    "elephants": {
+      "title": "Our elephants",
+      "readStory": "Read her story",
+      "sponsor": "Sponsor her",
+      "lucky": {
+        "name": "Lucky Kali",
+        "facts": "Retired from tourism work. Her age: to be confirmed.",
+        "photoCaption": "TODO(client): photo of Lucky Kali"
+      },
+      "begam": {
+        "name": "Begam Kali",
+        "facts": "About 70 years old. Arrived at the sanctuary in March 2026. With no teeth, she needs specially prepared meals.",
+        "photoCaption": "TODO(client): photo of Begam Kali"
+      }
+    },
+    "campaign": {
+      "kicker": "Current campaign",
+      "title": "A night shelter for Begam",
+      "text": "Begam, who arrived at the sanctuary in March 2026, needs a safe shelter for the night. This campaign funds its construction.",
+      "cta": "Contribute",
+      "progressLabel": "Campaign progress",
+      "goalToBeConfirmed": "Campaign goal: to be confirmed by the association.",
+      "raisedOfGoal": "{raised} raised of {goal}",
+      "photoCaption": "TODO(client): photo of Begam or the night enclosure site"
+    },
+    "amounts": {
+      "title": "What your gift makes possible",
+      "intro": "Every amount matches a concrete need of the sanctuary.",
+      "items": {
+        "feedDay": "Feed one elephant for a day",
+        "vet": "One veterinary consultation",
+        "tools": "Six months of sanctuary tools",
+        "supplements": "A year of supplements for one elephant",
+        "monthFood": "One month of food for one elephant",
+        "security": "One year of on-site security",
+        "soilSand": "A year of soil and sand for one night enclosure",
+        "yearFood": "One year of daily food for one elephant (sponsorship)"
+      },
+      "footnote": "Amounts in USD from the current donate page — to be confirmed by the association.",
+      "cta": "Donate"
+    },
+    "trust": {
+      "title": "Recognised and supported",
+      "wap": {
+        "title": "World Animal Protection",
+        "text": "The association is listed by World Animal Protection (exact wording to be confirmed)."
+      },
+      "kbf": {
+        "title": "King Baudouin Foundation",
+        "text": "The association is supported by the King Baudouin Foundation (exact wording to be confirmed)."
+      },
+      "moneyNote": "\u201cWhere your money goes\u201d: the detailed breakdown will be published here with figures supplied by the association."
+    },
+    "news": {
+      "title": "News",
+      "empty": "The new site's first stories are coming soon.",
+      "allNews": "All news"
+    },
+    "visit": {
+      "title": "Visit and help",
+      "visit": {
+        "title": "Visit the sanctuary",
+        "text": "The sanctuary is in Sauraha, on the edge of Chitwan National Park, Nepal.",
+        "cta": "Plan a visit",
+        "photoCaption": "TODO(client): photo of the sanctuary for visits"
+      },
+      "volunteer": {
+        "title": "Volunteer",
+        "text": "Want to give your time to the sanctuary? Write to us.",
+        "cta": "Get in touch",
+        "photoCaption": "TODO(client): photo illustrating volunteering"
+      }
+    },
+    "newsletter": {
+      "title": "Stay in touch",
+      "text": "Receive news from Lucky, Begam and life at the sanctuary.",
+      "emailLabel": "Email address",
+      "emailPlaceholder": "you@example.org",
+      "submit": "Sign up",
+      "submitting": "Sending…",
+      "invalid": "Please enter a valid email address.",
+      "unavailable": "Newsletter signup will be enabled soon. In the meantime, you can reach us via the Contact page.",
+      "privacy": "We only send sanctuary news. You can unsubscribe at any time."
+    }
   }
 }

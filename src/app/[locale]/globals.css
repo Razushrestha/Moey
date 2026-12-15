@@ -53,6 +53,14 @@
 }
 
 @layer base {
+  /* <details>-based menus: hide the default disclosure marker */
+  details > summary {
+    list-style: none;
+  }
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+
   /* Visible keyboard focus everywhere (WCAG 2.2 AA) */
   :where(a, button, input, select, textarea, [tabindex]):focus-visible {
     outline: 2px solid var(--color-brand-600);
