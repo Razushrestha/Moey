@@ -441,9 +441,23 @@
   },
   "DonatePage": {
     "title": "Donate",
-    "intro": "You can sponsor the dignified retirement of Lucky and Begam Kali. These elderly elephants have spent decades in chains. Now, for the first time in their lives, they are free, living beside the forest of Chitwan. We have four tiers of sponsorship for you to consider. Or you can make a one-off donation.",
+    "kicker": "Elephant Peace Sanctuary · Sauraha, Nepal",
+    "intro": "Give Lucky and Begam the food, foot care, and shelter they need for a peaceful retirement in Chitwan.",
+    "giveCta": "Make a donation",
+    "pausePhotos": "Pause photos",
+    "playPhotos": "Play photos",
+    "formTitle": "Choose your gift",
+    "formIntro": "Give monthly or make a one-time donation. Choose a project or give where the need is greatest.",
+    "careTitle": "Daily care for Lucky and Begam",
+    "carePhotoAlt": "Begam standing at the sanctuary in Sauraha",
     "monthlyNote": "Monthly giving helps most: it lets us plan meals and care for the long term.",
     "majorGiftsTitle": "What your gift makes possible",
+    "impactLink": "See what your gift supports",
+    "sponsorship": {
+      "title": "Sponsor a project",
+      "description": "Individuals, companies, and organisations can sponsor projects that improve elephant welfare across Asia, from food and shelter to foot care and public education.",
+      "cta": "Ask about sponsorship"
+    },
     "otherWays": {
       "title": "Other ways to give",
       "paypal": "PayPal is offered in the form above, for a one-off or monthly gift.",

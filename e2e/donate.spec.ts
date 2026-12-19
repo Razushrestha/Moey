@@ -7,6 +7,30 @@ import { expect, test } from "@playwright/test";
  */
 
 test.describe("donate page", () => {
+  test("the photo hero leads straight to a readable donation form", async ({ page, isMobile }) => {
+    if (isMobile) await page.setViewportSize({ width: 320, height: 740 });
+    await page.goto("/en/donate", { waitUntil: "domcontentloaded" });
+    const hero = page.getByRole("region", { name: "Donate", exact: true });
+    await expect(hero.getByRole("button", { name: "Pause photos" })).toBeInViewport({ ratio: 1 });
+    await page.getByRole("dialog").getByRole("button", { name: "Decline" }).click();
+    await hero.getByRole("link", { name: "Make a donation" }).click();
+    await expect(page).toHaveURL(/#donation-form$/);
+
+    const gift = page.getByRole("region", { name: "Choose your gift" });
+    await expect(gift.getByRole("heading", { name: "Choose your gift" })).toBeInViewport();
+    await expect(gift.getByRole("radio", { name: /Give monthly/ })).toBeChecked();
+    const custom = gift.getByRole("spinbutton", { name: "Custom amount" });
+    await custom.fill("42");
+    await expect(gift.getByRole("button", { name: /Give CHF\s*42\.00/ })).toBeVisible();
+    await expect(gift.getByRole("button", { name: "Pay with PayPal" })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+
+    await gift.getByRole("link", { name: "See what your gift supports" }).click();
+    await expect(page).toHaveURL(/#donation-impact$/);
+    await expect(page.getByRole("heading", { name: "What your gift makes possible" })).toBeInViewport();
+    await expect(page.getByRole("link", { name: "Ask about sponsorship" })).toHaveAttribute("href", "/en/contact");
+  });
+
   test("renders monthly presets by default, in CHF", async ({ page }) => {
     await page.goto("/en/donate");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Donate");
@@ -21,7 +45,10 @@ test.describe("donate page", () => {
 
   test("switches to one-off presets and other currencies", async ({ page }) => {
     await page.goto("/en/donate");
+    const once = page.getByRole("radio", { name: "Give once" });
+    await expect(once).toBeEnabled();
     await page.getByText("Give once", { exact: true }).click();
+    await expect(once).toBeChecked();
     await expect(page.getByRole("radio", { name: /CHF\s*33\.00/ })).toBeVisible();
     await expect(page.getByRole("radio", { name: /CHF\s*100\.00/ })).toBeChecked();
 
@@ -104,6 +131,28 @@ test.describe("donate page", () => {
     await expect(
       page.getByRole("button", { name: "I am sending this transfer" }),
     ).toHaveCount(0);
+  });
+
+  test("bank transfer and sponsorship cards match in size", async ({ page, isMobile }) => {
+    if (isMobile) await page.setViewportSize({ width: 320, height: 740 });
+    await page.goto("/en/donate");
+    const bank = page.getByRole("region", { name: "Bank transfer", exact: true });
+    const sponsor = page.getByRole("region", { name: "Sponsor a project", exact: true });
+    await expect(bank).toBeVisible();
+    await expect(sponsor).toBeVisible();
+    const bankBox = await bank.boundingBox();
+    const sponsorBox = await sponsor.boundingBox();
+    if (!bankBox || !sponsorBox) throw new Error("Missing donation card layout");
+
+    expect(sponsorBox.height).toBeCloseTo(bankBox.height, 0);
+    expect(sponsorBox.width).toBeCloseTo(bankBox.width, 0);
+    if (isMobile) {
+      expect(sponsorBox.x).toBeCloseTo(bankBox.x);
+      expect(sponsorBox.y).toBeGreaterThan(bankBox.y + bankBox.height);
+    } else {
+      expect(sponsorBox.y).toBeCloseTo(bankBox.y);
+      expect(sponsorBox.x).toBeGreaterThan(bankBox.x + bankBox.width);
+    }
   });
 
   test("PayPal answers honestly when it is not configured", async ({ page }) => {
