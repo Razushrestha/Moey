@@ -6,11 +6,12 @@ type PhotoPageHeroProps = {
   title: string;
   description: string;
   action: { href: `#${string}`; label: string };
-  controls: { pause: string; play: string };
+  controls?: { pause: string; play: string };
+  intervalMs?: number;
 };
 
 /** Full-bleed photo hero with centered copy and an in-page action. */
-export function PhotoPageHero({ titleId, kicker, title, description, action, controls }: PhotoPageHeroProps) {
+export function PhotoPageHero({ titleId, kicker, title, description, action, controls, intervalMs = 6500 }: PhotoPageHeroProps) {
   return (
     <section
       aria-labelledby={titleId}
@@ -28,7 +29,7 @@ export function PhotoPageHero({ titleId, kicker, title, description, action, con
           {action.label} <span aria-hidden="true">↓</span>
         </a>
       </div>
-      <HeroSlides intervalMs={6500} controls={controls} />
+      <HeroSlides intervalMs={intervalMs} controls={controls} decorative />
     </section>
   );
 }

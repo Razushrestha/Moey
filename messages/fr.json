@@ -374,8 +374,6 @@
     "kicker": "Elephant Peace Sanctuary · Sauraha, Népal",
     "intro": "Offrez à Lucky et Begam la nourriture, les soins des pieds et les abris dont elles ont besoin pour une retraite paisible à Chitwan.",
     "giveCta": "Faire un don",
-    "pausePhotos": "Mettre les photos en pause",
-    "playPhotos": "Relancer le défilement des photos",
     "formTitle": "Choisissez votre don",
     "formIntro": "Faites un don mensuel ou ponctuel. Choisissez un projet ou donnez là où les besoins sont les plus urgents.",
     "careTitle": "Des soins quotidiens pour Lucky et Begam",
@@ -383,6 +381,16 @@
     "monthlyNote": "Le don mensuel est le plus utile : il nous permet de planifier les repas et les soins dans la durée.",
     "majorGiftsTitle": "Ce que votre don rend possible",
     "impactLink": "Découvrez les projets soutenus par votre don",
+    "contact": {
+      "title": "Contacter le sanctuaire",
+      "phone": "Téléphone",
+      "email": "E-mail",
+      "location": "Adresse",
+      "mapTitle": "Elephant Peace Sanctuary sur Google Maps",
+      "showMap": "Afficher la carte Google Maps",
+      "hideMap": "Masquer la carte Google Maps",
+      "directions": "Ouvrir dans Google Maps"
+    },
     "sponsorship": {
       "title": "Parrainer un projet",
       "description": "Particuliers, entreprises et organisations peuvent parrainer des projets pour le bien-être des éléphants en Asie : alimentation, abris, soins des pieds et sensibilisation du public.",

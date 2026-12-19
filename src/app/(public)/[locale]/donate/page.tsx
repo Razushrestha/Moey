@@ -11,6 +11,7 @@ import { MAJOR_GIFT_DEFAULTS } from "@/lib/donations/config";
 import { formatMoney } from "@/lib/money";
 import { DonateForm } from "@/components/forms/donate-form";
 import { PhotoPageHero } from "@/components/layout/photo-page-hero";
+import { SanctuaryMap } from "@/components/ui/sanctuary-map";
 import { Link } from "@/i18n/navigation";
 
 export async function generateMetadata({
@@ -61,7 +62,7 @@ function DonateView({
         title={t("title")}
         description={t("intro")}
         action={{ href: "#donation-form", label: t("giveCta") }}
-        controls={{ pause: t("pausePhotos"), play: t("playPhotos") }}
+        intervalMs={2000}
       />
 
       <section id="donation-form" aria-labelledby="gift-title" className="scroll-mt-20 bg-sand-50 px-4 py-9 sm:px-8 sm:py-12">
@@ -73,24 +74,27 @@ function DonateView({
                 <DonateForm {...settings} />
               </Suspense>
             </div>
-            <aside aria-labelledby="donation-care-title" className="overflow-hidden rounded-2xl bg-forest-900 text-center text-white">
-              <div className="relative aspect-[8/5]">
-                <Image
-                  src="/night-shelter.jpg"
-                  alt={t("carePhotoAlt")}
-                  fill
-                  sizes="(min-width: 64rem) 25rem, 100vw"
-                  className="object-cover"
-                />
-              </div>
-              <div className="px-5 py-5 sm:px-7 sm:py-6">
-                <h3 id="donation-care-title" className="font-serif text-xl text-balance sm:text-2xl">{t("careTitle")}</h3>
-                <p className="mx-auto mt-2 max-w-sm text-pretty leading-relaxed text-sand-50">{t("monthlyNote")}</p>
-                <a href="#donation-impact" className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-sand-50 underline underline-offset-4 focus-visible:outline-white">
-                  {t("impactLink")} <span aria-hidden="true">↓</span>
-                </a>
-              </div>
-            </aside>
+            <div className="grid min-w-0 gap-4">
+              <aside aria-labelledby="donation-care-title" className="overflow-hidden rounded-2xl bg-forest-900 text-center text-white">
+                <div className="relative aspect-[8/5]">
+                  <Image
+                    src="/night-shelter.jpg"
+                    alt={t("carePhotoAlt")}
+                    fill
+                    sizes="(min-width: 64rem) 25rem, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="px-5 py-5 sm:px-7 sm:py-6">
+                  <h3 id="donation-care-title" className="font-serif text-xl text-balance sm:text-2xl">{t("careTitle")}</h3>
+                  <p className="mx-auto mt-2 max-w-sm text-pretty leading-relaxed text-sand-50">{t("monthlyNote")}</p>
+                  <a href="#donation-impact" className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-sand-50 underline underline-offset-4 focus-visible:outline-white">
+                    {t("impactLink")} <span aria-hidden="true">↓</span>
+                  </a>
+                </div>
+              </aside>
+              <DonateContact />
+            </div>
           </div>
         </div>
       </section>
@@ -173,6 +177,40 @@ function DonateView({
         </div>
       </section>
     </>
+  );
+}
+
+function DonateContact() {
+  const t = useTranslations("DonatePage.contact");
+  return (
+    <aside aria-labelledby="donation-contact-title" className="rounded-2xl border border-sand-200 bg-white px-5 pt-5 pb-3 sm:px-6 sm:pt-6">
+      <header className="text-center">
+        <h3 id="donation-contact-title" className="font-serif text-xl text-forest-900 sm:text-2xl">{t("title")}</h3>
+        <p className="mt-1 text-sm text-ink-700">Elephant Peace Sanctuary</p>
+      </header>
+      <address className="my-4 not-italic">
+        <dl className="divide-y divide-sand-200 border-y border-sand-200 text-sm [&>div]:grid [&>div]:grid-cols-[auto_minmax(0,1fr)] [&>div]:gap-3 [&>div]:py-3 [&_dt]:font-semibold [&_dt]:text-ink-900 [&_dd]:text-right [&_dd]:wrap-anywhere [&_dd]:text-ink-700">
+          <div>
+            <dt>{t("phone")}</dt>
+            <dd><a href="tel:+9779803514837" className="text-forest-700 underline-offset-4 hover:underline">980-3514837</a></dd>
+          </div>
+          <div>
+            <dt>{t("email")}</dt>
+            <dd><a href="mailto:lena@association-moey.org" className="text-forest-700 underline-offset-4 hover:underline">lena@association-moey.org</a></dd>
+          </div>
+          <div>
+            <dt>{t("location")}</dt>
+            <dd>Ratnanagar, Bagmati Province 44200</dd>
+          </div>
+        </dl>
+      </address>
+      <SanctuaryMap
+        title={t("mapTitle")}
+        showLabel={t("showMap")}
+        hideLabel={t("hideMap")}
+        directionsLabel={t("directions")}
+      />
+    </aside>
   );
 }
 

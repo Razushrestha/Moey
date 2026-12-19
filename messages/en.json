@@ -444,8 +444,6 @@
     "kicker": "Elephant Peace Sanctuary · Sauraha, Nepal",
     "intro": "Give Lucky and Begam the food, foot care, and shelter they need for a peaceful retirement in Chitwan.",
     "giveCta": "Make a donation",
-    "pausePhotos": "Pause photos",
-    "playPhotos": "Play photos",
     "formTitle": "Choose your gift",
     "formIntro": "Give monthly or make a one-time donation. Choose a project or give where the need is greatest.",
     "careTitle": "Daily care for Lucky and Begam",
@@ -453,6 +451,16 @@
     "monthlyNote": "Monthly giving helps most: it lets us plan meals and care for the long term.",
     "majorGiftsTitle": "What your gift makes possible",
     "impactLink": "See what your gift supports",
+    "contact": {
+      "title": "Contact the sanctuary",
+      "phone": "Phone",
+      "email": "Email",
+      "location": "Location",
+      "mapTitle": "Elephant Peace Sanctuary on Google Maps",
+      "showMap": "Show Google map",
+      "hideMap": "Hide Google map",
+      "directions": "Open in Google Maps"
+    },
     "sponsorship": {
       "title": "Sponsor a project",
       "description": "Individuals, companies, and organisations can sponsor projects that improve elephant welfare across Asia, from food and shelter to foot care and public education.",

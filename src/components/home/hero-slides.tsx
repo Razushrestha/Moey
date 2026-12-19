@@ -34,9 +34,11 @@ function prefersReducedMotion() {
 export function HeroSlides({
   intervalMs = 1500,
   controls,
+  decorative = Boolean(controls),
 }: {
   intervalMs?: number;
   controls?: { pause: string; play: string };
+  decorative?: boolean;
 } = {}) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -58,10 +60,11 @@ export function HeroSlides({
   return (
     <>
       <div
-        aria-hidden={controls ? true : undefined}
+        aria-hidden={decorative || undefined}
         className="absolute inset-0 -z-20 overflow-hidden"
       >
         <div
+          data-testid="hero-photo-track"
           className="flex h-full transition-transform duration-500 ease-in-out"
           style={{
             width: `${slides.length * 100}%`,
@@ -76,7 +79,7 @@ export function HeroSlides({
             >
               <Image
                 src={slide.src}
-                alt={controls ? "" : slide.alt}
+                alt={decorative ? "" : slide.alt}
                 fill
                 preload={slideIndex === 0}
                 fetchPriority={slideIndex === 0 ? "high" : "low"}

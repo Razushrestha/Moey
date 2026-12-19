@@ -11,7 +11,6 @@ test.describe("donate page", () => {
     if (isMobile) await page.setViewportSize({ width: 320, height: 740 });
     await page.goto("/en/donate", { waitUntil: "domcontentloaded" });
     const hero = page.getByRole("region", { name: "Donate", exact: true });
-    await expect(hero.getByRole("button", { name: "Pause photos" })).toBeInViewport({ ratio: 1 });
     await page.getByRole("dialog").getByRole("button", { name: "Decline" }).click();
     await hero.getByRole("link", { name: "Make a donation" }).click();
     await expect(page).toHaveURL(/#donation-form$/);
@@ -29,6 +28,65 @@ test.describe("donate page", () => {
     await expect(page).toHaveURL(/#donation-impact$/);
     await expect(page.getByRole("heading", { name: "What your gift makes possible" })).toBeInViewport();
     await expect(page.getByRole("link", { name: "Ask about sponsorship" })).toHaveAttribute("href", "/en/contact");
+  });
+
+  test("the Donate hero cycles photos automatically without a pause button", async ({ page }) => {
+    await page.goto("/en/donate");
+    const hero = page.getByRole("region", { name: "Donate", exact: true });
+    const track = hero.getByTestId("hero-photo-track");
+    await expect(hero.getByRole("button", { name: /(?:pause|play) photos/i })).toHaveCount(0);
+    await expect(track).toHaveAttribute("style", /translateX\(-50%\)/, { timeout: 4_000 });
+    await expect(track).toHaveAttribute("style", /translateX\(-?0%\)/, { timeout: 3_000 });
+  });
+
+  test("the Donate hero stays still with reduced motion", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.clock.install();
+    await page.goto("/en/donate");
+    const hero = page.getByRole("region", { name: "Donate", exact: true });
+    const track = hero.getByTestId("hero-photo-track");
+    await expect(track).toHaveAttribute("style", /translateX\(-?0%\)/);
+    await page.clock.runFor(2_500);
+    await expect(track).toHaveAttribute("style", /translateX\(-?0%\)/);
+  });
+
+  test("shows sanctuary contacts and loads the location map on request", async ({ page, isMobile }) => {
+    if (isMobile) await page.setViewportSize({ width: 320, height: 740 });
+    const mapRequests: string[] = [];
+    await page.route("https://www.google.com/maps/embed?*", async (route) => {
+      mapRequests.push(route.request().url());
+      await route.fulfill({
+        contentType: "text/html",
+        body: "<h1>Elephant Peace Sanctuary</h1>",
+      });
+    });
+
+    await page.goto("/en/donate");
+    const contact = page.getByRole("complementary", { name: "Contact the sanctuary" });
+    const formField = page.getByRole("spinbutton", { name: "Custom amount" });
+    await expect(contact.getByRole("link", { name: "980-3514837" })).toHaveAttribute("href", "tel:+9779803514837");
+    await expect(contact.getByRole("link", { name: "lena@association-moey.org" })).toHaveAttribute("href", "mailto:lena@association-moey.org");
+    await expect(contact.getByText("Ratnanagar, Bagmati Province 44200")).toBeVisible();
+    await expect(contact.getByRole("link", { name: "Open in Google Maps" })).toHaveAttribute("href", "https://www.google.com/maps?cid=4238411093361444897");
+    const contactBox = await contact.boundingBox();
+    const fieldBox = await formField.boundingBox();
+    if (!contactBox || !fieldBox) throw new Error("Missing Donate page layout");
+    if (isMobile) {
+      expect(contactBox.y).toBeGreaterThan(fieldBox.y + fieldBox.height);
+    } else {
+      expect(contactBox.x).toBeGreaterThan(fieldBox.x + fieldBox.width);
+    }
+
+    await expect(contact.locator("iframe")).toHaveCount(0);
+    expect(mapRequests).toHaveLength(0);
+    await page.getByRole("dialog").getByRole("button", { name: "Decline" }).click();
+    await contact.getByRole("button", { name: "Show Google map" }).click();
+    await expect(contact.frameLocator("iframe").getByRole("heading")).toHaveText("Elephant Peace Sanctuary");
+    expect(mapRequests).toHaveLength(1);
+    expect(new URL(mapRequests[0]).searchParams.get("pb")).toContain("0x3ad1dc6eefe24821");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    await contact.getByRole("button", { name: "Hide Google map" }).click();
+    await expect(contact.locator("iframe")).toHaveCount(0);
   });
 
   test("renders monthly presets by default, in CHF", async ({ page }) => {

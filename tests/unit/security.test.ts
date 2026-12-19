@@ -21,11 +21,12 @@ describe("plain text", () => {
 });
 
 describe("content security policy", () => {
-  it("allows eval only in development and frames only the nocookie player", () => {
+  it("allows eval only in development and restricts frames to the player and map embed", () => {
     const production = contentSecurityPolicy({ dev: false });
     expect(production).not.toContain("unsafe-eval");
     expect(production).toContain("frame-ancestors 'none'");
-    expect(production).toContain("https://www.youtube-nocookie.com");
+    const frameSource = production.split("; ").find((directive) => directive.startsWith("frame-src "));
+    expect(frameSource).toBe("frame-src https://www.youtube-nocookie.com https://www.google.com/maps/embed");
     expect(contentSecurityPolicy({ dev: true })).toContain("unsafe-eval");
   });
 });

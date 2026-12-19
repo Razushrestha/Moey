@@ -22,7 +22,7 @@ export function contentSecurityPolicy(options: {
     "img-src 'self' data: blob: https://res.cloudinary.com",
     "font-src 'self'",
     `connect-src ${connect.join(" ")}`,
-    "frame-src https://www.youtube-nocookie.com",
+    "frame-src https://www.youtube-nocookie.com https://www.google.com/maps/embed",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

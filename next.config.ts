@@ -6,6 +6,7 @@ import { datedPostFallback, frenchSiteRedirects, legacyRedirects } from "./src/l
 const withNextIntl = createNextIntlPlugin();
 
 const isDev = process.env.NODE_ENV !== "production";
+// Use one document-wide policy: client navigation keeps the original page's CSP.
 const csp = contentSecurityPolicy({
   dev: isDev,
   analyticsOrigin: analyticsOrigin(process.env.NEXT_PUBLIC_ANALYTICS_SRC),
