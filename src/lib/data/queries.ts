@@ -12,8 +12,8 @@ import {
   seedCampaigns,
   seedContact,
   seedElephants,
-  seedPosts,
 } from "@/lib/content/seed";
+import { officialPosts } from "@/lib/content/wordpress";
 import {
   DEFAULT_CUSTOM_MINIMUM_MINOR,
   DEFAULT_MONTHLY_AMOUNTS,
@@ -34,9 +34,8 @@ import type {
  * Plain data queries (no caching directives — those live in cached.ts, so
  * this module stays unit-testable outside Next.js).
  *
- * Until MONGODB_URI is configured, queries fall back to the seed content so
- * the site is fully reviewable. Once the database exists and is seeded, the
- * same functions read from MongoDB (and Phase 6 admin edits go live).
+ * Without MONGODB_URI, queries use local content. With MongoDB configured,
+ * published CMS posts are merged with the official archive.
  */
 
 export function hasDatabase(): boolean {
@@ -122,22 +121,34 @@ export async function fetchCampaignBySlug(
   return doc ? toCampaignView(doc) : null;
 }
 
+const archivedPosts = new Map(officialPosts.map((post) => [post.slug, post]));
+
 export async function fetchPublishedPosts(): Promise<PostView[]> {
-  if (!hasDatabase()) return seedPosts;
+  if (!hasDatabase()) return officialPosts;
   await dbConnect();
-  const docs = await Post.find({ publishedAt: { $ne: null } })
-    .sort({ publishedAt: -1 })
-    .lean();
-  return docs.map(toPostView);
+  const docs = await Post.find({
+    $or: [
+      { publishedAt: { $ne: null } },
+      { slug: { $in: [...archivedPosts.keys()] } },
+    ],
+  }).lean();
+  // A CMS entry takes precedence even if an editor has unpublished it.
+  const overridden = new Set(docs.map((post) => post.slug));
+  return [
+    ...docs.filter((post) => post.publishedAt).map(toPostView),
+    ...officialPosts.filter((post) => !overridden.has(post.slug)),
+  ].sort((a, b) =>
+    (b.publishedAt ?? "").localeCompare(a.publishedAt ?? "") || a.slug.localeCompare(b.slug),
+  );
 }
 
 export async function fetchPostBySlug(slug: string): Promise<PostView | null> {
-  if (!hasDatabase()) {
-    return seedPosts.find((post) => post.slug === slug) ?? null;
-  }
+  const archived = archivedPosts.get(slug) ?? null;
+  if (!hasDatabase()) return archived;
   await dbConnect();
-  const doc = await Post.findOne({ slug, publishedAt: { $ne: null } }).lean();
-  return doc ? toPostView(doc) : null;
+  const doc = await Post.findOne({ slug }).lean();
+  if (!doc) return archived;
+  return doc.publishedAt ? toPostView(doc) : null;
 }
 
 export async function fetchContactSettings(): Promise<ContactSettingsView> {

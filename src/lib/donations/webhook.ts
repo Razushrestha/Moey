@@ -102,7 +102,7 @@ export async function handleStripeEvent(
           typeof session.subscription === "string" ? session.subscription : undefined,
         donorEmail: email,
         donorName: metadata.donorName ?? session.customer_details?.name ?? "",
-        locale: metadata.locale === "en" ? "en" : "fr",
+        locale: metadata.locale === "fr" ? "fr" : "en",
         newsletterConsent: metadata.newsletterConsent === "yes",
         stripeCustomerId:
           typeof session.customer === "string" ? session.customer : undefined,
@@ -119,7 +119,7 @@ export async function handleStripeEvent(
         const { recordAnalytics } = await import("@/lib/analytics/record");
         await recordAnalytics({
           event: "donation_completed",
-          locale: metadata.locale === "en" ? "en" : "fr",
+          locale: metadata.locale === "fr" ? "fr" : "en",
           path: "/donate",
           utmSource: metadata.utmSource || undefined,
           utmMedium: metadata.utmMedium || undefined,
@@ -128,7 +128,7 @@ export async function handleStripeEvent(
         await deps.sendReceipt({
           to: email,
           name: metadata.donorName ?? session.customer_details?.name ?? "",
-          locale: metadata.locale === "en" ? "en" : "fr",
+          locale: metadata.locale === "fr" ? "fr" : "en",
           amountMinor,
           currency,
           frequency,
@@ -169,7 +169,7 @@ export async function handleStripeEvent(
               : undefined,
           donorEmail: email,
           donorName: metadata.donorName ?? "",
-          locale: metadata.locale === "en" ? "en" : "fr",
+          locale: metadata.locale === "fr" ? "fr" : "en",
           // Consent was captured (or not) at checkout; a renewal never sets it.
           newsletterConsent: false,
           stripeCustomerId:
@@ -186,7 +186,7 @@ export async function handleStripeEvent(
           const { recordAnalytics } = await import("@/lib/analytics/record");
           await recordAnalytics({
             event: "donation_completed",
-            locale: metadata.locale === "en" ? "en" : "fr",
+            locale: metadata.locale === "fr" ? "fr" : "en",
             path: "/donate",
             utmSource: metadata.utmSource || undefined,
             utmMedium: metadata.utmMedium || undefined,
@@ -195,7 +195,7 @@ export async function handleStripeEvent(
           await deps.sendReceipt({
             to: email,
             name: metadata.donorName ?? "",
-            locale: metadata.locale === "en" ? "en" : "fr",
+            locale: metadata.locale === "fr" ? "fr" : "en",
             amountMinor: invoice.amount_paid,
             currency,
             frequency: "monthly",

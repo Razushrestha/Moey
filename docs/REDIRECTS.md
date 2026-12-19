@@ -9,7 +9,9 @@ These old paths already match the new site and are not redirected:
 
 | Old URL | New URL |
 | --- | --- |
-| `/` | `/fr` or `/en`, from the visitor's language |
+| `/` | `/en` |
+| `/fr` | `/en` |
+| `/fr/...` | the same path under `/en` |
 | `/en/` | `/en` |
 | `/en/donate/` | `/en/donate` |
 
@@ -17,29 +19,29 @@ These old paths already match the new site and are not redirected:
 
 | Old path | New path | Why |
 | --- | --- | --- |
-| `/fr/faire-un-don` | `/fr/donate` | Donate |
-| `/en/become-a-sponsor`, `/fr/devenez-sponsor` | `/en/donate`, `/fr/donate` | Sponsorship is a donation designation |
-| `/en/our-elephant-sanctuary` | `/en/visit` | No separate sanctuary essay yet |
-| `/fr/notre-sanctuaire-pour-elephants` | `/fr/visit` | Same |
+| `/fr/faire-un-don` | `/en/donate` | Donate |
+| `/en/become-a-sponsor`, `/fr/devenez-sponsor` | `/en/donate` | Sponsorship information and enquiry |
+| `/en/our-elephant-sanctuary` | `/en/visit` | Sanctuary information and booking |
+| `/fr/notre-sanctuaire-pour-elephants` | `/en/visit` | Same |
 | `/en/our-elephant-sanctuary/volunteer-with-us` | `/en/volunteer` | Volunteer |
-| `/fr/notre-sanctuaire-pour-elephants/benevolat` | `/fr/volunteer` | Volunteer |
+| `/fr/notre-sanctuaire-pour-elephants/benevolat` | `/en/volunteer` | Volunteer |
 | `/en/our-actions` and each child page | `/en/impact` | One impact page |
-| `/fr/nos-actions` and each child page | `/fr/impact` | One impact page |
+| `/fr/nos-actions` and each child page | `/en/impact` | One impact page |
 | `/en/contact-us` | `/en/contact` | Contact |
-| `/fr/nous-contacter` | `/fr/contact` | Contact |
-| `/en/contact-us/subscribe`, `/fr/sabonner` | `/en`, `/fr` | Newsletter form is on the homepage |
+| `/fr/nous-contacter` | `/en/contact` | Contact |
+| `/en/contact-us/subscribe`, `/fr/sabonner` | `/en` | Newsletter form is on the homepage |
 | `/en/elephants/begam-kali-en` | `/en/elephants/begam-kali` | Current slug |
 | `/en/elephants/lucky-cali` | `/en/elephants/lucky-kali` | The live URL spells Cali; the elephant is Kali |
-| `/begam-kali-fr` | `/fr/elephants/begam-kali` | Current slug |
-| `/fr/nos-elephants/lucky-cali-fr` | `/fr/elephants/lucky-kali` | Same spelling note |
-| `/en/photos` | `/en/elephants` | No photo gallery yet |
-| `/en/the-organization-in-a-nutshell`, `/fr/lassociation-en-bref` | `/en/about`, `/fr/about` | About |
-| `/en/how-it-began`, `/fr/a-lorigine` | `/en/about`, `/fr/about` | About |
-| `/en/our-founder`, `/fr/notre-fondatrice` | `/en/about`, `/fr/about` | About |
-| `/en/our-work-in-the-media`, `/fr/notre-travail-dans-les-medias` | `/en/about`, `/fr/about` | No press page yet |
-| `/en/sponsors`, `/fr/parrains` | `/en/about`, `/fr/about` | No sponsors page yet |
-| `/en/updates`, `/fr/mises-a-jour` | `/en/news`, `/fr/news` | News index |
-| `/site`, `/recherche-search` | `/fr` | No search page |
+| `/begam-kali-fr` | `/en/elephants/begam-kali` | Current slug |
+| `/fr/nos-elephants/lucky-cali-fr` | `/en/elephants/lucky-kali` | Same spelling note |
+| `/en/photos` | `/en/gallery` | Original WordPress photo gallery |
+| `/en/the-organization-in-a-nutshell`, `/fr/lassociation-en-bref` | `/en/about` | About |
+| `/en/how-it-began`, `/fr/a-lorigine` | `/en/about` | About |
+| `/en/our-founder`, `/fr/notre-fondatrice` | `/en/about` | About |
+| `/en/our-work-in-the-media`, `/fr/notre-travail-dans-les-medias` | `/en/about` | Press coverage |
+| `/en/sponsors`, `/fr/parrains` | `/en/about` | Sponsors and recognition |
+| `/en/updates`, `/fr/mises-a-jour` | `/en/news` | News index |
+| `/site`, `/recherche-search` | `/en` | No search page |
 
 Child action URLs in the crawl, all sent to the impact page:
 
@@ -58,10 +60,10 @@ Child action URLs in the crawl, all sent to the impact page:
 
 ## Dated posts
 
-`/YYYY/MM/DD/slug` posts are not copied by the redirect. They land on the
-news index until `scripts/import-wordpress.mjs` has imported a WordPress
-export. English slugs from the crawl go to `/en/news`. Every other dated
-post from the crawl, and any dated URL published later, goes to `/fr/news`.
+The 27 known dated URLs redirect directly to their 15 imported stories.
+English and French versions of a story share one English destination.
+`src/lib/content/wordpress-post-redirects.json` contains the exact mapping.
+An unknown dated URL still falls back to `/en/news`.
 
 English:
 
@@ -98,4 +100,4 @@ French:
 
 Re-crawl the sitemap before launch and add any new path to
 `src/lib/redirects.ts`. The dated-post pattern already covers a new
-`/YYYY/MM/DD/slug`, in French.
+`/YYYY/MM/DD/slug`.

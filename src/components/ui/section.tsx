@@ -13,7 +13,7 @@ export function Section({
 }) {
   return (
     <section aria-labelledby={labelledBy} className={`py-14 sm:py-20 ${className ?? ""}`}>
-      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">{children}</div>
+      <div className="w-full px-4 sm:px-8 lg:px-12">{children}</div>
     </section>
   );
 }

@@ -88,7 +88,7 @@ function ThankYouView({
 
   return (
     <Section labelledBy="thankyou-title">
-      <div className="mx-auto flex max-w-2xl flex-col items-start gap-6">
+      <div className="flex w-full max-w-3xl flex-col items-start gap-6">
         {summary?.paid ? (
           <>
             <h1 id="thankyou-title" className="font-serif text-4xl text-ink-900 sm:text-5xl">

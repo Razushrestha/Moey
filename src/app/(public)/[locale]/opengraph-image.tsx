@@ -12,8 +12,8 @@ export default async function OpenGraphImage({
   const { locale } = await params;
   const line =
     locale === "en"
-      ? "Elephant sanctuary — Sauraha, Nepal"
-      : "Sanctuaire pour éléphants — Sauraha, Népal";
+      ? "Elephant sanctuary, Sauraha, Nepal"
+      : "Sanctuaire pour éléphants, Sauraha, Népal";
 
   return new ImageResponse(
     (
@@ -24,8 +24,8 @@ export default async function OpenGraphImage({
           display: "flex",
           flexDirection: "column",
           justifyContent: "flex-end",
-          background: "#1f3d32",
-          color: "#f6f1e7",
+          background: "#2e6464",
+          color: "#efeee9",
           padding: "72px",
         }}
       >

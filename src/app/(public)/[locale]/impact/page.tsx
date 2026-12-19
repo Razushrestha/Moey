@@ -5,6 +5,8 @@ import { getTranslations } from "next-intl/server";
 import { Section } from "@/components/ui/section";
 import { AmountsImpact } from "@/components/home/amounts-impact";
 import { CampaignHighlight } from "@/components/home/campaign-highlight";
+import { PageHero } from "@/components/layout/page-hero";
+import { OfficialSections } from "@/components/content/official-content";
 
 export async function generateMetadata({
   params,
@@ -19,22 +21,12 @@ export async function generateMetadata({
 export default function ImpactPage() {
   const t = useTranslations("ImpactPage");
 
-  const actions = ["footCare", "noContact", "mahoutTraining", "food", "shelter"] as const;
+  const actions = ["food", "footCare", "mahoutTraining", "shelter", "mahoutLiving"] as const;
 
   return (
     <>
-      <Section labelledBy="impact-title">
-        <div className="max-w-2xl">
-          <h1
-            id="impact-title"
-            className="font-serif text-4xl text-ink-900 sm:text-5xl"
-          >
-            {t("title")}
-          </h1>
-          <p className="mt-4 text-lg leading-relaxed text-ink-700">
-            {t("intro")}
-          </p>
-        </div>
+      <PageHero titleId="impact-title" title={t("title")} description={t("intro")} />
+      <Section>
 
         <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {actions.map((action) => (
@@ -52,15 +44,26 @@ export default function ImpactPage() {
           ))}
         </ul>
 
-        {/* TODO(client): publish the association's figures (annual reports,
-            number of elephants helped, etc.). No figures may be invented. */}
-        <p className="mt-8 max-w-2xl text-sm italic text-ink-500">
-          {t("figuresNote")}
+        <p className="mx-auto mt-8 max-w-2xl text-center leading-relaxed text-ink-700">
+          The association reports refurbishing shelters for more than 30 elephants and installing running water for 21 of them.
         </p>
       </Section>
 
       <AmountsImpact />
       <CampaignHighlight />
+      <OfficialSections
+        id="impact-projects"
+        title="Explore our projects"
+        pages={[
+          "/en/our-actions",
+          "/en/our-actions/what-we-have-achieved",
+          "/en/our-actions/improving-the-daily-lives-of-working-elephants",
+          "/en/our-actions/foot-care",
+          "/en/our-actions/feeding-elephants-in-need",
+          "/en/our-actions/educate-the-public-about-elephants",
+          "/en/our-actions/animal-communication",
+        ]}
+      />
     </>
   );
 }

@@ -34,7 +34,7 @@ describe("data layer without MONGODB_URI (seed fallback)", () => {
   it("resolves an elephant by slug and returns null for unknown slugs", async () => {
     const begam = await fetchElephantBySlug("begam-kali");
     expect(begam?.name).toBe("Begam Kali");
-    expect(begam?.story.fr).toContain("mars 2026");
+    expect(begam?.story.en).toContain("Planting Peace helped raise the funds");
     await expect(fetchElephantBySlug("dumbo")).resolves.toBeNull();
   });
 
@@ -53,15 +53,20 @@ describe("data layer without MONGODB_URI (seed fallback)", () => {
     await expect(fetchCampaignBySlug("unknown")).resolves.toBeNull();
   });
 
-  it("serves no posts (news must be real, never invented)", async () => {
-    await expect(fetchPublishedPosts()).resolves.toEqual([]);
+  it("serves the official News archive, newest first", async () => {
+    const posts = await fetchPublishedPosts();
+    expect(posts).toHaveLength(15);
+    expect(posts[0].slug).toBe("newsletter-june-2026-one-more-free-elephant-in-the-world");
+    expect(posts[0].officialContent?.some((block) => block.type === "image")).toBe(true);
+    expect(posts.map((post) => post.publishedAt)).toEqual(posts.map((post) => post.publishedAt).sort().reverse());
+    await expect(fetchPostBySlug("protect-lucky-from-monsoon-flooding")).resolves.toMatchObject({ isExcerptOnly: true });
     await expect(fetchPostBySlug("anything")).resolves.toBeNull();
   });
 
-  it("serves empty contact settings until the client provides them", async () => {
+  it("uses the official WhatsApp number without inventing other contact details", async () => {
     const settings = await fetchContactSettings();
     expect(settings.email).toBe("");
-    expect(settings.whatsapp).toBe("");
+    expect(settings.whatsapp).toBe("9779803514837");
   });
 
   it("does not fake saving an enquiry without a database", async () => {

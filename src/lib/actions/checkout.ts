@@ -11,7 +11,7 @@ export async function startDonation(
   formData: FormData,
 ): Promise<DonateState> {
   if (isHoneypotFilled(formData)) {
-    const locale = formData.get("locale") === "en" ? "en" : "fr";
+    const locale = formData.get("locale") === "fr" ? "fr" : "en";
     redirect(`/${locale}/thank-you`);
   }
   if (!(await allowRequest("donate"))) {

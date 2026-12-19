@@ -1,11 +1,16 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { getContactSettings } from "@/lib/data/cached";
 import { Section } from "@/components/ui/section";
-import { PhotoPlaceholder } from "@/components/ui/photo-placeholder";
 import { EnquiryForm } from "@/components/forms/enquiry-form";
+import { PageHero } from "@/components/layout/page-hero";
+import { OfficialSections } from "@/components/content/official-content";
+import { getOfficialImages, getOfficialPage } from "@/lib/content/wordpress";
+
+const sourcePath = "/en/our-elephant-sanctuary/volunteer-with-us";
 
 export async function generateMetadata({
   params,
@@ -24,36 +29,34 @@ export default async function VolunteerPage() {
 
 function VolunteerView({ whatsapp }: { whatsapp: string }) {
   const t = useTranslations("VolunteerPage");
+  const [photo] = getOfficialImages(sourcePath);
+  const programme = getOfficialPage(sourcePath)?.blocks.flatMap((block) =>
+    block.type === "table" ? block.rows.flat(2) : [],
+  ).find(({ href }) => href?.endsWith(".pdf"))?.href;
 
   return (
     <>
-      <Section labelledBy="volunteer-title">
+      <PageHero
+        titleId="volunteer-title"
+        title={t("title")}
+        description={t("intro")}
+      />
+      <Section>
         <div className="grid gap-10 md:grid-cols-2 md:items-start">
-          <div className="flex flex-col gap-4">
-            <h1
-              id="volunteer-title"
-              className="font-serif text-4xl text-ink-900 sm:text-5xl"
-            >
-              {t("title")}
-            </h1>
-            <p className="text-lg leading-relaxed text-ink-700">{t("intro")}</p>
-            {/* TODO(client): photo illustrating volunteering. */}
-            <PhotoPlaceholder
-              label={t("photoCaption")}
-              className="mt-4 aspect-[4/3] w-full"
-            />
-          </div>
-
+          {photo && (
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-sand-50">
+              <Image src={photo.src} alt={photo.alt || t("photoCaption")} fill sizes="(min-width: 48rem) 50vw, 100vw" className="object-cover" />
+            </div>
+          )}
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-3 rounded-2xl border border-ink-900/10 bg-white p-6">
               <h2 className="font-serif text-xl text-ink-900">
                 {t("conditions.title")}
               </h2>
-              {/* TODO(client): volunteer conditions — duration, skills,
-                  accommodation, costs. Nothing may be invented. */}
-              <p className="text-sm italic text-ink-500">
-                {t("conditions.toBeConfirmed")}
+              <p className="leading-relaxed text-ink-700">
+                No prior experience is required. Volunteers should be physically fit, comfortable working in Nepal’s climate, and able to live and work in a small team.
               </p>
+              {programme && <a href={programme} className="self-start font-semibold text-forest-700 underline underline-offset-4">Volunteer programme (PDF)</a>}
             </div>
 
             {whatsapp && (
@@ -86,6 +89,7 @@ function VolunteerView({ whatsapp }: { whatsapp: string }) {
           <EnquiryForm type="volunteer" />
         </div>
       </Section>
+      <OfficialSections id="volunteer-details" title="Explore the volunteer programme" pages={[sourcePath]} omitImage={photo?.src} />
     </>
   );
 }

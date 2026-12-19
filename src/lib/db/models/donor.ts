@@ -10,7 +10,7 @@ const donorSchema = new Schema(
       trim: true,
     },
     name: { type: String, default: "", trim: true },
-    locale: { type: String, enum: ["fr", "en"], default: "fr" },
+    locale: { type: String, enum: ["fr", "en"], default: "en" },
     // Sparse: many donors (PayPal/bank) never get a Stripe customer id.
     stripeCustomerId: { type: String, unique: true, sparse: true },
     // Set only when the donor explicitly ticks the newsletter box (spec §6).

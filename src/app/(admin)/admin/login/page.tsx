@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { requestMagicLink } from "@/lib/actions/admin-login";
 import { adminCopy } from "@/lib/admin/copy";
+import { SiteLogo } from "@/components/layout/site-logo";
 
 export const metadata: Metadata = { title: "Connexion — Administration", robots: { index: false } };
 
@@ -30,7 +31,8 @@ export default async function AdminLoginPage({
 
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4 py-16">
-      <h1 className="font-serif text-4xl text-ink-900">{t.title}</h1>
+      <SiteLogo size={72} eager />
+      <h1 className="mt-6 font-serif text-4xl text-ink-900">{t.title}</h1>
       <p className="mt-3 leading-relaxed text-ink-700">{t.intro}</p>
       {notice && (
         <p role="status" className="mt-6 rounded-xl bg-sand-100 p-4 text-ink-800">

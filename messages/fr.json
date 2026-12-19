@@ -1,14 +1,14 @@
 {
   "Site": {
     "name": "Association Moey",
-    "tagline": "Sanctuaire pour éléphants — Sauraha, Népal"
+    "tagline": "Sanctuaire pour éléphants, Sauraha, Népal"
   },
   "Metadata": {
-    "title": "Association Moey — Sanctuaire pour éléphants au Népal",
+    "title": "Association Moey : Sanctuaire pour éléphants au Népal",
     "description": "L'Association Moey aide les éléphants captifs d'Asie, principalement au Népal : soins des pieds, programmes sans contact, formation des cornacs, meilleure nourriture et abris. Son sanctuaire de Sauraha, au bord du parc national de Chitwan, a ouvert en 2024.",
     "pages": {
       "elephants": {
-        "title": "Nos éléphants — Lucky Kali et Begam Kali",
+        "title": "Nos éléphants : Lucky Kali et Begam Kali",
         "description": "Découvrez l'histoire de Lucky Kali et Begam Kali, les éléphants du sanctuaire de l'Association Moey à Sauraha, au Népal."
       },
       "campaigns": {
@@ -26,6 +26,10 @@
       "impact": {
         "title": "Nos actions",
         "description": "Soins des pieds, programmes sans contact, formation des cornacs, meilleure nourriture et abris : les actions de l'Association Moey pour les éléphants captifs d'Asie."
+      },
+      "gallery": {
+        "title": "Galerie",
+        "description": "Moments en images de Lucky, Begam et de la vie quotidienne au sanctuaire de l'Association Moey à Sauraha, au Népal."
       },
       "visit": {
         "title": "Visiter le sanctuaire",
@@ -50,9 +54,11 @@
     }
   },
   "Nav": {
+    "home": "Accueil",
     "elephants": "Éléphants",
     "impact": "Nos actions",
     "visit": "Visiter",
+    "gallery": "Galerie",
     "news": "Actualités",
     "about": "À propos",
     "contact": "Contact",
@@ -74,6 +80,9 @@
   "Home": {
     "hero": {
       "title": "Lucky et Begam ne sont plus enchaînées. Aidons-les à le rester.",
+      "titleLine1": "Lucky et Begam",
+      "titleLine2": "ne sont plus enchaînées.",
+      "titleLine3": "Aidons-les à le rester.",
       "subtitle": "Un sanctuaire pour éléphants à Sauraha, au bord du parc national de Chitwan, au Népal.",
       "giveMonthly": "Don mensuel",
       "giveOnce": "Don unique",
@@ -100,7 +109,7 @@
         "afternoon": {
           "label": "L'après-midi",
           "title": "Bain de terre et marche en forêt",
-          "text": "L'après-midi est le temps des bains de terre et des promenades en forêt, loin des chaînes.",
+          "text": "L'après-midi est le temps des bains de terre et des promenades en forêt : Lucky et Begam peuvent avancer à leur rythme, se rafraîchir et retrouver des gestes naturels, loin des chaînes.",
           "cta": "Devenir Gardien·ne du sanctuaire",
           "photoCaption": "TODO(client) : photo du bain de terre ou de la marche en forêt"
         },
@@ -131,7 +140,7 @@
     "campaign": {
       "kicker": "Campagne en cours",
       "title": "Un abri de nuit pour Begam",
-      "text": "Arrivée au sanctuaire en mars 2026, Begam a besoin d'un abri sûr pour la nuit. Cette campagne finance sa construction.",
+      "text": "Arrivée au sanctuaire en mars 2026, Begam a besoin d'un abri sûr et apaisant pour chaque nuit. Cette campagne finance la construction d'un espace protégé, pensé pour son confort, sa sécurité et son bien-être durable.",
       "cta": "Je contribue",
       "progressLabel": "Progression de la campagne",
       "goalToBeConfirmed": "Objectif de la campagne : à confirmer par l'association.",
@@ -151,7 +160,7 @@
         "soilSand": "Un an de terre et de sable pour un enclos de nuit",
         "yearFood": "Un an de nourriture quotidienne pour un éléphant (parrainage)"
       },
-      "footnote": "Montants en USD issus de la page de don actuelle — à confirmer par l'association.",
+      "footnote": "Montants en USD issus de la page de don actuelle, à confirmer par l'association.",
       "cta": "Faire un don"
     },
     "trust": {
@@ -362,7 +371,7 @@
   },
   "DonatePage": {
     "title": "Faire un don",
-    "intro": "Votre don aide Lucky, Begam et le sanctuaire de Sauraha : nourriture adaptée, soins des pieds, abris sûrs — loin des chaînes.",
+    "intro": "Votre don aide Lucky, Begam et le sanctuaire de Sauraha : nourriture adaptée, soins des pieds, abris sûrs, loin des chaînes.",
     "monthlyNote": "Le don mensuel est le plus utile : il nous permet de planifier les repas et les soins dans la durée.",
     "majorGiftsTitle": "Ce que votre don rend possible",
     "otherWays": {
@@ -404,7 +413,7 @@
     "submitting": "Redirection vers le paiement…",
     "secureNote": "Paiement sécurisé par Stripe ou PayPal. Vos données bancaires ne passent jamais par notre site.",
     "paypalSubmit": "Payer avec PayPal",
-    "cancelled": "Votre paiement a été annulé — aucun montant n'a été prélevé.",
+    "cancelled": "Votre paiement a été annulé, aucun montant n'a été prélevé.",
     "unavailable": {
       "title": "Les paiements en ligne ne sont pas encore activés",
       "body": "Nous finalisons la configuration des paiements. Merci de réessayer très bientôt."
@@ -412,7 +421,7 @@
     "error": "Une erreur est survenue. Veuillez réessayer.",
     "limited": "Trop de tentatives. Réessayez dans quelques minutes.",
     "honeypot": "Site web (ne pas remplir)",
-    "productMonthly": "Don mensuel — {designation}",
+    "productMonthly": "Don mensuel : {designation}",
     "errors": {
       "amount": "Veuillez choisir un montant d'au moins {minimum}.",
       "name": "Veuillez indiquer votre nom.",
@@ -446,10 +455,10 @@
     "seeElephants": "Voir nos éléphants"
   },
   "ReceiptEmail": {
-    "subject": "Merci pour votre don — Association Moey",
+    "subject": "Merci pour votre don : Association Moey",
     "greeting": "Bonjour,",
     "greetingNamed": "Bonjour {name},",
-    "confirmation": "Nous confirmons la réception de votre {frequency} de {amount} — affectation : {designation}. Merci de soutenir Lucky, Begam et le sanctuaire de Sauraha.",
+    "confirmation": "Nous confirmons la réception de votre {frequency} de {amount}, affectation : {designation}. Merci de soutenir Lucky, Begam et le sanctuaire de Sauraha.",
     "frequencyOnce": "don unique",
     "frequencyMonthly": "don mensuel",
     "closing": "Cet e-mail confirme la réception de votre paiement. Pour toute question, écrivez-nous via la page contact de notre site.",
@@ -562,7 +571,7 @@
       "items": [
         "TODO(client) : adresse du siège, numéro IDE et personne responsable de la publication.",
         "Les dons en ligne sont encaissés par Stripe ou PayPal. Un virement bancaire n'est compté qu'après confirmation par l'association.",
-        "TODO(client) : déductibilité fiscale — rien n'est affirmé tant que l'association ne l'a pas confirmé par écrit."
+        "TODO(client) : déductibilité fiscale, rien n'est affirmé tant que l'association ne l'a pas confirmé par écrit."
       ]
     }
   }

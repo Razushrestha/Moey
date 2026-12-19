@@ -3,7 +3,7 @@ import { routing } from "./i18n/routing";
 
 // Next.js 16 renamed the `middleware` file convention to `proxy`.
 // This proxy negotiates the locale and redirects/rewrites to the
-// locale-prefixed URL space (/fr, /en).
+// locale-prefixed URL space (/en).
 export default createMiddleware(routing);
 
 export const config = {

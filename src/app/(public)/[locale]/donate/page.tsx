@@ -10,6 +10,8 @@ import { MAJOR_GIFT_DEFAULTS } from "@/lib/donations/config";
 import { formatMoney } from "@/lib/money";
 import { Section } from "@/components/ui/section";
 import { DonateForm } from "@/components/forms/donate-form";
+import { PageHero } from "@/components/layout/page-hero";
+import { Link } from "@/i18n/navigation";
 
 export async function generateMetadata({
   params,
@@ -53,16 +55,10 @@ function DonateView({
 
   return (
     <>
-      <Section labelledBy="donate-title">
+      <PageHero titleId="donate-title" title={t("title")} description={t("intro")} />
+      <Section>
         <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:items-start">
           <div className="flex flex-col gap-4">
-            <h1
-              id="donate-title"
-              className="font-serif text-4xl text-ink-900 sm:text-5xl"
-            >
-              {t("title")}
-            </h1>
-            <p className="text-lg leading-relaxed text-ink-700">{t("intro")}</p>
             <p className="leading-relaxed text-ink-700">{t("monthlyNote")}</p>
           </div>
           <Suspense fallback={<DonateFormSkeleton />}>
@@ -154,6 +150,17 @@ function DonateView({
               )}
             </div>
           </div>
+        </div>
+      </Section>
+      <Section labelledBy="sponsorship-title" className="bg-white">
+        <div className="mx-auto max-w-xl text-center">
+          <h2 id="sponsorship-title" className="font-serif text-2xl text-forest-900">Sponsor a project</h2>
+          <p className="mt-3 leading-relaxed text-ink-700">
+            Association Moey welcomes sponsorship from individuals, companies and organisations. Partnerships help fund practical work for elephants in Asia, from food and shelter to foot care and public education.
+          </p>
+          <Link href="/contact" className="mt-3 inline-flex min-h-11 items-center font-semibold text-forest-700 underline underline-offset-4">
+            Ask about sponsorship
+          </Link>
         </div>
       </Section>
     </>

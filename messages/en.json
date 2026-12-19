@@ -1,35 +1,39 @@
 {
   "Site": {
     "name": "Association Moey",
-    "tagline": "Elephant sanctuary — Sauraha, Nepal"
+    "tagline": "Elephant sanctuary, Sauraha, Nepal"
   },
   "Metadata": {
-    "title": "Association Moey — Elephant sanctuary in Nepal",
+    "title": "Association Moey: Elephant sanctuary in Nepal",
     "description": "Association Moey helps captive elephants in Asia, mainly in Nepal: foot care, hands-off programmes, mahout training, better food and shelter. Its sanctuary in Sauraha, on the edge of Chitwan National Park, opened in 2024.",
     "pages": {
       "elephants": {
-        "title": "Our elephants — Lucky Kali and Begam Kali",
-        "description": "Discover the stories of Lucky Kali and Begam Kali, the elephants of the Association Moey sanctuary in Sauraha, Nepal."
+        "title": "Adopt an elephant: Lucky Kali and Begam Kali",
+        "description": "Sponsor the dignified retirement of Lucky and Begam Kali, or make a one-off donation."
       },
       "campaigns": {
         "title": "Campaigns",
         "description": "Association Moey campaigns: fund concrete projects for the elephants of the Sauraha sanctuary, Nepal."
       },
       "news": {
-        "title": "News",
-        "description": "News from Lucky, Begam and life at the Association Moey sanctuary in Sauraha, Nepal."
+        "title": "Sanctuary news",
+        "description": "Follow Lucky and Begam and read the latest stories from the Association Moey elephant sanctuary in Sauraha, Nepal."
       },
       "about": {
-        "title": "About",
-        "description": "Association Moey, a Swiss non-profit founded in 2013 by Lena Quénard in memory of the elephant Moey, helps captive elephants in Asia, mainly in Nepal."
+        "title": "Our story and elephant sanctuary",
+        "description": "Learn how Lena Quénard founded Association Moey and opened an elephant sanctuary in Sauraha, Nepal, where Lucky and Begam live without chains."
       },
       "impact": {
         "title": "Our impact",
-        "description": "Foot care, hands-off programmes, mahout training, better food and shelter: Association Moey's work for captive elephants in Asia."
+        "description": "Feeding working elephants, foot care, mahout training, shelter repairs, and better living conditions for mahouts in the Chitwan area."
+      },
+      "gallery": {
+        "title": "Gallery",
+        "description": "Photo moments from Lucky, Begam and daily life at the Association Moey sanctuary in Sauraha, Nepal."
       },
       "visit": {
-        "title": "Visit the sanctuary",
-        "description": "Plan your visit to the Association Moey sanctuary in Sauraha, on the edge of Chitwan National Park, Nepal."
+        "title": "Visit our sanctuary",
+        "description": "Visit the elephant sanctuary in Chitwan, Nepal, and observe the elephants in a natural environment. Bookings are essential."
       },
       "volunteer": {
         "title": "Volunteer",
@@ -37,7 +41,7 @@
       },
       "contact": {
         "title": "Contact",
-        "description": "Contact Association Moey: questions, sanctuary visits, volunteering, partnerships."
+        "description": "Join the mailing list, or write about visiting the sanctuary in the Chitwan National Park area."
       },
       "donate": {
         "title": "Donate",
@@ -50,9 +54,11 @@
     }
   },
   "Nav": {
+    "home": "Home",
     "elephants": "Elephants",
     "impact": "Our impact",
     "visit": "Visit",
+    "gallery": "Gallery",
     "news": "News",
     "about": "About",
     "contact": "Contact",
@@ -72,12 +78,28 @@
     "founded": "Swiss non-profit association, founded in 2013."
   },
   "Home": {
+    "promise": {
+      "title": "Mission and vision",
+      "mission": {
+        "title": "Mission",
+        "text": "Founded in Switzerland in 2013, Association Moey helps captive elephants in Asia. In Nepal, we give retired elephants a home and provide free foot care, food and shelter support for working elephants."
+      },
+      "vision": {
+        "title": "Vision",
+        "text": "At our sanctuary in Chitwan, we put elephant welfare first. Our hands-off approach and positive reinforcement training for mahouts show what respectful elephant care can look like."
+      },
+      "cta": "About Association Moey"
+    },
     "hero": {
-      "title": "Lucky and Begam are off their chains. Help keep them that way.",
+      "kicker": "Association Moey",
+      "titleLine1": "Lucky and Begam",
+      "titleLine2": "are off their chains.",
+      "titleLine3": "Help keep them that way.",
       "subtitle": "A sanctuary for elephants in Sauraha, on the edge of Chitwan National Park, Nepal.",
       "giveMonthly": "Give monthly",
       "giveOnce": "Give once",
-      "photoCaption": "TODO(client): photo of Lucky and Begam at the sanctuary"
+      "pausePhotos": "Pause photos",
+      "playPhotos": "Play photos"
     },
     "timeline": {
       "title": "A day at the sanctuary",
@@ -86,61 +108,55 @@
         "morning": {
           "label": "Morning",
           "title": "The morning meal",
-          "text": "Every morning, the team prepares the meals. For Begam, who has no teeth, every meal is specially prepared.",
-          "cta": "Feed one elephant for a day",
-          "photoCaption": "TODO(client): photo of the morning meal"
+          "text": "The team prepares breakfast for both elephants, including soft food for Begam, who has no teeth.",
+          "cta": "Feed one elephant for a day"
         },
         "midday": {
           "label": "Midday",
           "title": "Foot care",
-          "text": "Foot care is part of the sanctuary's daily work with the elephants.",
-          "cta": "Contribute to veterinary care",
-          "photoCaption": "TODO(client): photo of foot care"
+          "text": "Looking after Lucky and Begam’s feet is part of the sanctuary’s daily work.",
+          "cta": "Contribute to veterinary care"
         },
         "afternoon": {
           "label": "Afternoon",
           "title": "Earth bath and forest walk",
-          "text": "Afternoons are for earth baths and walks in the forest, far from chains.",
-          "cta": "Become a monthly Guardian",
-          "photoCaption": "TODO(client): photo of the earth bath or forest walk"
+          "text": "Lucky and Begam can take earth baths or walk at their own pace in the shade of Chitwan’s riverside trees.",
+          "cta": "Become a monthly Guardian"
         },
         "night": {
           "label": "Night",
           "title": "Begam's night shelter",
-          "text": "At night, Begam needs a safe shelter. This is the campaign we are running right now.",
-          "cta": "Fund Begam's night shelter",
-          "photoCaption": "TODO(client): photo of the night shelter or its site"
+          "text": "Begam needs a sheltered place to rest at night. We’re raising funds to build one.",
+          "cta": "Fund Begam's night shelter"
         }
       }
     },
     "elephants": {
       "title": "Our elephants",
+      "adopt": "After decades in chains, Lucky and Begam now live beside the forest in Chitwan. Get to know them and see how you can support their retirement.",
       "readStory": "Read her story",
       "sponsor": "Sponsor her",
       "lucky": {
         "name": "Lucky Kali",
-        "facts": "Retired from tourism work. Her age: to be confirmed.",
+        "facts": "Retired from tourism work, Lucky now lives at the Sauraha sanctuary.",
         "photoCaption": "TODO(client): photo of Lucky Kali"
       },
       "begam": {
         "name": "Begam Kali",
-        "facts": "About 70 years old. Arrived at the sanctuary in March 2026. With no teeth, she needs specially prepared meals.",
+        "facts": "Begam came to the sanctuary in 2026 at about 70 years old. With no teeth, she needs specially prepared meals.",
         "photoCaption": "TODO(client): photo of Begam Kali"
       }
     },
     "campaign": {
       "kicker": "Current campaign",
       "title": "A night shelter for Begam",
-      "text": "Begam, who arrived at the sanctuary in March 2026, needs a safe shelter for the night. This campaign funds its construction.",
-      "cta": "Contribute",
-      "progressLabel": "Campaign progress",
-      "goalToBeConfirmed": "Campaign goal: to be confirmed by the association.",
-      "raisedOfGoal": "{raised} raised of {goal}",
-      "photoCaption": "TODO(client): photo of Begam or the night enclosure site"
+      "text": "Since arriving in 2026, Begam has needed a safe, quiet place to rest at night. Your donation helps us build it.",
+      "cta": "Give to the shelter",
+      "detailsCta": "Campaign details"
     },
     "amounts": {
       "title": "What your gift makes possible",
-      "intro": "Every amount matches a concrete need of the sanctuary.",
+      "intro": "From meals and veterinary care to supplies for the sanctuary, here’s what donations can help cover.",
       "items": {
         "feedDay": "Feed one elephant for a day",
         "vet": "One veterinary consultation",
@@ -151,44 +167,48 @@
         "soilSand": "A year of soil and sand for one night enclosure",
         "yearFood": "One year of daily food for one elephant (sponsorship)"
       },
-      "footnote": "Amounts in USD from the current donate page — to be confirmed by the association.",
+      "footnote": "These examples are in USD. The association has not yet confirmed the amounts.",
       "cta": "Donate"
     },
     "trust": {
       "title": "Recognised and supported",
       "wap": {
         "title": "World Animal Protection",
-        "text": "The association is listed by World Animal Protection (exact wording to be confirmed)."
+        "text": "Association Moey is listed by World Animal Protection."
       },
       "kbf": {
         "title": "King Baudouin Foundation",
-        "text": "The association is supported by the King Baudouin Foundation (exact wording to be confirmed)."
+        "text": "The King Baudouin Foundation supports Association Moey’s work."
       },
-      "moneyNote": "\u201cWhere your money goes\u201d: the detailed breakdown will be published here with figures supplied by the association."
+      "moneyNote": "Find the association’s 2024 activity report and expense breakdown on the About page."
     },
     "news": {
       "title": "News",
-      "empty": "The new site's first stories are coming soon.",
+      "intro": "Stories about Lucky, Begam and daily life in Sauraha.",
+      "empty": "Sanctuary updates will appear here.",
       "allNews": "All news"
     },
     "visit": {
       "title": "Visit and help",
       "visit": {
-        "title": "Visit the sanctuary",
-        "text": "The sanctuary is in Sauraha, on the edge of Chitwan National Park, Nepal.",
-        "cta": "Plan a visit",
-        "photoCaption": "TODO(client): photo of the sanctuary for visits"
+        "title": "Visit our sanctuary",
+        "text": "Observe the elephants in a natural setting while they go about their day at their own pace. Bookings are essential.",
+        "cta": "Plan a visit"
       },
       "volunteer": {
         "title": "Volunteer",
-        "text": "Want to give your time to the sanctuary? Write to us.",
-        "cta": "Get in touch",
-        "photoCaption": "TODO(client): photo illustrating volunteering"
+        "text": "Want to give your time to the sanctuary? Tell us a little about yourself and how you’d like to help.",
+        "cta": "Ask about volunteering"
       }
+    },
+    "chapter": {
+      "title": "Help Lucky and Begam stay off their chains",
+      "text": "A one-time or monthly gift helps provide the meals, care and shelter they need for a peaceful retirement.",
+      "cta": "Donate"
     },
     "newsletter": {
       "title": "Stay in touch",
-      "text": "Receive news from Lucky, Begam and life at the sanctuary.",
+      "text": "Please join our mailing list to stay up to date with our sanctuary. You can also use the contact form to ask about visiting if you are in the Chitwan National Park area.",
       "emailLabel": "Email address",
       "emailPlaceholder": "you@example.org",
       "submit": "Sign up",
@@ -202,7 +222,11 @@
   },
   "ElephantsPage": {
     "title": "Our elephants",
-    "intro": "Lucky Kali and Begam Kali live at the Sauraha sanctuary, on the edge of Chitwan National Park, Nepal. Discover their stories.",
+    "adoptTitle": "Adopt an elephant",
+    "intro": "You can sponsor the dignified retirement of Lucky and Begam Kali. These elderly elephants have spent decades in chains. Now, for the first time in their lives, they are free, living beside the forest of Chitwan. The right of choice has been restored to them. They are no longer required to entertain tourists, and they are treated with dignity and respect.",
+    "support": "You can help by adding your voice to our promise by sponsoring one of our elephants. We have four tiers of sponsorship for you to consider. Or you can make a one-off donation.",
+    "sponsorCta": "Sponsor an elephant",
+    "donateCta": "Make a one-off donation",
     "readStory": "Read her story",
     "sponsor": "Sponsor her",
     "photoCaption": "TODO(client): photo of {name}"
@@ -248,28 +272,83 @@
       "completed": "Completed"
     }
   },
+  "GalleryPage": {
+    "kicker": "Elephant Peace Sanctuary · Sauraha, Nepal",
+    "intro": "Get to know Lucky and Begam through photographs of life at the sanctuary, from riverside walks to everyday care.",
+    "browse": "Browse photos",
+    "pausePhotos": "Pause photos",
+    "playPhotos": "Play photos",
+    "featured": {
+      "kicker": "Life at the sanctuary",
+      "title": "Lucky and Begam in pictures",
+      "description": "A closer look at the elephants, the landscape they call home, and the care that goes into each day.",
+      "archiveLink": "Explore the photo archive"
+    },
+    "archive": {
+      "kicker": "The photo archive",
+      "title": "Photos from Association Moey",
+      "description": "More photographs from the sanctuary and the association’s work with elephants in Nepal.",
+      "photoLabel": "Association Moey archive photo {number}"
+    },
+    "viewer": {
+      "open": "View photo: {label}",
+      "title": "Photo viewer",
+      "close": "Close",
+      "previous": "Previous photo",
+      "next": "Next photo",
+      "position": "{current, number} of {total, number}"
+    },
+    "facebook": {
+      "title": "More from Association Moey",
+      "description": "Follow Association Moey on Facebook for photos and updates from the sanctuary.",
+      "photoAlt": "A person standing beside an elephant under trees",
+      "link": "Visit Association Moey on Facebook"
+    }
+  },
   "NewsPage": {
-    "title": "News",
-    "intro": "News from Lucky, Begam and life at the sanctuary.",
-    "empty": "The new site's first stories are coming soon.",
-    "coverCaption": "TODO(client): article cover photo",
+    "title": "News from the sanctuary",
+    "kicker": "Association Moey · Sauraha, Nepal",
+    "intro": "Follow Lucky and Begam’s lives and keep up with the work of the team that cares for them.",
+    "browseStories": "Browse stories",
+    "pausePhotos": "Pause photos",
+    "playPhotos": "Play photos",
+    "storiesTitle": "Stories and updates",
+    "empty": "There are no published updates yet. In the meantime, you can get to know the sanctuary through our photos.",
+    "galleryCta": "Explore the gallery",
+    "featured": "Featured story",
+    "readStory": "Read story",
     "backLink": "All news",
     "donateTitle": "Support the sanctuary",
     "donateBody": "Your donation helps feed and care for Lucky and Begam, far from chains.",
     "donateCta": "Donate"
   },
   "AboutPage": {
-    "title": "About",
-    "intro": "Association Moey is a Swiss non-profit, founded in 2013, that helps captive elephants in Asia, mainly in Nepal.",
-    "photoCaption": "TODO(client): photo of Moey or the founding team",
+    "title": "About Association Moey",
+    "kicker": "Elephant sanctuary in Sauraha, Nepal",
+    "intro": "One elephant inspired our Swiss nonprofit. Today, we run a sanctuary where Lucky and Begam can retire without chains.",
+    "storyCta": "Read our story",
+    "pausePhotos": "Pause photos",
+    "playPhotos": "Play photos",
+    "milestones": {
+      "label": "Milestones in our history",
+      "2013": "Association Moey founded",
+      "2014": "Lena begins elephant foot care training",
+      "2024": "Sauraha sanctuary opens"
+    },
+    "sanctuaryPhotoAlt": "An elephant standing in a river beside dense forest",
+    "sanctuaryCta": "Meet Lucky and Begam",
     "blocks": {
       "moey": {
         "title": "In memory of Moey",
-        "text": "Association Moey was founded in 2013 by Lena Quénard, in memory of the elephant Moey.\nTODO(client): tell Moey's full story."
+        "text": "When Lena Quénard met Moey in Thailand, the elderly elephant was ill, malnourished and no longer able to work.\n\nLena raised funds so Moey could spend the last few months of her life in a peaceful retirement, away from chains. She named Association Moey in Moey's memory."
+      },
+      "experience": {
+        "title": "Experience in the field",
+        "text": "Lena began training in elephant foot care in 2014. She worked alongside Elephant Aid International to build chain-free corrals at Tiger Tops Elephant Camp, the Government Breeding Center in Chitwan and Boon Lott's Elephant Sanctuary in Thailand."
       },
       "mission": {
         "title": "Our mission",
-        "text": "We help captive elephants in Asia, mainly in Nepal: foot care, hands-off programmes, mahout training, better food and shelter."
+        "text": "Rescue is only the beginning. We give retired elephants the care and freedom they need to live with dignity. Through our work in Nepal, we want to show how people and elephants can live alongside one another."
       },
       "sanctuary": {
         "title": "The Sauraha sanctuary",
@@ -278,41 +357,41 @@
     },
     "governance": {
       "title": "Governance and transparency",
-      "text": "TODO(client): publish the committee list, statutes and annual reports.",
+      "text": "Find committee details and the 2024 activity report in the organisation overview below. Contact us to request a copy of the statutes.",
       "cta": "Contact us"
     }
   },
   "ImpactPage": {
     "title": "Our impact",
-    "intro": "Association Moey helps captive elephants in Asia, mainly in Nepal, on the ground and for the long term.",
+    "intro": "Association Moey's work has included feeding, foot care, mahout training, shelter repairs, and support for mahouts in the community.",
     "actions": {
+      "food": {
+        "title": "Feeding working elephants",
+        "text": "Feeding working elephants in times of need. During the time of Covid, Lena raised funds to feed elephants who were unable to work in tourism."
+      },
       "footCare": {
         "title": "Foot care",
-        "text": "Foot care is part of the daily work with the elephants."
-      },
-      "noContact": {
-        "title": "Hands-off programmes",
-        "text": "Hands-off programmes, for the elephants' wellbeing."
+        "text": "Foot care for working elephants alongside the Nepali veterinarian technician Kiran Rijal."
       },
       "mahoutTraining": {
         "title": "Mahout training",
-        "text": "Training for the mahouts who look after the elephants."
-      },
-      "food": {
-        "title": "Better food",
-        "text": "Adapted food, including specially prepared meals for Begam, who has no teeth."
+        "text": "Provided positive reinforcement training for mahouts."
       },
       "shelter": {
         "title": "Shelter",
-        "text": "Safe shelters, like the night shelter we are funding for Begam."
+        "text": "Raised funds and repaired shelters for working elephants in the Chitwan National Park area."
+      },
+      "mahoutLiving": {
+        "title": "Mahout living conditions",
+        "text": "Improved the living conditions of mahouts in the community by ensuring the supply of running water, fans, rainwear, tools and clothing."
       }
     },
     "figuresNote": "The association's detailed figures (annual reports, breakdown of donations) will be published here as soon as they are provided."
   },
   "VisitPage": {
-    "title": "Visit the sanctuary",
-    "intro": "Come and meet Lucky and Begam at the Sauraha sanctuary, on the edge of Chitwan National Park, Nepal.",
-    "photoCaption": "TODO(client): photo of the sanctuary for visitors",
+    "title": "Visit our sanctuary",
+    "intro": "Visit the Elephant Sanctuary in Chitwan, Nepal, where sanctuary means exactly that.\n\nOur elephants are free to choose their schedule for the day, and our visitors get the opportunity to observe them in a natural environment. Our guides and mahouts will teach you about this incredible keystone species as you spend a memorable time at our riverside camp.\n\nBookings are essential.",
+    "photoCaption": "Elephant Peace Sanctuary in Chitwan",
     "practical": {
       "title": "Practical information",
       "location": "The sanctuary is in Sauraha, on the edge of Chitwan National Park, Nepal.",
@@ -325,7 +404,7 @@
   "VolunteerPage": {
     "title": "Volunteer",
     "intro": "Want to give your time to the sanctuary and its elephants?",
-    "photoCaption": "TODO(client): photo illustrating volunteering",
+    "photoCaption": "From Association Moey’s volunteer programme in Nepal",
     "conditions": {
       "title": "Conditions",
       "toBeConfirmed": "Volunteering conditions (duration, tasks, accommodation, costs) will be detailed by the association."
@@ -336,7 +415,7 @@
   },
   "ContactPage": {
     "title": "Contact",
-    "intro": "A question, a suggestion, a project? Write to us.",
+    "intro": "Ask us about visiting the sanctuary, volunteering, sponsoring a project or the association’s work in Nepal.",
     "emailLabel": "Email:",
     "whatsappLabel": "WhatsApp:",
     "addressLabel": "Address:",
@@ -362,7 +441,7 @@
   },
   "DonatePage": {
     "title": "Donate",
-    "intro": "Your donation helps Lucky, Begam and the Sauraha sanctuary: adapted food, foot care, safe shelters — far from chains.",
+    "intro": "You can sponsor the dignified retirement of Lucky and Begam Kali. These elderly elephants have spent decades in chains. Now, for the first time in their lives, they are free, living beside the forest of Chitwan. We have four tiers of sponsorship for you to consider. Or you can make a one-off donation.",
     "monthlyNote": "Monthly giving helps most: it lets us plan meals and care for the long term.",
     "majorGiftsTitle": "What your gift makes possible",
     "otherWays": {
@@ -404,7 +483,7 @@
     "submitting": "Redirecting to payment…",
     "secureNote": "Secure payment by Stripe or PayPal. Your card details never pass through our site.",
     "paypalSubmit": "Pay with PayPal",
-    "cancelled": "Your payment was cancelled — no amount was charged.",
+    "cancelled": "Your payment was cancelled, and no amount was charged.",
     "unavailable": {
       "title": "Online payments are not enabled yet",
       "body": "We are finishing the payment setup. Please try again very soon."
@@ -412,7 +491,7 @@
     "error": "Something went wrong. Please try again.",
     "limited": "Too many attempts. Please try again in a few minutes.",
     "honeypot": "Website (do not fill in)",
-    "productMonthly": "Monthly donation — {designation}",
+    "productMonthly": "Monthly donation: {designation}",
     "errors": {
       "amount": "Please choose an amount of at least {minimum}.",
       "name": "Please enter your name.",
@@ -446,10 +525,10 @@
     "seeElephants": "Meet our elephants"
   },
   "ReceiptEmail": {
-    "subject": "Thank you for your donation — Association Moey",
+    "subject": "Thank you for your donation: Association Moey",
     "greeting": "Hello,",
     "greetingNamed": "Hello {name},",
-    "confirmation": "We confirm the receipt of your {frequency} of {amount} — designation: {designation}. Thank you for supporting Lucky, Begam and the Sauraha sanctuary.",
+    "confirmation": "We confirm the receipt of your {frequency} of {amount}, designation: {designation}. Thank you for supporting Lucky, Begam and the Sauraha sanctuary.",
     "frequencyOnce": "one-off donation",
     "frequencyMonthly": "monthly donation",
     "closing": "This email confirms the receipt of your payment. For any question, write to us via the contact page on our site.",
@@ -503,7 +582,7 @@
       "items": [
         "TODO(client): registered address, IDE number and the person responsible for publication.",
         "Online donations are collected by Stripe or PayPal. A bank transfer is counted only after the association confirms it.",
-        "TODO(client): tax deductibility — nothing is claimed until the association confirms it in writing."
+        "TODO(client): tax deductibility, nothing is claimed until the association confirms it in writing."
       ]
     }
   }

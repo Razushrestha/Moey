@@ -14,18 +14,11 @@ subscribers live on WordPress today. This repository cannot see them.
 2. Export the newsletter subscriber list from WordPress.com.
    `TODO(client)`: which tool receives that list. The new site's newsletter
    form still says signup is not connected.
-3. In WordPress, Tools → Export, download the WXR file. Preview, then import:
-
-   ```bash
-   node scripts/import-wordpress.mjs export.xml
-   node scripts/import-wordpress.mjs export.xml --apply
-   ```
-
-   `--apply` needs `MONGODB_URI`. Posts whose link has no `/fr/` or `/en/`
-   prefix are skipped, not guessed. The script prints image URLs and does
-   not download them. Upload those files to Cloudinary and set each post's
-   cover in the admin before WordPress is removed, or the pictures
-   disappear with it.
+3. Review the [public WordPress snapshot](WORDPRESS-CONTENT.md) and check
+   the original sitemap for changes since it was captured. The published news
+   archive and its local images already ship with the site and do not require
+   a database import. Save a private WordPress export separately if you need
+   to retain subscriber-only articles or unpublished drafts.
 4. Dump the new database (see README, Backups and restore).
 5. Fill `.env.example` into the host's environment. No secret belongs in
    the repository. Set `NEXT_PUBLIC_BASE_URL` to the public https origin.
@@ -49,8 +42,9 @@ npm start
 `TODO(client)`: which host runs it. The process must be able to reach
 MongoDB and must keep the webhook routes public. After deploy, check:
 
-- `/fr` and `/en` render
-- `/fr/faire-un-don` lands on `/fr/donate` (308)
+- `/en` renders
+- `/fr` lands on `/en` (308)
+- `/fr/faire-un-don` lands on `/en/donate` (308)
 - a test card payment and a PayPal sandbox payment each create one donation
 - sending the same webhook again does not change the amount
 - `/admin` sends a link only to an allowlisted address

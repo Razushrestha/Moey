@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 import { analyticsOrigin, contentSecurityPolicy } from "./src/lib/security/csp";
-import { datedPostFallback, legacyRedirects } from "./src/lib/redirects";
+import { datedPostFallback, frenchSiteRedirects, legacyRedirects } from "./src/lib/redirects";
 
 const withNextIntl = createNextIntlPlugin();
 
@@ -25,12 +25,15 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  images: { qualities: [75, 100] },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
   async redirects() {
     return [
       ...legacyRedirects.map((item) => ({ ...item, permanent: true })),
+      ...frenchSiteRedirects.map((item) => ({ ...item, permanent: true })),
+      // Imported articles must match before this generic WordPress pattern.
       { ...datedPostFallback, permanent: true },
     ];
   },

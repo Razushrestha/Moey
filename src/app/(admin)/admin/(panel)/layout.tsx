@@ -2,6 +2,7 @@ import Link from "next/link";
 import { signOut } from "@/lib/auth";
 import { requireAdmin } from "@/lib/admin/session";
 import { adminCopy } from "@/lib/admin/copy";
+import { SiteLogo } from "@/components/layout/site-logo";
 
 /** Session and the database are read on every request, so this segment stays blocking. */
 export const instant = false;
@@ -26,7 +27,10 @@ export default async function AdminPanelLayout({
     <div className="min-h-screen">
       <header className="border-b border-ink-900/10 bg-white">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-5 gap-y-3 px-4 py-4">
-          <p className="font-serif text-xl text-ink-900">{adminCopy.title}</p>
+          <span className="flex items-center gap-3">
+            <SiteLogo size={40} alt="" />
+            <span className="font-serif text-xl text-ink-900">{adminCopy.title}</span>
+          </span>
           <nav aria-label={adminCopy.title} className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
             {links.map(([href, label]) => (
               <Link key={href} href={`/admin${href === "/" ? "" : href}`} className="text-forest-800 hover:underline">
@@ -40,7 +44,7 @@ export default async function AdminPanelLayout({
             )}
           </nav>
           <div className="ml-auto flex items-center gap-4 text-sm">
-            <Link href="/fr" className="text-ink-500 hover:underline">
+            <Link href="/en" className="text-ink-500 hover:underline">
               {adminCopy.nav.viewSite}
             </Link>
             <form

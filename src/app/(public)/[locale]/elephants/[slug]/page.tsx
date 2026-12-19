@@ -6,7 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { getElephant, getElephants } from "@/lib/data/cached";
 import type { ElephantView } from "@/lib/data/types";
 import { Section } from "@/components/ui/section";
-import { PhotoPlaceholder } from "@/components/ui/photo-placeholder";
+import { ElephantPhoto } from "@/components/ui/elephant-photo";
 import { VideoFacade } from "@/components/ui/video-facade";
 
 export async function generateStaticParams() {
@@ -59,10 +59,12 @@ function ElephantDetail({ elephant }: { elephant: ElephantView }) {
     <>
       <Section labelledBy="elephant-title">
         <div className="grid gap-10 md:grid-cols-2">
-          {/* TODO(client): elephant photos (association's own). */}
-          <PhotoPlaceholder
-            label={t("photoCaption", { name: elephant.name })}
-            className="aspect-[4/5] w-full"
+          <ElephantPhoto
+            src={elephant.photos[0]}
+            alt={elephant.name}
+            placeholder={t("photoCaption", { name: elephant.name })}
+            className="aspect-[4/3] w-full"
+            sizes="(max-width: 768px) 100vw, 50vw"
           />
           <div className="flex flex-col gap-6">
             <div>
@@ -113,7 +115,7 @@ function ElephantDetail({ elephant }: { elephant: ElephantView }) {
           <h2 id="video-title" className="mb-6 font-serif text-2xl text-ink-900">
             {t("videoTitle")}
           </h2>
-          <div className="max-w-3xl">
+          <div className="w-full max-w-5xl">
             <VideoFacade
               url={elephant.videoUrl}
               title={t("videoTitle")}

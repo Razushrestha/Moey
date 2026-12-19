@@ -11,7 +11,7 @@ import { capturePaypalOrder } from "@/lib/donations/paypal";
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
-  const locale = url.searchParams.get("locale") === "en" ? "en" : "fr";
+  const locale = url.searchParams.get("locale") === "fr" ? "fr" : "en";
 
   let baseUrl: string;
   try {

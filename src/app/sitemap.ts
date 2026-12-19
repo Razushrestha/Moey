@@ -8,6 +8,7 @@ const STATIC_PATHS = [
   "/elephants",
   "/campaigns",
   "/news",
+  "/gallery",
   "/about",
   "/impact",
   "/visit",

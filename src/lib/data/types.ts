@@ -1,5 +1,6 @@
 import type { Currency } from "@/lib/money";
 import type { LocalizedString } from "@/lib/db/models";
+import type { OfficialBlock } from "@/lib/content/wordpress";
 
 /*
  * JSON-safe view DTOs returned by the data layer (spec §7 models mapped for
@@ -39,6 +40,8 @@ export interface PostView {
   body: LocalizedString;
   cover: string;
   publishedAt: string | null;
+  officialContent?: OfficialBlock[];
+  isExcerptOnly?: boolean;
 }
 
 export interface ContactSettingsView {

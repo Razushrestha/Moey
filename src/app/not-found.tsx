@@ -2,12 +2,12 @@ import Link from "next/link";
 
 export default function RootNotFound() {
   return (
-    <html lang="fr">
+    <html lang="en">
       <body
         style={{
           fontFamily: "Georgia, serif",
-          background: "#f6f1e7",
-          color: "#1c1915",
+          background: "#efeee9",
+          color: "#2e6464",
           margin: 0,
           minHeight: "100vh",
           display: "flex",
@@ -16,10 +16,10 @@ export default function RootNotFound() {
         }}
       >
         <main style={{ maxWidth: "36rem", padding: "2rem" }}>
-          <h1 style={{ fontSize: "2.5rem", fontWeight: 500 }}>Page introuvable</h1>
-          <p>Cette adresse ne correspond à aucune page.</p>
+          <h1 style={{ fontSize: "2.5rem", fontWeight: 500 }}>Page not found</h1>
+          <p>This address does not match any page.</p>
           <p>
-            <Link href="/fr">Retour à l&apos;accueil</Link>
+            <Link href="/en">Back to the homepage</Link>
           </p>
         </main>
       </body>

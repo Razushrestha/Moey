@@ -1,11 +1,9 @@
 import { defineRouting } from "next-intl/routing";
 
 export const routing = defineRouting({
-  // All locales the site is available in.
-  locales: ["fr", "en"],
-  // French is the association's primary language.
-  defaultLocale: "fr",
-  // Every URL is locale-prefixed: /fr/... and /en/...
+  locales: ["en"],
+  defaultLocale: "en",
+  // The only public language is English, still under /en.
   localePrefix: "always",
 });
 

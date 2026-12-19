@@ -31,7 +31,7 @@ describe("content security policy", () => {
 });
 
 describe("page metadata", () => {
-  it("publishes a canonical URL and both languages", () => {
+  it("publishes a canonical URL in English", () => {
     const previous = process.env.NEXT_PUBLIC_BASE_URL;
     process.env.NEXT_PUBLIC_BASE_URL = "https://association-moey.example";
     const meta = pageMetadata("en", "/about", {
@@ -41,10 +41,10 @@ describe("page metadata", () => {
     expect(siteUrl()).toBe("https://association-moey.example");
     expect(meta.alternates?.canonical).toBe("https://association-moey.example/en/about");
     expect(meta.alternates?.languages).toMatchObject({
-      fr: "https://association-moey.example/fr/about",
       en: "https://association-moey.example/en/about",
-      "x-default": "https://association-moey.example/fr/about",
+      "x-default": "https://association-moey.example/en/about",
     });
+    expect(meta.alternates?.languages).not.toHaveProperty("fr");
     process.env.NEXT_PUBLIC_BASE_URL = previous;
   });
 });

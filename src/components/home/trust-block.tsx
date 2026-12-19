@@ -1,34 +1,31 @@
 import { useTranslations } from "next-intl";
-import { Section } from "@/components/ui/section";
+import { Link } from "@/i18n/navigation";
+import { HomeSection, HomeSectionHeading } from "./home-section";
 
-/**
- * Trust block (spec §5). Word Animal Protection listing and King Baudouin
- * Foundation support are stated as text only.
- * TODO(client): confirm exact wording and permission to show logos — logos
- * are intentionally NOT displayed until permission is granted.
- * TODO(client): "Where your money goes" figures must be client-supplied.
- */
+/** Recognition and reporting from the official Association Moey site. */
 export function TrustBlock() {
   const t = useTranslations("Home.trust");
+  const supporters = ["wap", "kbf"] as const;
 
   return (
-    <Section labelledBy="trust-title" className="py-10 sm:py-14">
-      <div className="rounded-2xl border border-ink-900/10 bg-sand-100 p-8 sm:p-10">
-        <h2 id="trust-title" className="font-serif text-2xl text-ink-900">
-          {t("title")}
-        </h2>
-        <ul className="mt-6 grid gap-6 sm:grid-cols-2">
-          <li className="flex flex-col gap-1">
-            <p className="font-semibold text-ink-900">{t("wap.title")}</p>
-            <p className="text-sm leading-relaxed text-ink-700">{t("wap.text")}</p>
+    <HomeSection id="trust-title">
+      <HomeSectionHeading id="trust-title" title={t("title")} />
+      <ul className="mx-auto mt-6 grid max-w-4xl divide-y divide-sand-200 border-y border-sand-200 text-center sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+        {supporters.map((key) => (
+          <li key={key} className="px-3 py-5 sm:px-7">
+            <h3 className="font-serif text-xl text-forest-900">{t(`${key}.title`)}</h3>
+            <p className="mx-auto mt-2 max-w-sm text-pretty leading-relaxed text-ink-700">
+              {t(`${key}.text`)}
+            </p>
           </li>
-          <li className="flex flex-col gap-1">
-            <p className="font-semibold text-ink-900">{t("kbf.title")}</p>
-            <p className="text-sm leading-relaxed text-ink-700">{t("kbf.text")}</p>
-          </li>
-        </ul>
-        <p className="mt-6 text-sm italic text-ink-500">{t("moneyNote")}</p>
-      </div>
-    </Section>
+        ))}
+      </ul>
+
+      <p className="mx-auto mt-4 max-w-xl text-center text-sm text-pretty leading-relaxed text-ink-500">
+        <Link href="/about#association-resources" className="underline underline-offset-4 hover:text-forest-700">
+          {t("moneyNote")}
+        </Link>
+      </p>
+    </HomeSection>
   );
 }

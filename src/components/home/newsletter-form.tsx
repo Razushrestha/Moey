@@ -22,7 +22,7 @@ export function NewsletterForm() {
         <label htmlFor="newsletter-website">{t("honeypot")}</label>
         <input id="newsletter-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
-      <label htmlFor="newsletter-email" className="font-medium text-ink-900">
+      <label htmlFor="newsletter-email" className="text-sm font-medium text-inherit">
         {t("emailLabel")}
       </label>
       <div className="flex flex-col gap-3 sm:flex-row">
@@ -33,13 +33,13 @@ export function NewsletterForm() {
           required
           autoComplete="email"
           aria-describedby="newsletter-note newsletter-status"
-          className="h-12 min-w-0 flex-1 rounded-full border border-ink-900/20 bg-white px-5 text-ink-900 placeholder:text-ink-500"
+          className="h-11 min-w-0 flex-1 rounded-full border border-ink-900/20 bg-white px-4 text-ink-900 placeholder:text-ink-500"
           placeholder={t("emailPlaceholder")}
         />
         <button
           type="submit"
           disabled={isPending}
-          className="inline-flex h-12 shrink-0 items-center justify-center rounded-full bg-forest-700 px-7 font-semibold text-white transition-colors hover:bg-forest-800 disabled:opacity-60"
+          className="inline-flex h-11 shrink-0 items-center justify-center rounded-full bg-forest-700 px-6 font-semibold text-white transition-colors hover:bg-forest-800 disabled:opacity-60"
         >
           {isPending ? t("submitting") : t("submit")}
         </button>

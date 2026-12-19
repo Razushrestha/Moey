@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Source_Serif_4 } from "next/font/google";
+import { Montserrat } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -12,16 +12,9 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { MobileDonateBar } from "@/components/layout/mobile-donate-bar";
 import "./globals.css";
 
-// Two typefaces at most (spec §4), both with latin-ext for French accents.
-const inter = Inter({
+const montserrat = Montserrat({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const sourceSerif = Source_Serif_4({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-source-serif",
+  variable: "--font-montserrat",
   display: "swap",
 });
 
@@ -38,6 +31,9 @@ export async function generateMetadata({
   params,
 }: Pick<LayoutProps, "params">): Promise<Metadata> {
   const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) {
+    notFound();
+  }
   const t = await getTranslations({ locale, namespace: "Metadata" });
   const home = pageMetadata(locale, "", {
     title: t("title"),
@@ -47,7 +43,7 @@ export async function generateMetadata({
   return {
     metadataBase: new URL(siteUrl()),
     ...home,
-    title: { default: t("title"), template: "%s — Association Moey" },
+    title: { default: t("title"), template: "%s | Association Moey" },
   };
 }
 
@@ -76,7 +72,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
   return (
     <html
       lang={locale}
-      className={`${inter.variable} ${sourceSerif.variable} h-full`}
+      className={`${montserrat.variable} h-full`}
     >
       <body className="flex min-h-full flex-col bg-sand-50 font-sans text-ink-900 antialiased">
         <NextIntlClientProvider>

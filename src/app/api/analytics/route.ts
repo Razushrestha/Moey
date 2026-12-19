@@ -11,7 +11,7 @@ export async function POST(request: Request): Promise<Response> {
     return new Response(null, { status: 204 });
   }
   const path = typeof body.path === "string" ? body.path : "";
-  const locale = path.startsWith("/en") ? "en" : "fr";
+  const locale = path.startsWith("/fr") ? "fr" : "en";
   const utm = await readConsentedUtm();
   await recordAnalytics({ event: "donate_click", locale, path, ...utm });
   return new Response(null, { status: 204 });

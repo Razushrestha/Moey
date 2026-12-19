@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { LanguageSwitch } from "./language-switch";
+import { SiteLogo } from "./site-logo";
 
 function MenuIcon() {
   return (
@@ -22,7 +22,7 @@ function MenuIcon() {
 }
 
 /**
- * Sticky header (spec §4): logo, Elephants, Impact, Visit, language switch,
+ * Sticky header (spec §4): logo, key navigation links,
  * and an always-visible Donate button. Mobile menu uses <details>, so it
  * works without JavaScript.
  */
@@ -31,25 +31,22 @@ export function SiteHeader() {
   const tLayout = useTranslations("Layout");
 
   const navLinks = [
-    { href: "/elephants", label: t("elephants") },
-    { href: "/impact", label: t("impact") },
-    { href: "/visit", label: t("visit") },
+    { href: "/", label: t("home") },
+    { href: "/about", label: t("about") },
+    { href: "/gallery", label: t("gallery") },
+    { href: "/news", label: t("news") },
   ] as const;
 
   return (
     <header className="sticky top-0 z-40 border-b border-ink-900/10 bg-sand-50/95 backdrop-blur">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-4 px-4 sm:px-6">
-        {/* TODO(client): replace the wordmark with the logo image file. */}
-        <Link
-          href="/"
-          className="shrink-0 font-serif text-lg font-semibold tracking-tight text-ink-900"
-        >
-          Association Moey
+      <div className="flex h-16 w-full items-center gap-4 px-4 sm:px-8 md:grid md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:px-12">
+        <Link href="/" className="shrink-0 md:justify-self-start" aria-label="Association Moey">
+          <SiteLogo size={48} eager />
         </Link>
 
         <nav
           aria-label={tLayout("primaryNav")}
-          className="ml-auto hidden items-center gap-6 md:flex"
+          className="hidden items-center gap-6 md:flex"
         >
           {navLinks.map((link) => (
             <Link
@@ -60,13 +57,12 @@ export function SiteHeader() {
               {link.label}
             </Link>
           ))}
-          <LanguageSwitch />
         </nav>
 
         {/* Donate is always visible (spec §4). */}
         <Link
           href="/donate"
-          className="ml-auto inline-flex h-10 shrink-0 items-center justify-center rounded-full bg-donate-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-donate-700 md:ml-0"
+          className="ml-auto inline-flex h-10 shrink-0 items-center justify-center rounded-full bg-donate-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-donate-700 md:ml-0 md:justify-self-end"
         >
           {t("donate")}
         </Link>
@@ -93,8 +89,6 @@ export function SiteHeader() {
                   {link.label}
                 </Link>
               ))}
-              <hr className="border-ink-900/10" />
-              <LanguageSwitch />
             </nav>
           </div>
         </details>

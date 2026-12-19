@@ -1,7 +1,7 @@
 # Association Moey — website
 
 Donation website for Association Moey, a Swiss non-profit helping captive
-elephants in Asia (sanctuary in Sauraha, Nepal). French + English.
+elephants in Asia (sanctuary in Sauraha, Nepal). The public site is in English.
 
 ## Stack
 
@@ -9,7 +9,7 @@ elephants in Asia (sanctuary in Sauraha, Nepal). French + English.
 - **MongoDB Atlas** with **Mongoose 9**
 - **Tailwind CSS 4** (CSS-first config; design tokens in `src/app/[locale]/globals.css`)
 - **Stripe** (Checkout, Billing, portal) and **PayPal** — phases 4–5
-- **next-intl 4** — `/fr` and `/en`, French is the default locale
+- **next-intl 4** — English only, under `/en`
 - **Auth.js** (`next-auth` v5) email magic link, admin allowlist — phase 6
 - **Zod 4** — all input + environment validation
 - **Resend** + React Email — receipts and notifications
@@ -29,7 +29,7 @@ cp .env.example .env.local   # then fill in the values
 npm run dev
 ```
 
-Open http://localhost:3000 — you are redirected to `/fr` or `/en`.
+Open http://localhost:3000 — you are redirected to `/en`.
 
 `.env.example` documents **every** variable; validation is grouped per
 integration in `src/lib/env.ts`, so the app builds and unit tests run with
@@ -54,7 +54,7 @@ First e2e run needs browsers once: `npx playwright install chromium`.
 
 ```
 messages/            fr.json + en.json (all interface text — no hardcoded UI strings)
-src/app/(public)/[locale]/  public pages, URLs stay /fr and /en
+src/app/(public)/[locale]/  public pages, URLs stay under /en
 src/app/(admin)/admin/      French back office at /admin
 src/i18n/            routing, request config, navigation (next-intl)
 src/lib/db/          Mongoose connection + models (spec §7)
@@ -181,11 +181,7 @@ is TODO(client) and deliberately absent until supplied.
 `docs/LAUNCH.md` is the cutover checklist. WordPress.com stays online until
 recurring donations and newsletter subscribers have been exported.
 `docs/REDIRECTS.md` is the map from the current site (crawled 15 December
-2026). Old posts are imported only from a WordPress export:
-
-```bash
-node scripts/import-wordpress.mjs export.xml
-node scripts/import-wordpress.mjs export.xml --apply
-```
+2026). The [public WordPress snapshot](docs/WORDPRESS-CONTENT.md) supplies
+the archive and source media without a database import.
 
 Database dump and restore commands are in Backups and restore above.

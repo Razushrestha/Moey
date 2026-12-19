@@ -1,34 +1,61 @@
-import { useTranslations } from "next-intl";
+import Image from "next/image";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { Section } from "@/components/ui/section";
+import type { PostView } from "@/lib/data/types";
+import { HomeSection, HomeSectionHeading } from "./home-section";
 
-/**
- * Latest news (spec §5). No posts exist yet and none may be invented —
- * honest empty state until real news is published (Phase 3+).
- */
-export function LatestNews() {
+/** The three latest published stories from the archive and CMS. */
+export function LatestNews({ posts }: { posts: PostView[] }) {
   const t = useTranslations("Home.news");
+  const locale = useLocale() as "fr" | "en";
 
   return (
-    <Section labelledBy="news-title" className="bg-white">
-      <div className="flex flex-col gap-4">
-        <h2
-          id="news-title"
-          className="font-serif text-3xl text-ink-900 sm:text-4xl"
+    <HomeSection id="news-title" className="bg-sand-50">
+      <HomeSectionHeading
+        id="news-title"
+        title={t("title")}
+        description={posts.length ? t("intro") : t("empty")}
+      />
+      {posts.length > 0 && (
+        <ul className="mt-7 grid gap-4 md:grid-cols-3">
+          {posts.slice(0, 3).map((post) => (
+            <li key={post.slug}>
+              <Link
+                href={`/news/${post.slug}`}
+                className="group flex h-full flex-col overflow-hidden rounded-xl border border-sand-200 bg-white text-center"
+              >
+                {post.cover && (
+                  <div className="relative aspect-[3/2] w-full overflow-hidden">
+                    <Image
+                      src={post.cover}
+                      alt=""
+                      fill
+                      sizes="(min-width: 76rem) 24rem, (min-width: 48rem) 33vw, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                )}
+                <div className="px-5 py-5">
+                  <h3 className="font-serif text-xl text-balance text-forest-900 underline-offset-4 group-hover:underline">
+                    {post.title[locale]}
+                  </h3>
+                  <p className="mt-2 text-sm text-pretty leading-relaxed text-ink-700">
+                    {post.excerpt[locale]}
+                  </p>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="mt-4 text-center">
+        <Link
+          href="/news"
+          className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-forest-700 underline-offset-4 hover:underline"
         >
-          {t("title")}
-        </h2>
-        <p className="max-w-xl leading-relaxed text-ink-700">{t("empty")}</p>
-        <p>
-          <Link
-            href="/news"
-            className="font-semibold text-forest-700 underline-offset-4 hover:underline"
-          >
-            {t("allNews")}
-            <span aria-hidden="true"> →</span>
-          </Link>
-        </p>
-      </div>
-    </Section>
+          {t("allNews")} <span aria-hidden="true">→</span>
+        </Link>
+      </p>
+    </HomeSection>
   );
 }

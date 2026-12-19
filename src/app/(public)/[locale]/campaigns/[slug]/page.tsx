@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { useLocale, useTranslations } from "next-intl";
@@ -6,7 +7,6 @@ import { Link } from "@/i18n/navigation";
 import { getCampaign, getCampaigns } from "@/lib/data/cached";
 import type { CampaignView } from "@/lib/data/types";
 import { Section } from "@/components/ui/section";
-import { PhotoPlaceholder } from "@/components/ui/photo-placeholder";
 import { ProgressBar } from "@/components/ui/progress-bar";
 
 export async function generateStaticParams() {
@@ -58,7 +58,7 @@ function CampaignDetail({ campaign }: { campaign: CampaignView }) {
 
   return (
     <Section labelledBy="campaign-title">
-      <div className="max-w-3xl">
+      <div className="w-full max-w-5xl">
         <div>
           <Link
             href="/campaigns"
@@ -79,11 +79,15 @@ function CampaignDetail({ campaign }: { campaign: CampaignView }) {
           {campaign.title[locale]}
         </h1>
 
-        {/* TODO(client): campaign cover photo (association's own). */}
-        <PhotoPlaceholder
-          label={t("coverCaption")}
-          className="mt-8 aspect-[21/9] w-full"
-        />
+        <div className="relative mt-8 aspect-[21/9] w-full overflow-hidden rounded-3xl">
+          <Image
+            src="/night-shelter.jpg"
+            alt="Begam standing at the night shelter site"
+            fill
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+        </div>
 
         <p className="mt-8 whitespace-pre-line text-lg leading-relaxed text-ink-700">
           {campaign.body[locale]}

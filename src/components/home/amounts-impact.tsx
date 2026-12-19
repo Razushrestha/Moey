@@ -1,8 +1,8 @@
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { Section } from "@/components/ui/section";
 import { formatMoney } from "@/lib/money";
 import { MAJOR_GIFT_DEFAULTS } from "@/lib/donations/config";
+import { HomeSection, HomeSectionHeading } from "./home-section";
 
 /**
  * "What your gift makes possible" (spec §5/§6). The figures come from the
@@ -16,43 +16,38 @@ export function AmountsImpact() {
   const locale = useLocale();
 
   return (
-    <Section labelledBy="amounts-title" className="bg-white">
-      <div className="max-w-2xl">
-        <h2
-          id="amounts-title"
-          className="font-serif text-3xl text-ink-900 sm:text-4xl"
-        >
-          {t("title")}
-        </h2>
-        <p className="mt-4 text-lg leading-relaxed text-ink-700">{t("intro")}</p>
-      </div>
-
-      <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
+    <HomeSection id="amounts-title" className="bg-sand-50">
+      <HomeSectionHeading
+        id="amounts-title"
+        title={t("title")}
+        description={t("intro")}
+      />
+      <ul className="mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-sand-200 bg-sand-200 md:grid-cols-4">
         {MAJOR_GIFT_DEFAULTS.map((item) => (
           <li
             key={item.key}
-            className="flex flex-col gap-2 rounded-2xl border border-ink-900/10 bg-sand-50 px-4 py-5"
+            className="flex flex-col items-center gap-2 bg-white px-3 py-4 text-center sm:px-5 sm:py-5"
           >
-            <span className="font-serif text-2xl text-forest-800">
+            <span className="font-serif text-xl text-forest-900 tabular-nums sm:text-2xl">
               {formatMoney(item.amountMinor, "USD", locale)}
             </span>
-            <span className="text-sm leading-snug text-ink-700">
+            <span className="max-w-52 text-sm leading-snug text-ink-700">
               {t(`items.${item.key}`)}
             </span>
           </li>
         ))}
       </ul>
-
-      <p className="mt-4 text-sm italic text-ink-500">{t("footnote")}</p>
-
-      <p className="mt-8">
+      <p className="mx-auto mt-4 max-w-xl text-center text-sm text-pretty text-ink-500">
+        {t("footnote")}
+      </p>
+      <p className="mt-5 text-center">
         <Link
           href="/donate"
-          className="inline-flex h-12 items-center justify-center rounded-full bg-donate-600 px-8 font-semibold text-white transition-colors hover:bg-donate-700"
+          className="inline-flex min-h-11 items-center rounded-full bg-donate-600 px-6 text-sm font-semibold text-white transition-colors hover:bg-donate-700"
         >
           {t("cta")}
         </Link>
       </p>
-    </Section>
+    </HomeSection>
   );
 }

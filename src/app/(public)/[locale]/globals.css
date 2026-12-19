@@ -1,58 +1,58 @@
 @import "tailwindcss";
 
 /*
- * Design tokens — Association Moey (spec §4)
- * Calm, warm, documentary. The elephants' photos are the main visual.
+ * Design tokens — Association Moey
+ * Cloud Dancer #EFEEE9 and Transformative Teal #2E6464,
+ * sampled from the colours the association asked to use.
  */
 @theme {
-  /*
-   * Brand blue (the logo blue).
-   * TODO(client): provisional value — sample the exact blue from the logo
-   * file once supplied, then update this scale.
-   */
-  --color-brand-50: #eff6fb;
-  --color-brand-100: #d9eaf5;
-  --color-brand-200: #b3d5ea;
-  --color-brand-500: #32729f;
-  --color-brand-600: #27618c;
-  --color-brand-700: #205073;
-  --color-brand-800: #1a4059;
-  --color-brand-900: #142f42;
+  --color-brand-50: #e7f0f0;
+  --color-brand-100: #d0e2e2;
+  --color-brand-200: #a9cccc;
+  --color-brand-500: #3d7878;
+  --color-brand-600: #2e6464;
+  --color-brand-700: #275656;
+  --color-brand-800: #214848;
+  --color-brand-900: #1a3a3a;
 
-  /* Forest green — Chitwan's forest, secondary identity colour */
-  --color-forest-50: #f2f7f3;
-  --color-forest-100: #dfeee2;
-  --color-forest-200: #c0dcc7;
-  --color-forest-500: #4a7d5d;
-  --color-forest-600: #3a684c;
-  --color-forest-700: #30553e;
-  --color-forest-800: #284433;
-  --color-forest-900: #1f3629;
+  --color-forest-50: #e7f0f0;
+  --color-forest-100: #d0e2e2;
+  --color-forest-200: #a9cccc;
+  --color-forest-500: #3d7878;
+  --color-forest-600: #2e6464;
+  --color-forest-700: #275656;
+  --color-forest-800: #2e6464;
+  --color-forest-900: #1a3a3a;
 
-  /*
-   * Warm accent — used ONLY for donate actions (spec §4).
-   * White text on donate-600+ passes WCAG AA contrast.
-   */
-  --color-donate-50: #fdf5ee;
-  --color-donate-100: #f9e5d3;
-  --color-donate-500: #cf6a2a;
-  --color-donate-600: #b85a1f;
-  --color-donate-700: #96491a;
-  --color-donate-800: #6f3513;
+  /* Donate actions use the same teal. White on this teal passes WCAG AA. */
+  --color-donate-50: #e7f0f0;
+  --color-donate-100: #d0e2e2;
+  --color-donate-500: #3d7878;
+  --color-donate-600: #2e6464;
+  --color-donate-700: #214848;
+  --color-donate-800: #1a3a3a;
 
-  /* Near-neutral surfaces and ink */
-  --color-sand-50: #faf8f5;
-  --color-sand-100: #f3efe9;
-  --color-sand-200: #e7e0d6;
-  --color-ink-500: #78716c;
-  --color-ink-700: #44403c;
-  --color-ink-900: #1c1917;
+  /* Cloud Dancer surfaces, teal ink */
+  --color-sand-50: #efeee9;
+  --color-sand-100: #e6e4dd;
+  --color-sand-200: #d9d6cd;
+  --color-sand-300: #c9c5ba;
+  --color-ink-500: #466e6e;
+  --color-ink-700: #2e6464;
+  --color-ink-800: #275656;
+  --color-ink-900: #2e6464;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
+  /* Headings use the same sans as the colour reference, at a stronger weight. */
+  .font-serif {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
   /* <details>-based menus: hide the default disclosure marker */
   details > summary {
     list-style: none;
