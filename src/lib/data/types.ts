@@ -55,12 +55,14 @@ export interface AmountOptionView {
   impactLine: LocalizedString;
 }
 
-/** Empty until the association supplies them (TODO(client)). */
 export interface BankDetailsView {
   accountHolder: string;
+  beneficiaryAddress?: string;
+  accountNumber?: string;
   iban: string;
   bic: string;
   bankName: string;
+  bankAddress?: string;
   note: LocalizedString;
 }
 

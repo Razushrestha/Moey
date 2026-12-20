@@ -5,8 +5,10 @@ import { Suspense } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { getBankDetails, getDonationSettings } from "@/lib/data/cached";
+import { hasDatabase } from "@/lib/data/queries";
 import type { BankDetailsView, DonationSettingsView } from "@/lib/data/types";
 import { BankPledgeForm } from "@/components/forms/bank-pledge-form";
+import { PaymentOptions } from "@/components/donations/payment-options";
 import { MAJOR_GIFT_DEFAULTS } from "@/lib/donations/config";
 import { formatMoney } from "@/lib/money";
 import { DonateForm } from "@/components/forms/donate-form";
@@ -52,7 +54,6 @@ function DonateView({
   const t = useTranslations("DonatePage");
   const tAmounts = useTranslations("Home.amounts");
   const locale = useLocale() as "fr" | "en";
-  const bankReady = Boolean(bank.iban);
 
   return (
     <>
@@ -67,7 +68,11 @@ function DonateView({
 
       <section id="donation-form" aria-labelledby="gift-title" className="scroll-mt-20 bg-sand-50 px-4 py-9 sm:px-8 sm:py-12">
         <div className="mx-auto max-w-5xl">
-          <DonateHeading id="gift-title" title={t("formTitle")} description={t("formIntro")} />
+          <DonateHeading id="gift-title" title={t("formTitle")} description={t("formIntro")}>
+            <a href="#other-ways-to-give" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-forest-700 underline underline-offset-4">
+              {t("otherWays.jumpLink")} <span aria-hidden="true">↓</span>
+            </a>
+          </DonateHeading>
           <div className="grid gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.8fr)] lg:items-start lg:gap-6">
             <div className="min-w-0 rounded-2xl border border-sand-200 bg-white p-4 sm:p-7 lg:p-8">
               <Suspense fallback={<DonateFormSkeleton />}>
@@ -116,64 +121,22 @@ function DonateView({
         </div>
       </section>
 
-      <section aria-labelledby="other-ways-title" className="border-t border-sand-200 bg-sand-50 px-4 py-9 sm:px-8 sm:py-12">
+      <section id="other-ways-to-give" aria-labelledby="other-ways-title" className="scroll-mt-20 border-t border-sand-200 bg-sand-50 px-4 py-9 sm:px-8 sm:py-12">
         <div className="mx-auto max-w-5xl">
-          <DonateHeading id="other-ways-title" title={t("otherWays.title")} description={t("otherWays.paypal")} />
-          <div className={`grid gap-4 md:grid-cols-2 ${bankReady ? "" : "auto-rows-fr"}`}>
-            <section aria-labelledby="bank-transfer-title" className="min-w-0 rounded-2xl border border-sand-200 bg-white px-5 py-6 sm:px-7">
-              <h3 id="bank-transfer-title" className="text-center font-serif text-xl text-forest-900 sm:text-2xl">{t("otherWays.bankTitle")}</h3>
-              {bankReady ? (
-                <>
-                  <dl className="mt-4 grid gap-2 rounded-xl bg-sand-50 px-4 py-3 wrap-anywhere text-ink-700">
-                    <div>
-                      <dt className="inline font-medium text-ink-900">
-                        {t("otherWays.accountHolder")}:{" "}
-                      </dt>
-                      <dd className="inline">{bank.accountHolder}</dd>
-                    </div>
-                    <div>
-                      <dt className="inline font-medium text-ink-900">IBAN: </dt>
-                      <dd className="inline font-mono">{bank.iban}</dd>
-                    </div>
-                    {bank.bic && (
-                      <div>
-                        <dt className="inline font-medium text-ink-900">BIC: </dt>
-                        <dd className="inline font-mono">{bank.bic}</dd>
-                      </div>
-                    )}
-                    {bank.bankName && (
-                      <div>
-                        <dt className="inline font-medium text-ink-900">
-                          {t("otherWays.bankName")}:{" "}
-                        </dt>
-                        <dd className="inline">{bank.bankName}</dd>
-                      </div>
-                    )}
-                  </dl>
-                  {bank.note[locale] && (
-                    <p className="mt-3 leading-relaxed text-ink-700">
-                      {bank.note[locale]}
-                    </p>
-                  )}
-                  <BankPledgeForm
-                    onceAmounts={settings.onceAmounts}
-                    customMinimumMinor={settings.customMinimumMinor}
-                  />
-                </>
-              ) : (
-                <p className="mx-auto mt-2 max-w-md text-center text-pretty leading-relaxed text-ink-700">
-                  {t("otherWays.bankPending")}
-                </p>
-              )}
-            </section>
-            <section aria-labelledby="sponsorship-title" className="min-w-0 rounded-2xl border border-sand-200 bg-white px-5 py-6 text-center sm:px-7">
-              <h3 id="sponsorship-title" className="font-serif text-xl text-forest-900 sm:text-2xl">{t("sponsorship.title")}</h3>
-              <p className="mx-auto mt-2 max-w-md text-pretty leading-relaxed text-ink-700">{t("sponsorship.description")}</p>
-              <Link href="/contact" className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-forest-700 px-5 text-sm font-semibold text-forest-700 transition-colors hover:bg-forest-50">
-                {t("sponsorship.cta")} <span aria-hidden="true">→</span>
-              </Link>
-            </section>
-          </div>
+          <DonateHeading id="other-ways-title" title={t("otherWays.title")} description={t("otherWays.intro")} />
+          <PaymentOptions
+            bank={bank}
+            pledgeForm={hasDatabase() ? (
+              <BankPledgeForm onceAmounts={settings.onceAmounts} customMinimumMinor={settings.customMinimumMinor} />
+            ) : undefined}
+          />
+          <section aria-labelledby="sponsorship-title" className="mt-4 rounded-2xl border border-sand-200 bg-white px-5 py-6 text-center sm:mt-5 sm:px-7">
+            <h3 id="sponsorship-title" className="font-serif text-xl text-forest-900 sm:text-2xl">{t("sponsorship.title")}</h3>
+            <p className="mx-auto mt-2 max-w-xl text-pretty leading-relaxed text-ink-700">{t("sponsorship.description")}</p>
+            <Link href="/contact" className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-forest-700 px-5 text-sm font-semibold text-forest-700 transition-colors hover:bg-forest-50">
+              {t("sponsorship.cta")} <span aria-hidden="true">→</span>
+            </Link>
+          </section>
         </div>
       </section>
     </>
@@ -214,11 +177,14 @@ function DonateContact() {
   );
 }
 
-function DonateHeading({ id, title, description }: { id: string; title: string; description: string }) {
+function DonateHeading({ id, title, description, children }: {
+  id: string; title: string; description: string; children?: React.ReactNode;
+}) {
   return (
     <header className="mx-auto mb-6 max-w-2xl text-center">
       <h2 id={id} className="font-serif text-3xl text-balance text-forest-900 sm:text-4xl">{title}</h2>
       <p className="mx-auto mt-3 max-w-xl text-pretty leading-relaxed text-ink-700">{description}</p>
+      {children}
     </header>
   );
 }

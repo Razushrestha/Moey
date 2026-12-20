@@ -19,6 +19,7 @@ import {
   DEFAULT_MONTHLY_AMOUNTS,
   DEFAULT_ONCE_AMOUNTS,
 } from "@/lib/donations/config";
+import { resolveBankDetails } from "@/lib/donations/bank-details";
 import { CURRENCIES, type Currency } from "@/lib/money";
 import type {
   AmountOptionView,
@@ -231,28 +232,20 @@ export async function fetchDonationSettings(): Promise<DonationSettingsView> {
   };
 }
 
-const emptyBankDetails: BankDetailsView = {
-  accountHolder: "",
-  iban: "",
-  bic: "",
-  bankName: "",
-  note: { fr: "", en: "" },
-};
-
-/** Bank details for the donate page. Empty until the association fills Settings. */
+/** Use the published account unless the association has set a CMS override. */
 export async function fetchBankDetails(): Promise<BankDetailsView> {
-  if (!hasDatabase()) return emptyBankDetails;
+  if (!hasDatabase()) return resolveBankDetails();
   await dbConnect();
   const doc = await Settings.findOne({ key: SETTINGS_KEY }).lean();
   const bank = doc?.bankDetails;
-  if (!bank?.iban) return emptyBankDetails;
-  return {
+  if (!bank) return resolveBankDetails();
+  return resolveBankDetails({
     accountHolder: bank.accountHolder ?? "",
     iban: bank.iban ?? "",
     bic: bank.bic ?? "",
     bankName: bank.bankName ?? "",
     note: { fr: bank.note?.fr ?? "", en: bank.note?.en ?? "" },
-  };
+  });
 }
 
 export async function saveEnquiryRecord(input: {

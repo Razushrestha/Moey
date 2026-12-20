@@ -178,39 +178,54 @@ test.describe("donate page", () => {
     ).toBeVisible();
   });
 
-  test("offers PayPal and says bank details are not published yet", async ({
-    page,
-  }) => {
+  test("shows the shared bank details and separates domestic and international instructions", async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.goto("/en/donate");
-    await expect(
-      page.getByRole("button", { name: "Pay with PayPal" }),
-    ).toBeVisible();
-    await expect(page.getByText(/No transfer is possible/)).toBeVisible();
-    await expect(
-      page.getByRole("button", { name: "I am sending this transfer" }),
-    ).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Pay with PayPal" })).toBeVisible();
+    await page.getByRole("dialog").getByRole("button", { name: "Decline" }).click();
+    await page.getByRole("link", { name: "PayPal, TWINT and bank transfer" }).click();
+    await expect(page).toHaveURL(/#other-ways-to-give$/);
+
+    const bank = page.getByRole("region", { name: "Bank transfer", exact: true });
+    await expect(bank.getByText("Association Moey", { exact: true })).toBeVisible();
+    await expect(bank.getByText("Rue de la Sagne 21 1347 Le Sentier Switzerland")).toBeVisible();
+    await expect(bank.getByText("PostFinance SA", { exact: true })).toBeVisible();
+    await expect(bank.getByText("Mingerstrasse 20 3030 Bern Switzerland")).toBeVisible();
+    await expect(bank.getByText("14-90985-7", { exact: true })).toBeVisible();
+    await expect(bank.getByText("CH30 0900 0000 1409 0985 7", { exact: true })).toBeVisible();
+    await expect(bank.getByRole("region", { name: "From Switzerland" }).getByText("POFICHBEXXX")).toHaveCount(0);
+    await expect(bank.getByRole("region", { name: "From abroad" }).getByText("POFICHBEXXX")).toBeVisible();
+    await bank.getByRole("button", { name: "Copy IBAN" }).click();
+    await expect(bank.getByRole("status")).toHaveText("IBAN copied.");
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("CH3009000000140909857");
   });
 
-  test("bank transfer and sponsorship cards match in size", async ({ page, isMobile }) => {
+  test("PayPal and TWINT QR cards load and match in size", async ({ page, isMobile }) => {
     if (isMobile) await page.setViewportSize({ width: 320, height: 740 });
     await page.goto("/en/donate");
-    const bank = page.getByRole("region", { name: "Bank transfer", exact: true });
-    const sponsor = page.getByRole("region", { name: "Sponsor a project", exact: true });
-    await expect(bank).toBeVisible();
-    await expect(sponsor).toBeVisible();
-    const bankBox = await bank.boundingBox();
-    const sponsorBox = await sponsor.boundingBox();
-    if (!bankBox || !sponsorBox) throw new Error("Missing donation card layout");
-
-    expect(sponsorBox.height).toBeCloseTo(bankBox.height, 0);
-    expect(sponsorBox.width).toBeCloseTo(bankBox.width, 0);
-    if (isMobile) {
-      expect(sponsorBox.x).toBeCloseTo(bankBox.x);
-      expect(sponsorBox.y).toBeGreaterThan(bankBox.y + bankBox.height);
-    } else {
-      expect(sponsorBox.y).toBeCloseTo(bankBox.y);
-      expect(sponsorBox.x).toBeGreaterThan(bankBox.x + bankBox.width);
+    const paypal = page.getByRole("region", { name: "PayPal", exact: true });
+    const twint = page.getByRole("region", { name: "TWINT", exact: true });
+    for (const card of [paypal, twint]) {
+      const qr = card.getByRole("img", { name: /donation QR code for Association Moey/ });
+      await qr.scrollIntoViewIfNeeded();
+      await expect.poll(() => qr.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
     }
+    await expect(paypal.getByRole("link", { name: "Open PayPal" })).toHaveAttribute("href", /^https:\/\/www\.paypal\.com\/qrcodes\/managed\//);
+    await expect(twint.getByText("Switzerland only")).toBeVisible();
+    const paypalBox = await paypal.boundingBox();
+    const twintBox = await twint.boundingBox();
+    if (!paypalBox || !twintBox) throw new Error("Missing donation card layout");
+
+    expect(twintBox.height).toBeCloseTo(paypalBox.height, 0);
+    expect(twintBox.width).toBeCloseTo(paypalBox.width, 0);
+    if (isMobile) {
+      expect(twintBox.x).toBeCloseTo(paypalBox.x);
+      expect(twintBox.y).toBeGreaterThan(paypalBox.y + paypalBox.height);
+    } else {
+      expect(twintBox.y).toBeCloseTo(paypalBox.y);
+      expect(twintBox.x).toBeGreaterThan(paypalBox.x + paypalBox.width);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
 
   test("PayPal answers honestly when it is not configured", async ({ page }) => {

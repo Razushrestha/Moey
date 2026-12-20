@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  fetchBankDetails,
   fetchCampaignBySlug,
   fetchCampaigns,
   fetchContactSettings,
@@ -10,6 +11,7 @@ import {
   hasDatabase,
   saveEnquiryRecord,
 } from "@/lib/data/queries";
+import { resolveBankDetails } from "@/lib/donations/bank-details";
 
 /*
  * Seed fallback (no MONGODB_URI in the test environment): the data layer
@@ -69,6 +71,18 @@ describe("data layer without MONGODB_URI (seed fallback)", () => {
     expect(settings.whatsapp).toBe("9779803514837");
   });
 
+  it("serves the published bank details even without a database", async () => {
+    await expect(fetchBankDetails()).resolves.toMatchObject({
+      accountHolder: "Association Moey",
+      beneficiaryAddress: "Rue de la Sagne 21\n1347 Le Sentier\nSwitzerland",
+      bankName: "PostFinance SA",
+      bankAddress: "Mingerstrasse 20\n3030 Bern\nSwitzerland",
+      accountNumber: "14-90985-7",
+      iban: "CH30 0900 0000 1409 0985 7",
+      bic: "POFICHBEXXX",
+    });
+  });
+
   it("does not fake saving an enquiry without a database", async () => {
     const result = await saveEnquiryRecord({
       type: "contact",
@@ -77,5 +91,22 @@ describe("data layer without MONGODB_URI (seed fallback)", () => {
       message: "Bonjour",
     });
     expect(result).toEqual({ ok: false, reason: "no-db" });
+  });
+});
+
+describe("bank transfer settings", () => {
+  const saved = { accountHolder: "", bankName: "", bic: "", note: { en: "Reference: Donation", fr: "" } };
+
+  it("adds the published details to settings for the same IBAN", () => {
+    expect(resolveBankDetails({ ...saved, iban: " ch3009000000140909857 " })).toMatchObject({
+      accountNumber: "14-90985-7",
+      bic: "POFICHBEXXX",
+      note: saved.note,
+    });
+  });
+
+  it("does not mix in PostFinance details for a different configured account", () => {
+    const configured = { ...saved, iban: "DE89 3704 0044 0532 0130 00" };
+    expect(resolveBankDetails(configured)).toEqual(configured);
   });
 });
