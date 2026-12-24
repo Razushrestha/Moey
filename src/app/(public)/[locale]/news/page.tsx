@@ -8,6 +8,8 @@ import { getPosts } from "@/lib/data/cached";
 import type { PostView } from "@/lib/data/types";
 import { HeroSlides } from "@/components/home/hero-slides";
 import type { Locale } from "@/i18n/routing";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbList, newsCollection } from "@/lib/seo/json-ld";
 
 export async function generateMetadata({
   params,
@@ -29,10 +31,23 @@ export default async function NewsPage() {
 
 function NewsView({ posts }: { posts: PostView[] }) {
   const t = useTranslations("NewsPage");
+  const locale = useLocale() as Locale;
   const [featured, ...stories] = posts;
 
   return (
     <>
+      <JsonLd
+        data={newsCollection(
+          locale,
+          posts.map((post) => ({ slug: post.slug, title: post.title[locale] })),
+        )}
+      />
+      <JsonLd
+        data={breadcrumbList(locale, [
+          { name: "Home", path: "" },
+          { name: "News", path: "/news" },
+        ])}
+      />
       <section
         aria-labelledby="news-title"
         className="relative isolate grid min-h-[calc(100svh-8.5rem-2px-env(safe-area-inset-bottom))] place-items-center overflow-hidden bg-forest-900 text-center text-white md:min-h-[calc(100svh-4rem-1px)]"
@@ -70,7 +85,7 @@ function NewsView({ posts }: { posts: PostView[] }) {
       <section
         id="stories"
         aria-labelledby="stories-title"
-        className="scroll-mt-20 bg-sand-50 px-5 py-10 sm:px-8 sm:py-14"
+        className="scroll-mt-24 bg-sand-50 px-5 py-10 sm:px-8 sm:py-14"
       >
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-2xl text-center">

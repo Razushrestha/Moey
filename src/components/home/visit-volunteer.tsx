@@ -1,38 +1,62 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { HomeSection, HomeSectionHeading } from "./home-section";
+import { shownCopy } from "@/lib/content/copy";
 
 export function VisitVolunteer() {
   const t = useTranslations("Home.visit");
   const panels = [
-    { key: "visit", href: "/visit" },
     { key: "volunteer", href: "/volunteer" },
   ] as const;
+  const visible = panels.flatMap((panel) => {
+    const title = shownCopy(t(`${panel.key}.title`));
+    const text = shownCopy(t(`${panel.key}.text`));
+    const cta = shownCopy(t(`${panel.key}.cta`));
+    if (!title && !text && !cta) return [];
+    return [{ ...panel, title, text, cta }];
+  });
+
+  if (!visible.length) return null;
 
   return (
-    <HomeSection id="visit-title">
-      <HomeSectionHeading id="visit-title" title={t("title")} />
-      <div className="mt-7 grid gap-4 sm:grid-cols-2">
-        {panels.map((panel) => (
+    <div className="border-b border-white/10">
+      <div
+        className={
+          visible.length === 1
+            ? "w-full px-4 py-8 sm:px-8 lg:px-12"
+            : "grid w-full gap-4 px-4 py-8 sm:grid-cols-2 sm:px-8 lg:px-12"
+        }
+      >
+        {visible.map((panel, index) => (
           <article
             key={panel.key}
-            className="flex flex-col items-center rounded-2xl bg-forest-50 px-5 py-6 text-center sm:px-8 sm:py-8"
+            className="flex flex-col items-start gap-5 rounded-2xl border border-white/10 bg-white/5 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-7"
           >
-            <h3 className="font-serif text-2xl text-forest-900">
-              {t(`${panel.key}.title`)}
-            </h3>
-            <p className="mt-3 mb-4 max-w-md text-pretty leading-relaxed text-ink-700">
-              {t(`${panel.key}.text`)}
-            </p>
-            <Link
-              href={panel.href}
-              className="mt-auto inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-forest-900 transition-colors hover:bg-sand-100"
-            >
-              {t(`${panel.key}.cta`)} <span aria-hidden="true">→</span>
-            </Link>
+            <div className="max-w-2xl">
+              {panel.title && (
+                <h2
+                  id={index === 0 ? "visit-card-title" : undefined}
+                  className="font-serif text-2xl text-white"
+                >
+                  {panel.title}
+                </h2>
+              )}
+              {panel.text && (
+                <p className="mt-2 text-pretty leading-relaxed text-sand-200">
+                  {panel.text}
+                </p>
+              )}
+            </div>
+            {panel.cta && (
+              <Link
+                href={panel.href}
+                className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-forest-900 transition-colors hover:bg-sand-100 focus-visible:outline-white"
+              >
+                {panel.cta} <span aria-hidden="true">→</span>
+              </Link>
+            )}
           </article>
         ))}
       </div>
-    </HomeSection>
+    </div>
   );
 }

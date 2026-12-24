@@ -8,6 +8,8 @@ import type { Locale } from "@/i18n/routing";
 import { getPost } from "@/lib/data/cached";
 import type { PostView } from "@/lib/data/types";
 import { OfficialContent } from "@/components/content/official-content";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbList, newsArticle } from "@/lib/seo/json-ld";
 
 /*
  * Render on request so posts published through the admin are available without
@@ -24,9 +26,13 @@ export async function generateMetadata({
   const post = await getPost(slug);
   if (!post) return {};
   const resolvedLocale = locale as Locale;
+  const description = (post.excerpt[resolvedLocale] || post.body[resolvedLocale]).slice(0, 160);
   return pageMetadata(locale, `/news/${slug}`, {
     title: post.title[resolvedLocale],
-    description: post.excerpt[resolvedLocale].slice(0, 160),
+    description,
+    type: "article",
+    publishedTime: post.publishedAt,
+    image: post.cover || "/logo.png",
   });
 }
 
@@ -52,6 +58,24 @@ function PostDetail({ post }: { post: PostView }) {
   const excerpt = post.excerpt[locale].trim();
 
   return (
+    <>
+      <JsonLd
+        data={newsArticle(locale, {
+          slug: post.slug,
+          title,
+          excerpt,
+          body: post.body[locale],
+          cover: post.cover,
+          publishedAt: post.publishedAt,
+        })}
+      />
+      <JsonLd
+        data={breadcrumbList(locale, [
+          { name: "Home", path: "" },
+          { name: "News", path: "/news" },
+          { name: title, path: `/news/${post.slug}` },
+        ])}
+      />
     <article aria-labelledby="post-title" className="bg-white px-5 pt-7 pb-10 sm:px-8 sm:pt-10 sm:pb-14">
       <div className="mx-auto max-w-5xl">
         <header className="mx-auto max-w-3xl text-center">
@@ -114,5 +138,6 @@ function PostDetail({ post }: { post: PostView }) {
         </section>
       </div>
     </article>
+    </>
   );
 }

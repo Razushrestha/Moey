@@ -72,7 +72,7 @@ export const MAJOR_GIFT_DEFAULTS = [
   { amountMinor: 3300, key: "feedDay" },
   { amountMinor: 10000, key: "vet" },
   { amountMinor: 20000, key: "tools" },
-  { amountMinor: 50000, key: "supplements" },
+  { amountMinor: 100000, key: "supplements" },
   { amountMinor: 100000, key: "monthFood" },
   { amountMinor: 200000, key: "security" },
   { amountMinor: 250000, key: "soilSand" },

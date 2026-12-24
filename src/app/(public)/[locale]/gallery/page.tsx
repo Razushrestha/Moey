@@ -5,7 +5,9 @@ import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { PhotoGrid, type GalleryPhoto } from "@/components/gallery/photo-grid";
 import { PhotoPageHero } from "@/components/layout/photo-page-hero";
+import { SocialLinks } from "@/components/layout/social-links";
 import { getOfficialImages } from "@/lib/content/wordpress";
+import { PageSeo } from "@/components/seo/page-seo";
 
 const GALLERY_IMAGES = [
   { src: "/IMG_3740.JPG", alt: "An elephant standing in the river near forest vegetation", caption: "Down by the river" },
@@ -29,6 +31,7 @@ export async function generateMetadata({
 export default function GalleryPage() {
   const tNav = useTranslations("Nav");
   const t = useTranslations("GalleryPage");
+  const tFooter = useTranslations("Footer");
   const archivePhotos = getOfficialImages("/en/photos").map((image, index) => ({
     ...image,
     alt: image.alt || (image.caption ? "" : t("archive.photoLabel", { number: index + 1 })),
@@ -36,6 +39,7 @@ export default function GalleryPage() {
 
   return (
     <>
+      <PageSeo name="Gallery" path="/gallery" />
       <PhotoPageHero
         titleId="gallery-title"
         kicker={t("kicker")}
@@ -45,7 +49,7 @@ export default function GalleryPage() {
         controls={{ pause: t("pausePhotos"), play: t("playPhotos") }}
       />
 
-      <section id="gallery-photos" aria-labelledby="gallery-photos-title" className="scroll-mt-20 bg-sand-50 px-5 py-10 sm:px-8 sm:py-14">
+      <section id="gallery-photos" aria-labelledby="gallery-photos-title" className="scroll-mt-24 bg-sand-50 px-5 py-10 sm:px-8 sm:py-14">
         <div className="mx-auto max-w-6xl">
           <GalleryHeading id="gallery-photos-title" kicker={t("featured.kicker")} title={t("featured.title")} description={t("featured.description")} />
           <PhotoGrid photos={GALLERY_IMAGES} featured />
@@ -60,7 +64,7 @@ export default function GalleryPage() {
       </section>
 
       {archivePhotos.length > 0 && (
-        <section id="gallery-archive" aria-labelledby="gallery-archive-title" className="scroll-mt-20 border-t border-sand-200 bg-white px-5 py-10 sm:px-8 sm:py-14">
+        <section id="gallery-archive" aria-labelledby="gallery-archive-title" className="scroll-mt-24 border-t border-sand-200 bg-white px-5 py-10 sm:px-8 sm:py-14">
           <div className="mx-auto max-w-6xl">
             <GalleryHeading id="gallery-archive-title" kicker={t("archive.kicker")} title={t("archive.title")} description={t("archive.description")} />
             <PhotoGrid photos={archivePhotos} />
@@ -79,12 +83,15 @@ export default function GalleryPage() {
           />
           <h2 id="gallery-facebook-title" className="mt-3 font-serif text-2xl text-balance sm:text-3xl">{t("facebook.title")}</h2>
           <p className="mt-2 max-w-md text-pretty leading-relaxed text-sand-50">{t("facebook.description")}</p>
-          <a
-            href="https://www.facebook.com/asso.moey"
-            className="mt-4 inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/50 px-5 text-sm font-semibold transition-colors hover:bg-white/10 focus-visible:outline-white"
-          >
-            {t("facebook.link")} <span aria-hidden="true">↗</span>
-          </a>
+          <div className="mt-5">
+            <SocialLinks
+              labels={{
+                facebook: tFooter("facebook"),
+                instagram: tFooter("instagram"),
+                youtube: tFooter("youtube"),
+              }}
+            />
+          </div>
         </div>
       </aside>
     </>

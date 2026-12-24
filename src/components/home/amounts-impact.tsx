@@ -2,6 +2,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { formatMoney } from "@/lib/money";
 import { MAJOR_GIFT_DEFAULTS } from "@/lib/donations/config";
+import { isBlankCopy } from "@/lib/content/copy";
 import { HomeSection, HomeSectionHeading } from "./home-section";
 
 /**
@@ -37,17 +38,21 @@ export function AmountsImpact() {
           </li>
         ))}
       </ul>
-      <p className="mx-auto mt-4 max-w-xl text-center text-sm text-pretty text-ink-500">
-        {t("footnote")}
-      </p>
-      <p className="mt-5 text-center">
-        <Link
-          href="/donate"
-          className="inline-flex min-h-11 items-center rounded-full bg-donate-600 px-6 text-sm font-semibold text-white transition-colors hover:bg-donate-700"
-        >
-          {t("cta")}
-        </Link>
-      </p>
+      {!isBlankCopy(t("footnote")) && (
+        <p className="mx-auto mt-4 max-w-xl text-center text-sm text-pretty text-ink-500">
+          {t("footnote")}
+        </p>
+      )}
+      {!isBlankCopy(t("cta")) && (
+        <p className="mt-5 text-center">
+          <Link
+            href="/donate"
+            className="inline-flex min-h-11 items-center rounded-full bg-donate-600 px-6 text-sm font-semibold text-white transition-colors hover:bg-donate-700"
+          >
+            {t("cta")}
+          </Link>
+        </p>
+      )}
     </HomeSection>
   );
 }

@@ -1,50 +1,61 @@
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { isBlankCopy, shownCopy } from "@/lib/content/copy";
 import { HomeSection } from "./home-section";
+
+const CAMPAIGN_VIDEO_ID = "BnSvwg6K04c";
+const CAMPAIGN_VIDEO_SRC =
+  `https://www.youtube-nocookie.com/embed/${CAMPAIGN_VIDEO_ID}?autoplay=1&mute=1&playsinline=1&rel=0&loop=1&playlist=${CAMPAIGN_VIDEO_ID}`;
 
 export function CampaignHighlight() {
   const t = useTranslations("Home.campaign");
+  const cta = shownCopy(t("cta"));
+  const detailsCta = shownCopy(t("detailsCta"));
 
   return (
     <HomeSection id="campaign-title">
-      <div className="grid overflow-hidden rounded-2xl bg-forest-900 text-white md:grid-cols-2">
-        <div className="relative aspect-[4/3] min-h-0 md:aspect-auto">
-          <Image
-            src="/night-shelter.jpg"
-            alt="Begam standing near her shelter site"
-            fill
-            sizes="(min-width: 76rem) 36rem, (min-width: 48rem) 50vw, 100vw"
-            className="object-cover"
+      <div className="grid overflow-hidden rounded-2xl bg-forest-900 text-white md:grid-cols-[4fr_1fr]">
+        <div className="relative aspect-video min-h-0 bg-black">
+          <iframe
+            src={CAMPAIGN_VIDEO_SRC}
+            title={t("title")}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            className="absolute inset-0 h-full w-full border-0"
           />
         </div>
-        <div className="flex flex-col items-center justify-center px-5 py-8 text-center sm:px-8 md:min-h-96">
-          <p className="text-xs font-semibold tracking-widest text-sand-100 uppercase">
-            {t("kicker")}
-          </p>
+        <div className="flex flex-col items-center justify-center px-4 py-8 text-center sm:px-5 md:min-h-0 md:px-4 md:py-6">
           <h2
             id="campaign-title"
-            className="mt-3 font-serif text-3xl text-balance sm:text-4xl"
+            className="font-serif text-2xl text-balance sm:text-3xl md:text-xl lg:text-2xl"
           >
             {t("title")}
           </h2>
-          <p className="mt-4 max-w-md text-pretty leading-relaxed text-sand-50">
-            {t("text")}
-          </p>
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-            <Link
-              href={{ pathname: "/donate", query: { designation: "night-shelter" } }}
-              className="inline-flex min-h-11 items-center rounded-full bg-white px-6 text-sm font-semibold text-forest-900 transition-colors hover:bg-sand-100 focus-visible:outline-white"
-            >
-              {t("cta")}
-            </Link>
-            <Link
-              href="/campaigns/night-shelter"
-              className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold underline underline-offset-4 hover:text-sand-200 focus-visible:outline-white"
-            >
-              {t("detailsCta")} <span aria-hidden="true">→</span>
-            </Link>
-          </div>
+          {!isBlankCopy(t("text")) && (
+            <p className="mt-4 max-w-md text-pretty leading-relaxed text-sand-50">
+              {t("text")}
+            </p>
+          )}
+          {(cta || detailsCta) && (
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+              {cta && (
+                <Link
+                  href={{ pathname: "/donate", query: { designation: "night-shelter" } }}
+                  className="inline-flex min-h-11 items-center rounded-full bg-white px-6 text-sm font-semibold text-forest-900 transition-colors hover:bg-sand-100 focus-visible:outline-white"
+                >
+                  {cta}
+                </Link>
+              )}
+              {detailsCta && (
+                <Link
+                  href="/campaigns/night-shelter"
+                  className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold underline underline-offset-4 hover:text-sand-200 focus-visible:outline-white"
+                >
+                  {detailsCta} <span aria-hidden="true">→</span>
+                </Link>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </HomeSection>

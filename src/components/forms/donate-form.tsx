@@ -12,6 +12,7 @@ import {
 } from "@/lib/donations/config";
 import { CURRENCIES, formatMoney, type Currency } from "@/lib/money";
 import type { DonationSettingsView } from "@/lib/data/types";
+import { isBlankCopy } from "@/lib/content/copy";
 
 const initialState: DonateState = { status: "idle" };
 const subscribeToHydration = () => () => {};
@@ -231,9 +232,11 @@ export function DonateForm({
           className="h-12 min-w-0 rounded-xl border border-sand-300 bg-white px-3 text-sm text-forest-900 sm:px-4 sm:text-base"
         >
           {DONATION_DESIGNATIONS.map((value) => (
-            <option key={value} value={value}>
-              {t(`designations.${value}`)}
-            </option>
+            isBlankCopy(t(`designations.${value}`)) ? null : (
+              <option key={value} value={value}>
+                {t(`designations.${value}`)}
+              </option>
+            )
           ))}
         </select>
       </div>

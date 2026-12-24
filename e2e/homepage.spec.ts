@@ -21,7 +21,6 @@ test.describe("homepage content", () => {
       "A night shelter for Begam",
       "What your gift makes possible",
       "Recognised and supported",
-      "News",
       "Stay in touch",
     ];
     for (const name of headings) {
@@ -110,13 +109,14 @@ test.describe("homepage content", () => {
       await expect(navigation).toBeHidden();
       await header.getByLabel("Open menu").click();
       await expect(navigation.getByRole("link", { name: "News" })).toBeVisible();
+      await expect(navigation.getByRole("link", { name: "Volunteer" })).toBeVisible();
       await expect(donate).toBeVisible();
       return;
     }
 
     for (const width of [768, 1280]) {
       await page.setViewportSize({ width, height: 900 });
-      await expect(navigation.getByRole("link")).toHaveText(["Home", "About", "Gallery", "News"]);
+      await expect(navigation.getByRole("link")).toHaveText(["Home", "About", "Gallery", "News", "Volunteer"]);
       await expect.poll(async () => {
         const [headerBox, navBox] = await Promise.all([header.boundingBox(), navigation.boundingBox()]);
         if (!headerBox || !navBox) return Infinity;

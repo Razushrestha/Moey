@@ -15,6 +15,8 @@ import { DonateForm } from "@/components/forms/donate-form";
 import { PhotoPageHero } from "@/components/layout/photo-page-hero";
 import { SanctuaryMap } from "@/components/ui/sanctuary-map";
 import { Link } from "@/i18n/navigation";
+import { isBlankCopy, shownCopy } from "@/lib/content/copy";
+import { PageSeo } from "@/components/seo/page-seo";
 
 export async function generateMetadata({
   params,
@@ -57,6 +59,7 @@ function DonateView({
 
   return (
     <>
+      <PageSeo name="Donate" path="/donate" />
       <PhotoPageHero
         titleId="donate-title"
         kicker={t("kicker")}
@@ -66,7 +69,7 @@ function DonateView({
         intervalMs={2000}
       />
 
-      <section id="donation-form" aria-labelledby="gift-title" className="scroll-mt-20 bg-sand-50 px-4 py-9 sm:px-8 sm:py-12">
+      <section id="donation-form" aria-labelledby="gift-title" className="scroll-mt-24 bg-sand-50 px-4 py-9 sm:px-8 sm:py-12">
         <div className="mx-auto max-w-5xl">
           <DonateHeading id="gift-title" title={t("formTitle")} description={t("formIntro")}>
             <a href="#other-ways-to-give" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-forest-700 underline underline-offset-4">
@@ -104,7 +107,7 @@ function DonateView({
         </div>
       </section>
 
-      <section id="donation-impact" aria-labelledby="major-gifts-title" className="scroll-mt-20 border-t border-sand-200 bg-white px-4 py-9 sm:px-8 sm:py-12">
+      <section id="donation-impact" aria-labelledby="major-gifts-title" className="scroll-mt-24 border-t border-sand-200 bg-white px-4 py-9 sm:px-8 sm:py-12">
         <div className="mx-auto max-w-5xl">
           <DonateHeading id="major-gifts-title" title={t("majorGiftsTitle")} description={tAmounts("intro")} />
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -117,11 +120,13 @@ function DonateView({
               </li>
             ))}
           </ul>
-          <p className="mx-auto mt-4 max-w-xl text-center text-sm text-ink-500">{tAmounts("footnote")}</p>
+          {!isBlankCopy(tAmounts("footnote")) && (
+            <p className="mx-auto mt-4 max-w-xl text-center text-sm text-ink-500">{tAmounts("footnote")}</p>
+          )}
         </div>
       </section>
 
-      <section id="other-ways-to-give" aria-labelledby="other-ways-title" className="scroll-mt-20 border-t border-sand-200 bg-sand-50 px-4 py-9 sm:px-8 sm:py-12">
+      <section id="other-ways-to-give" aria-labelledby="other-ways-title" className="scroll-mt-24 border-t border-sand-200 bg-sand-50 px-4 py-9 sm:px-8 sm:py-12">
         <div className="mx-auto max-w-5xl">
           <DonateHeading id="other-ways-title" title={t("otherWays.title")} description={t("otherWays.intro")} />
           <PaymentOptions
@@ -130,13 +135,21 @@ function DonateView({
               <BankPledgeForm onceAmounts={settings.onceAmounts} customMinimumMinor={settings.customMinimumMinor} />
             ) : undefined}
           />
-          <section aria-labelledby="sponsorship-title" className="mt-4 rounded-2xl border border-sand-200 bg-white px-5 py-6 text-center sm:mt-5 sm:px-7">
-            <h3 id="sponsorship-title" className="font-serif text-xl text-forest-900 sm:text-2xl">{t("sponsorship.title")}</h3>
-            <p className="mx-auto mt-2 max-w-xl text-pretty leading-relaxed text-ink-700">{t("sponsorship.description")}</p>
-            <Link href="/contact" className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-forest-700 px-5 text-sm font-semibold text-forest-700 transition-colors hover:bg-forest-50">
-              {t("sponsorship.cta")} <span aria-hidden="true">→</span>
-            </Link>
-          </section>
+          {(!isBlankCopy(t("sponsorship.title")) || !isBlankCopy(t("sponsorship.description")) || !isBlankCopy(t("sponsorship.cta"))) && (
+            <section aria-labelledby="sponsorship-title" className="mt-4 rounded-2xl border border-sand-200 bg-white px-5 py-6 text-center sm:mt-5 sm:px-7">
+              <h3 id="sponsorship-title" className={isBlankCopy(t("sponsorship.title")) ? "sr-only" : "font-serif text-xl text-forest-900 sm:text-2xl"}>
+                {shownCopy(t("sponsorship.title")) || "Sponsorship"}
+              </h3>
+              {!isBlankCopy(t("sponsorship.description")) && (
+                <p className="mx-auto mt-2 max-w-xl text-pretty leading-relaxed text-ink-700">{t("sponsorship.description")}</p>
+              )}
+              {!isBlankCopy(t("sponsorship.cta")) && (
+                <Link href="/contact" className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-forest-700 px-5 text-sm font-semibold text-forest-700 transition-colors hover:bg-forest-50">
+                  {t("sponsorship.cta")} <span aria-hidden="true">→</span>
+                </Link>
+              )}
+            </section>
+          )}
         </div>
       </section>
     </>
@@ -183,7 +196,9 @@ function DonateHeading({ id, title, description, children }: {
   return (
     <header className="mx-auto mb-6 max-w-2xl text-center">
       <h2 id={id} className="font-serif text-3xl text-balance text-forest-900 sm:text-4xl">{title}</h2>
-      <p className="mx-auto mt-3 max-w-xl text-pretty leading-relaxed text-ink-700">{description}</p>
+      {!isBlankCopy(description) && (
+        <p className="mx-auto mt-3 max-w-xl text-pretty leading-relaxed text-ink-700">{description}</p>
+      )}
       {children}
     </header>
   );

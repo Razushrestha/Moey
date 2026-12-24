@@ -1,4 +1,5 @@
 import { HeroSlides } from "@/components/home/hero-slides";
+import { isBlankCopy } from "@/lib/content/copy";
 
 /**
  * Shared page hero for public pages: same scrolling images as the homepage,
@@ -29,11 +30,13 @@ export function PageHero({
           >
             {title}
           </h1>
-          <p
-            className={`mt-4 max-w-4xl text-lg leading-relaxed text-ink-900 [text-shadow:0_0_2px_rgb(239_238_233),0_0_14px_rgb(239_238_233_/_0.95),0_1px_1px_rgb(239_238_233)] ${descriptionClassName ?? ""}`}
-          >
-            {description}
-          </p>
+          {!isBlankCopy(description) && (
+            <p
+              className={`mt-4 max-w-4xl text-lg leading-relaxed text-ink-900 [text-shadow:0_0_2px_rgb(239_238_233),0_0_14px_rgb(239_238_233_/_0.95),0_1px_1px_rgb(239_238_233)] ${descriptionClassName ?? ""}`}
+            >
+              {description}
+            </p>
+          )}
         </div>
       </div>
     </section>

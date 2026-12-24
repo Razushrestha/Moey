@@ -13,10 +13,22 @@ function pagePath(path: string): string {
   return path.startsWith("/") ? path : `/${path}`;
 }
 
+function absoluteAsset(path: string) {
+  if (/^https?:\/\//i.test(path)) return path;
+  return `${siteUrl()}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
 export function pageMetadata(
   locale: string,
   path: string,
-  content: { title: string; description: string; index?: boolean },
+  content: {
+    title: string;
+    description: string;
+    index?: boolean;
+    type?: "website" | "article";
+    publishedTime?: string | null;
+    image?: string;
+  },
 ): Metadata {
   const suffix = pagePath(path);
   const languages: Record<string, string> = {};
@@ -26,6 +38,8 @@ export function pageMetadata(
   languages["x-default"] = `${siteUrl()}/${routing.defaultLocale}${suffix}`;
   const canonical = `${siteUrl()}/${locale}${suffix}`;
   const ogLocale = locale === "fr" ? "fr_CH" : "en";
+  const image = absoluteAsset(content.image || "/logo.png");
+  const index = content.index !== false;
 
   return {
     title: content.title,
@@ -37,9 +51,19 @@ export function pageMetadata(
       url: canonical,
       siteName: "Association Moey",
       locale: ogLocale,
-      type: "website",
+      type: content.type ?? "website",
+      ...(content.publishedTime ? { publishedTime: content.publishedTime } : {}),
+      images: [{ url: image, alt: content.title }],
     },
-    robots: content.index === false ? { index: false, follow: false } : undefined,
+    twitter: {
+      card: "summary_large_image",
+      title: content.title,
+      description: content.description,
+      images: [image],
+    },
+    robots: index
+      ? { index: true, follow: true, googleBot: { index: true, follow: true } }
+      : { index: false, follow: false },
   };
 }
 

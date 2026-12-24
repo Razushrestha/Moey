@@ -1,20 +1,18 @@
-import { getPosts } from "@/lib/data/cached";
 import { Hero } from "@/components/home/hero";
 import { PromiseSection } from "@/components/home/promise-section";
-import { ChapterSection } from "@/components/home/chapter-section";
 import { DayTimeline } from "@/components/home/day-timeline";
 import { ElephantProfiles } from "@/components/home/elephant-profiles";
 import { CampaignHighlight } from "@/components/home/campaign-highlight";
 import { AmountsImpact } from "@/components/home/amounts-impact";
 import { TrustBlock } from "@/components/home/trust-block";
-import { LatestNews } from "@/components/home/latest-news";
-import { VisitVolunteer } from "@/components/home/visit-volunteer";
+import { JsonLd } from "@/components/seo/json-ld";
+import { faqPage } from "@/lib/seo/json-ld";
+import { HOME_FAQS } from "@/lib/seo/faqs";
 
 export default async function HomePage() {
-  const posts = await getPosts();
-
   return (
     <>
+      <JsonLd data={faqPage([...HOME_FAQS])} />
       <Hero />
       <PromiseSection />
       <ElephantProfiles />
@@ -22,9 +20,6 @@ export default async function HomePage() {
       <CampaignHighlight />
       <AmountsImpact />
       <TrustBlock />
-      <LatestNews posts={posts} />
-      <VisitVolunteer />
-      <ChapterSection />
     </>
   );
 }

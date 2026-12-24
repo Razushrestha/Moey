@@ -68,6 +68,40 @@
     border-radius: 2px;
   }
 
+  @keyframes qr-zoom {
+    from {
+      transform: scale(0.72);
+      opacity: 0.35;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes education-rise {
+    from {
+      transform: translateY(18px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes education-glow {
+    0%,
+    100% {
+      opacity: 0.45;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.8;
+      transform: scale(1.06);
+    }
+  }
+
   /* Respect prefers-reduced-motion (spec §4) */
   @media (prefers-reduced-motion: reduce) {
     *,

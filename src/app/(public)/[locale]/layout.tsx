@@ -5,6 +5,9 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { pageMetadata, siteUrl } from "@/lib/seo/metadata";
+import { organizationGraph } from "@/lib/seo/json-ld";
+import { getContactSettings } from "@/lib/data/cached";
+import { JsonLd } from "@/components/seo/json-ld";
 import { PrivacyAnalytics } from "@/components/analytics/privacy-analytics";
 import { SkipLink } from "@/components/layout/skip-link";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -53,21 +56,11 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
     notFound();
   }
   const t = await getTranslations({ locale, namespace: "Metadata" });
-  const organization = {
-    "@context": "https://schema.org",
-    "@type": "NGO",
-    name: "Association Moey",
-    url: siteUrl(),
-    foundingDate: "2013",
-    founder: { "@type": "Person", name: "Lena Quénard" },
-    description: t("description"),
-    areaServed: "Nepal",
-    location: {
-      "@type": "Place",
-      name: "Sauraha",
-      address: { addressLocality: "Sauraha", addressCountry: "NP" },
-    },
-  };
+  const contact = await getContactSettings();
+  const organization = organizationGraph(t("description"), {
+    email: contact.email || "lena@association-moey.org",
+    phone: contact.whatsapp ? `+${contact.whatsapp}` : "+9779803514837",
+  });
 
   return (
     <html
@@ -86,12 +79,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
           <SiteFooter />
           <MobileDonateBar />
           <PrivacyAnalytics scriptSrc={process.env.NEXT_PUBLIC_ANALYTICS_SRC ?? ""} />
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify(organization).replace(/</g, "\\u003c"),
-            }}
-          />
+          <JsonLd data={organization} />
         </NextIntlClientProvider>
       </body>
     </html>

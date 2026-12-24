@@ -630,48 +630,6 @@
           "type": "heading",
           "content": [
             {
-              "text": "Accounts"
-            }
-          ]
-        },
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "text": "You can view our accounts for the last two years below. Our accounts are presented in NPR (Nepalese rupee) and CHF (Swiss franc)."
-            }
-          ]
-        },
-        {
-          "type": "list",
-          "ordered": false,
-          "items": [
-            [
-              {
-                "text": "Bilan au 31.12.2024",
-                "href": "https://associationmoey.wordpress.com/wp-content/uploads/2025/10/comptes-2024.pdf"
-              }
-            ],
-            [
-              {
-                "text": "Bilan au 31.12.2023",
-                "href": "https://associationmoey.wordpress.com/wp-content/uploads/2025/10/comptes-2023.pdf"
-              }
-            ]
-          ]
-        },
-        {
-          "type": "paragraph",
-          "content": [
-            {
-              "text": "The 2025 accounts will be available during the first quarter of 2026."
-            }
-          ]
-        },
-        {
-          "type": "heading",
-          "content": [
-            {
               "text": "Expenses 2024"
             }
           ]

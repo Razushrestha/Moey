@@ -2,6 +2,7 @@ import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { PostView } from "@/lib/data/types";
+import { isBlankCopy, shownCopy } from "@/lib/content/copy";
 import { HomeSection, HomeSectionHeading } from "./home-section";
 
 /** The three latest published stories from the archive and CMS. */
@@ -48,14 +49,16 @@ export function LatestNews({ posts }: { posts: PostView[] }) {
           ))}
         </ul>
       )}
-      <p className="mt-4 text-center">
-        <Link
-          href="/news"
-          className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-forest-700 underline-offset-4 hover:underline"
-        >
-          {t("allNews")} <span aria-hidden="true">→</span>
-        </Link>
-      </p>
+      {!isBlankCopy(t("allNews")) && (
+        <p className="mt-4 text-center">
+          <Link
+            href="/news"
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-forest-700 underline-offset-4 hover:underline"
+          >
+            {shownCopy(t("allNews"))} <span aria-hidden="true">→</span>
+          </Link>
+        </p>
+      )}
     </HomeSection>
   );
 }

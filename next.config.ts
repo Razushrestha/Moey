@@ -32,6 +32,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/en/visit", destination: "/en/contact", permanent: false },
+      { source: "/en/elephants", destination: "/en", permanent: false },
+      { source: "/en/elephants/:path*", destination: "/en", permanent: false },
       ...legacyRedirects.map((item) => ({ ...item, permanent: true })),
       ...frenchSiteRedirects.map((item) => ({ ...item, permanent: true })),
       // Imported articles must match before this generic WordPress pattern.

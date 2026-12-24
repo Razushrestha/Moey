@@ -2,6 +2,7 @@ import * as rootParams from "next/root-params";
 import { notFound } from "next/navigation";
 import { getRequestConfig } from "next-intl/server";
 import { hasLocale } from "next-intl";
+import { stripBlankCopy } from "@/lib/content/copy";
 import { routing } from "./routing";
 
 export default getRequestConfig(async ({ locale }) => {
@@ -16,6 +17,6 @@ export default getRequestConfig(async ({ locale }) => {
 
   return {
     locale,
-    messages: (await import(`../../messages/${locale}.json`)).default,
+    messages: stripBlankCopy((await import(`../../messages/${locale}.json`)).default),
   };
 });

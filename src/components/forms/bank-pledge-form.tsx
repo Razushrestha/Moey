@@ -9,6 +9,7 @@ import {
 } from "@/lib/donations/config";
 import { CURRENCIES, formatMoney, type Currency } from "@/lib/money";
 import type { DonationSettingsView } from "@/lib/data/types";
+import { isBlankCopy } from "@/lib/content/copy";
 
 const initialState: BankPledgeState = { status: "idle" };
 
@@ -138,9 +139,11 @@ export function BankPledgeForm({
           className="h-12 rounded-xl border border-ink-900/20 bg-white px-4 text-ink-900"
         >
           {DONATION_DESIGNATIONS.map((value) => (
-            <option key={value} value={value}>
-              {tForm(`designations.${value}`)}
-            </option>
+            isBlankCopy(tForm(`designations.${value}`)) ? null : (
+              <option key={value} value={value}>
+                {tForm(`designations.${value}`)}
+              </option>
+            )
           ))}
         </select>
       </div>

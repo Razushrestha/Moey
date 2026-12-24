@@ -7,15 +7,42 @@ test.describe("seo and privacy", () => {
     const sitemap = await request.get("/sitemap.xml");
     expect(sitemap.ok()).toBe(true);
     const xml = await sitemap.text();
-    expect(xml).toContain("/en/elephants");
+    expect(xml).not.toContain("/en/elephants");
+    expect(xml).toContain("/en/education");
+    expect(xml).toContain("/en/news");
     expect(xml).not.toContain("/fr/");
     expect(xml).not.toContain("/admin");
+    expect(xml).not.toContain("/en/visit");
 
     const robots = await request.get("/robots.txt");
     expect(robots.ok()).toBe(true);
     const body = await robots.text();
     expect(body).toContain("Disallow: /admin");
     expect(body).toContain("sitemap.xml");
+
+    const llms = await request.get("/llms.txt");
+    expect(llms.ok()).toBe(true);
+    const llmsBody = await llms.text();
+    expect(llmsBody).toContain("Association Moey");
+    expect(llmsBody).toContain("/en/news");
+  });
+
+  test("home and news expose structured data for search and answer engines", async ({
+    page,
+    request,
+  }) => {
+    await page.goto("/en");
+    const homeLd = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(homeLd.join("\n")).toContain("FAQPage");
+    expect(homeLd.join("\n")).toContain("NGO");
+
+    const sitemap = await request.get("/sitemap.xml");
+    const xml = await sitemap.text();
+    const newsMatch = xml.match(/\/en\/news\/([^<]+)/);
+    expect(newsMatch?.[1]).toBeTruthy();
+    await page.goto(`/en/news/${newsMatch![1]}`);
+    const articleLd = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(articleLd.join("\n")).toContain("NewsArticle");
   });
 
   test("pages send a content security policy", async ({ request }) => {

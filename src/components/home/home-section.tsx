@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { isBlankCopy } from "@/lib/content/copy";
 
 export function HomeSection({
   id,
@@ -25,12 +26,18 @@ export function HomeSectionHeading({
   title: string;
   description?: string;
 }) {
+  const showTitle = !isBlankCopy(title);
+  const showDescription = !isBlankCopy(description);
+
   return (
     <div className="mx-auto max-w-2xl text-center">
-      <h2 id={id} className="font-serif text-3xl text-balance text-forest-900 sm:text-4xl">
-        {title}
+      <h2
+        id={id}
+        className={showTitle ? "font-serif text-3xl text-balance text-forest-900 sm:text-4xl" : "sr-only"}
+      >
+        {showTitle ? title : "Section"}
       </h2>
-      {description && (
+      {showDescription && (
         <p className="mt-3 text-pretty leading-relaxed text-ink-700 sm:text-lg">
           {description}
         </p>

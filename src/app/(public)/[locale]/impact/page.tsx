@@ -7,6 +7,7 @@ import { AmountsImpact } from "@/components/home/amounts-impact";
 import { CampaignHighlight } from "@/components/home/campaign-highlight";
 import { PageHero } from "@/components/layout/page-hero";
 import { OfficialSections } from "@/components/content/official-content";
+import { PageSeo } from "@/components/seo/page-seo";
 
 export async function generateMetadata({
   params,
@@ -25,6 +26,7 @@ export default function ImpactPage() {
 
   return (
     <>
+      <PageSeo name="Our impact" path="/impact" />
       <PageHero titleId="impact-title" title={t("title")} description={t("intro")} />
       <Section>
 

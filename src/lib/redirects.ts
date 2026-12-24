@@ -20,8 +20,8 @@ export const legacyRedirects: SiteRedirect[] = [
   { source: "/en/become-a-sponsor", destination: "/en/donate" },
   { source: "/fr/devenez-sponsor", destination: "/en/donate" },
 
-  { source: "/en/our-elephant-sanctuary", destination: "/en/visit" },
-  { source: "/fr/notre-sanctuaire-pour-elephants", destination: "/en/visit" },
+  { source: "/en/our-elephant-sanctuary", destination: "/en/contact" },
+  { source: "/fr/notre-sanctuaire-pour-elephants", destination: "/en/contact" },
   { source: "/en/our-elephant-sanctuary/volunteer-with-us", destination: "/en/volunteer" },
   { source: "/fr/notre-sanctuaire-pour-elephants/benevolat", destination: "/en/volunteer" },
 
@@ -45,10 +45,10 @@ export const legacyRedirects: SiteRedirect[] = [
   { source: "/en/contact-us/subscribe", destination: "/en" },
   { source: "/fr/sabonner", destination: "/en" },
 
-  { source: "/en/elephants/begam-kali-en", destination: "/en/elephants/begam-kali" },
-  { source: "/en/elephants/lucky-cali", destination: "/en/elephants/lucky-kali" },
-  { source: "/begam-kali-fr", destination: "/en/elephants/begam-kali" },
-  { source: "/fr/nos-elephants/lucky-cali-fr", destination: "/en/elephants/lucky-kali" },
+  { source: "/en/elephants/begam-kali-en", destination: "/en" },
+  { source: "/en/elephants/lucky-cali", destination: "/en" },
+  { source: "/begam-kali-fr", destination: "/en" },
+  { source: "/fr/nos-elephants/lucky-cali-fr", destination: "/en" },
   { source: "/en/photos", destination: "/en/gallery" },
 
   { source: "/en/the-organization-in-a-nutshell", destination: "/en/about" },

@@ -8,6 +8,7 @@ import type { CampaignView } from "@/lib/data/types";
 import { Section } from "@/components/ui/section";
 import { ProgressBar } from "@/components/ui/progress-bar";
 import { PageHero } from "@/components/layout/page-hero";
+import { PageSeo } from "@/components/seo/page-seo";
 
 export async function generateMetadata({
   params,
@@ -30,6 +31,7 @@ function CampaignsView({ campaigns }: { campaigns: CampaignView[] }) {
 
   return (
     <>
+      <PageSeo name="Campaigns" path="/campaigns" />
       <PageHero
         titleId="campaigns-title"
         title={t("title")}

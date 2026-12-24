@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { SiteLogo } from "./site-logo";
+import { SocialLinks } from "./social-links";
 
 function MenuIcon() {
   return (
@@ -29,24 +30,33 @@ function MenuIcon() {
 export function SiteHeader() {
   const t = useTranslations("Nav");
   const tLayout = useTranslations("Layout");
+  const tFooter = useTranslations("Footer");
+  const socialLabels = {
+    facebook: tFooter("facebook"),
+    instagram: tFooter("instagram"),
+    youtube: tFooter("youtube"),
+  };
 
   const navLinks = [
     { href: "/", label: t("home") },
     { href: "/about", label: t("about") },
     { href: "/gallery", label: t("gallery") },
     { href: "/news", label: t("news") },
+    { href: "/education", label: t("education") },
+    { href: "/volunteer", label: t("volunteer") },
+    { href: "/contact", label: t("contact") },
   ] as const;
 
   return (
     <header className="sticky top-0 z-40 border-b border-ink-900/10 bg-sand-50/95 backdrop-blur">
-      <div className="flex h-16 w-full items-center gap-4 px-4 sm:px-8 md:grid md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:px-12">
-        <Link href="/" className="shrink-0 md:justify-self-start" aria-label="Association Moey">
-          <SiteLogo size={48} eager />
+      <div className="flex h-20 w-full items-center gap-4 px-4 sm:px-8 min-[1000px]:grid min-[1000px]:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:px-12">
+        <Link href="/" className="shrink-0 min-[1000px]:justify-self-start" aria-label="Association Moey">
+          <SiteLogo size={72} eager />
         </Link>
 
         <nav
           aria-label={tLayout("primaryNav")}
-          className="hidden items-center gap-6 md:flex"
+          className="hidden items-center gap-4 min-[1000px]:flex lg:gap-6"
         >
           {navLinks.map((link) => (
             <Link
@@ -59,16 +69,21 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        {/* Donate is always visible (spec §4). */}
-        <Link
-          href="/donate"
-          className="ml-auto inline-flex h-10 shrink-0 items-center justify-center rounded-full bg-donate-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-donate-700 md:ml-0 md:justify-self-end"
-        >
-          {t("donate")}
-        </Link>
+        {/* Social icons sit beside Donate; Donate stays always visible (spec §4). */}
+        <div className="ml-auto flex shrink-0 items-center gap-2 min-[1000px]:ml-0 min-[1000px]:justify-self-end min-[1000px]:gap-3">
+          <div className="hidden sm:block">
+            <SocialLinks labels={socialLabels} tone="light" compact />
+          </div>
+          <Link
+            href="/donate"
+            className="inline-flex h-10 shrink-0 items-center justify-center rounded-full bg-donate-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-donate-700"
+          >
+            {t("donate")}
+          </Link>
+        </div>
 
         {/* Mobile menu — no JavaScript required */}
-        <details className="group relative md:hidden">
+        <details className="group relative min-[1000px]:hidden">
           <summary
             aria-label={tLayout("openMenu")}
             className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-ink-900 hover:bg-sand-100"
@@ -90,6 +105,9 @@ export function SiteHeader() {
                 </Link>
               ))}
             </nav>
+            <div className="mt-5 border-t border-ink-900/10 pt-4 sm:hidden">
+              <SocialLinks labels={socialLabels} tone="light" compact />
+            </div>
           </div>
         </details>
       </div>

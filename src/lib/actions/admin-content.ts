@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { dbConnect } from "@/lib/db/mongoose";
 import { z } from "zod";
@@ -121,6 +121,10 @@ export async function savePost(formData: FormData): Promise<void> {
     { upsert: true },
   );
   revalidateTag("posts", "max");
+  revalidatePath("/sitemap.xml");
+  revalidatePath("/llms.txt");
+  revalidatePath("/news");
+  revalidatePath(`/news/${input.slug}`);
   redirect(`/admin/news/${input.slug}?saved=1`);
 }
 

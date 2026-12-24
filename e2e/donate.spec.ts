@@ -200,18 +200,32 @@ test.describe("donate page", () => {
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("CH3009000000140909857");
   });
 
-  test("PayPal and TWINT QR cards load and match in size", async ({ page, isMobile }) => {
+  test("PayPal and TWINT buttons open a zoomed QR", async ({ page, isMobile }) => {
     if (isMobile) await page.setViewportSize({ width: 320, height: 740 });
     await page.goto("/en/donate");
     const paypal = page.getByRole("region", { name: "PayPal", exact: true });
     const twint = page.getByRole("region", { name: "TWINT", exact: true });
-    for (const card of [paypal, twint]) {
-      const qr = card.getByRole("img", { name: /donation QR code for Association Moey/ });
-      await qr.scrollIntoViewIfNeeded();
-      await expect.poll(() => qr.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
-    }
-    await expect(paypal.getByRole("link", { name: "Open PayPal" })).toHaveAttribute("href", /^https:\/\/www\.paypal\.com\/qrcodes\/managed\//);
+    await expect(paypal.getByRole("img", { name: /donation QR code for Association Moey/ })).toHaveCount(0);
+    await expect(twint.getByRole("img", { name: /donation QR code for Association Moey/ })).toHaveCount(0);
     await expect(twint.getByText("Switzerland only")).toBeVisible();
+
+    await paypal.getByRole("button", { name: "PayPal", exact: true }).click();
+    const paypalDialog = page.getByRole("dialog", { name: "PayPal" });
+    const paypalQr = paypalDialog.getByRole("img", { name: "PayPal donation QR code for Association Moey" });
+    await expect(paypalDialog).toBeVisible();
+    await expect.poll(() => paypalQr.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    await expect(paypalDialog.getByRole("link", { name: "Open PayPal" })).toHaveAttribute("href", /^https:\/\/www\.paypal\.com\/qrcodes\/managed\//);
+    await paypalDialog.getByRole("button", { name: "Close" }).click();
+    await expect(paypalDialog).toBeHidden();
+
+    await twint.getByRole("button", { name: "TWINT", exact: true }).click();
+    const twintDialog = page.getByRole("dialog", { name: "TWINT" });
+    const twintQr = twintDialog.getByRole("img", { name: "TWINT donation QR code for Association Moey" });
+    await expect(twintDialog).toBeVisible();
+    await expect.poll(() => twintQr.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    await twintDialog.getByRole("button", { name: "Close" }).click();
+    await expect(twintDialog).toBeHidden();
+
     const paypalBox = await paypal.boundingBox();
     const twintBox = await twint.boundingBox();
     if (!paypalBox || !twintBox) throw new Error("Missing donation card layout");

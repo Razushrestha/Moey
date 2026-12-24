@@ -6,8 +6,8 @@ describe("legacy redirects", () => {
   it("sends the WordPress paths named in the spec to the new pages", () => {
     const destination = new Map(legacyRedirects.map((item) => [item.source, item.destination]));
     expect(destination.get("/fr/faire-un-don")).toBe("/en/donate");
-    expect(destination.get("/en/our-elephant-sanctuary")).toBe("/en/visit");
-    expect(destination.get("/fr/notre-sanctuaire-pour-elephants")).toBe("/en/visit");
+    expect(destination.get("/en/our-elephant-sanctuary")).toBe("/en/contact");
+    expect(destination.get("/fr/notre-sanctuaire-pour-elephants")).toBe("/en/contact");
     expect(destination.get("/en/our-actions")).toBe("/en/impact");
     expect(destination.get("/fr/nos-actions")).toBe("/en/impact");
     expect(destination.get("/en/contact-us")).toBe("/en/contact");

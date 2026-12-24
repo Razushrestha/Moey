@@ -31,7 +31,7 @@ export default async function AdminLoginPage({
 
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4 py-16">
-      <SiteLogo size={72} eager />
+      <SiteLogo size={88} eager />
       <h1 className="mt-6 font-serif text-4xl text-ink-900">{t.title}</h1>
       <p className="mt-3 leading-relaxed text-ink-700">{t.intro}</p>
       {notice && (

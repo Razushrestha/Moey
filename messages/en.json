@@ -37,7 +37,11 @@
       },
       "volunteer": {
         "title": "Volunteer",
-        "description": "Give your time to the Association Moey sanctuary and its elephants in Sauraha, Nepal."
+        "description": "Volunteer at the Association Moey elephant sanctuary in Sauraha, Nepal. Help care for Lucky and Begam in a hands-off programme."
+      },
+      "education": {
+        "title": "Education",
+        "description": "Association Moey education is launching soon. Learn how the sanctuary will share elephant care, conservation, and respectful observation."
       },
       "contact": {
         "title": "Contact",
@@ -60,6 +64,8 @@
     "visit": "Visit",
     "gallery": "Gallery",
     "news": "News",
+    "volunteer": "Volunteer",
+    "education": "Education",
     "about": "About",
     "contact": "Contact",
     "privacy": "Privacy",
@@ -75,88 +81,95 @@
   "Footer": {
     "explore": "Explore",
     "legal": "Information",
-    "founded": "Swiss non-profit association, founded in 2013."
+    "founded": "Swiss non-profit association, founded in 2013.",
+    "phone": "980-3514837",
+    "email": "lena@association-moey.org",
+    "location": "Ratnanagar, Bagmati Province 44200",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "youtube": "YouTube",
+    "copyright": "All copyright reserved by Nepatronix"
   },
   "Home": {
     "promise": {
-      "title": "Mission and vision",
+      "title": "Mission & Visit",
       "mission": {
-        "title": "Mission",
-        "text": "Founded in Switzerland in 2013, Association Moey helps captive elephants in Asia. In Nepal, we give retired elephants a home and provide free foot care, food and shelter support for working elephants."
+        "title": "Our Mission",
+        "text": "Rescue is just the beginning step of securing a dignified life for our rescue elephants.\r\nWe want to lead by example and provide solutions for peaceful coexistence for all\r\nelephants in Nepal.\r\nBut we need your help.\r\nYou can support us in various ways and be part of Nepal's success story in leading the\r\nworld in Wildlife Conservation."
       },
       "vision": {
-        "title": "Vision",
-        "text": "At our sanctuary in Chitwan, we put elephant welfare first. Our hands-off approach and positive reinforcement training for mahouts show what respectful elephant care can look like."
+        "title": "Your Visit",
+        "text": "Visit The Elephant Sanctuary in Chitwan, Nepal where sanctuary means exactly that.\r\nOur elephants are free to choose their schedule for the day and our visitors get the\r\nopportunity to observe them in a natural environment. Our guides and mahouts will\r\nteach you about this"
       },
-      "cta": "About Association Moey"
+      "cta": "Bookings are essential."
     },
     "hero": {
       "kicker": "Association Moey",
-      "titleLine1": "Lucky and Begam",
-      "titleLine2": "are off their chains.",
-      "titleLine3": "Help keep them that way.",
-      "subtitle": "A sanctuary for elephants in Sauraha, on the edge of Chitwan National Park, Nepal.",
-      "giveMonthly": "Give monthly",
-      "giveOnce": "Give once",
+      "titleLine1": "TWO LIVES - ONE PROMISE",
+      "titleLine2": ".",
+      "titleLine3": ".",
+      "subtitle": "Chitwan National Park, Nepal.",
+      "giveMonthly": ".",
+      "giveOnce": ".",
       "pausePhotos": "Pause photos",
       "playPhotos": "Play photos"
     },
     "timeline": {
       "title": "A day at the sanctuary",
-      "intro": "Every moment of Lucky and Begam's day leads to a way to help.",
+      "intro": ".",
       "moments": {
         "morning": {
           "label": "Morning",
           "title": "The morning meal",
           "text": "The team prepares breakfast for both elephants, including soft food for Begam, who has no teeth.",
-          "cta": "Feed one elephant for a day"
+          "cta": "."
         },
         "midday": {
           "label": "Midday",
           "title": "Foot care",
           "text": "Looking after Lucky and Begam’s feet is part of the sanctuary’s daily work.",
-          "cta": "Contribute to veterinary care"
+          "cta": "."
         },
         "afternoon": {
           "label": "Afternoon",
           "title": "Earth bath and forest walk",
           "text": "Lucky and Begam can take earth baths or walk at their own pace in the shade of Chitwan’s riverside trees.",
-          "cta": "Become a monthly Guardian"
+          "cta": "."
         },
         "night": {
           "label": "Night",
           "title": "Begam's night shelter",
           "text": "Begam needs a sheltered place to rest at night. We’re raising funds to build one.",
-          "cta": "Fund Begam's night shelter"
+          "cta": "."
         }
       }
     },
     "elephants": {
       "title": "Our elephants",
-      "adopt": "After decades in chains, Lucky and Begam now live beside the forest in Chitwan. Get to know them and see how you can support their retirement.",
-      "readStory": "Read her story",
-      "sponsor": "Sponsor her",
+      "adopt": "We have the honour to have Nepal first retired elephant Lucky Kali, and Begam Kali is our second elephant",
+      "readStory": ".",
+      "sponsor": ".",
       "lucky": {
         "name": "Lucky Kali",
-        "facts": "Retired from tourism work, Lucky now lives at the Sauraha sanctuary.",
+        "facts": ".",
         "photoCaption": "TODO(client): photo of Lucky Kali"
       },
       "begam": {
         "name": "Begam Kali",
-        "facts": "Begam came to the sanctuary in 2026 at about 70 years old. With no teeth, she needs specially prepared meals.",
+        "facts": ".",
         "photoCaption": "TODO(client): photo of Begam Kali"
       }
     },
     "campaign": {
-      "kicker": "Current campaign",
-      "title": "A night shelter for Begam",
-      "text": "Since arriving in 2026, Begam has needed a safe, quiet place to rest at night. Your donation helps us build it.",
-      "cta": "Give to the shelter",
-      "detailsCta": "Campaign details"
+      "kicker": "SUPPORT PAGE",
+      "title": "A sanctuary for all life",
+      "text": ".",
+      "cta": ".",
+      "detailsCta": "."
     },
     "amounts": {
-      "title": "What your gift makes possible",
-      "intro": "From meals and veterinary care to supplies for the sanctuary, here’s what donations can help cover.",
+      "title": "SPONSORSHIP AND DONATION",
+      "intro": "From food and veterinary care to supplies for the sanctuary, here’s what donations can help cover.",
       "items": {
         "feedDay": "Feed one elephant for a day",
         "vet": "One veterinary consultation",
@@ -167,7 +180,7 @@
         "soilSand": "A year of soil and sand for one night enclosure",
         "yearFood": "One year of daily food for one elephant (sponsorship)"
       },
-      "footnote": "These examples are in USD. The association has not yet confirmed the amounts.",
+      "footnote": ".",
       "cta": "Donate"
     },
     "trust": {
@@ -180,13 +193,13 @@
         "title": "King Baudouin Foundation",
         "text": "The King Baudouin Foundation supports Association Moey’s work."
       },
-      "moneyNote": "Find the association’s 2024 activity report and expense breakdown on the About page."
+      "moneyNote": "."
     },
     "news": {
-      "title": "News",
-      "intro": "Stories about Lucky, Begam and daily life in Sauraha.",
-      "empty": "Sanctuary updates will appear here.",
-      "allNews": "All news"
+      "title": ".",
+      "intro": ".",
+      "empty": ".",
+      "allNews": "."
     },
     "visit": {
       "title": "Visit and help",
@@ -196,15 +209,15 @@
         "cta": "Plan a visit"
       },
       "volunteer": {
-        "title": "Volunteer",
-        "text": "Want to give your time to the sanctuary? Tell us a little about yourself and how you’d like to help.",
-        "cta": "Ask about volunteering"
+        "title": ".",
+        "text": ".",
+        "cta": "."
       }
     },
     "chapter": {
-      "title": "Help Lucky and Begam stay off their chains",
-      "text": "A one-time or monthly gift helps provide the meals, care and shelter they need for a peaceful retirement.",
-      "cta": "Donate"
+      "title": "Closing appeal",
+      "text": ".",
+      "cta": "."
     },
     "newsletter": {
       "title": "Stay in touch",
@@ -300,7 +313,7 @@
     },
     "facebook": {
       "title": "More from Association Moey",
-      "description": "Follow Association Moey on Facebook for photos and updates from the sanctuary.",
+      "description": "Follow Association Moey on Facebook, Instagram, and YouTube for photos and updates from the sanctuary.",
       "photoAlt": "A person standing beside an elephant under trees",
       "link": "Visit Association Moey on Facebook"
     }
@@ -325,35 +338,54 @@
   "AboutPage": {
     "title": "About Association Moey",
     "kicker": "Elephant sanctuary in Sauraha, Nepal",
-    "intro": "One elephant inspired our Swiss nonprofit. Today, we run a sanctuary where Lucky and Begam can retire without chains.",
+    "intro": ".",
     "storyCta": "Read our story",
     "pausePhotos": "Pause photos",
     "playPhotos": "Play photos",
     "milestones": {
-      "label": "Milestones in our history",
       "2013": "Association Moey founded",
       "2014": "Lena begins elephant foot care training",
-      "2024": "Sauraha sanctuary opens"
+      "2024": "Sauraha sanctuary opens",
+      "label": "Milestones in our history"
     },
+    "moeyPhotoAlt": "A young Asian elephant standing in a lush green forest",
     "sanctuaryPhotoAlt": "An elephant standing in a river beside dense forest",
     "sanctuaryCta": "Meet Lucky and Begam",
     "blocks": {
       "moey": {
-        "title": "In memory of Moey",
-        "text": "When Lena Quénard met Moey in Thailand, the elderly elephant was ill, malnourished and no longer able to work.\n\nLena raised funds so Moey could spend the last few months of her life in a peaceful retirement, away from chains. She named Association Moey in Moey's memory."
+        "title": "Moey",
+        "text": "Association Moey carries the name as a heartfelt memorial to the first elephant rescue in our founders career.\n\nAn encounter with an elderly elephant in Thailand was a life changing moment for our founder, Lena Quénard . Clearly ill, Moey was malnourished and unwilling and unable to work, she was ready to end her life in chains.\n\nLena was determined to give Moey a dignified retirement and raised funds to that end. With funding raised from Swiss supporters, she was able to give Moey a peaceful retirement until she passed away a few months later."
       },
       "experience": {
-        "title": "Experience in the field",
-        "text": "Lena began training in elephant foot care in 2014. She worked alongside Elephant Aid International to build chain-free corrals at Tiger Tops Elephant Camp, the Government Breeding Center in Chitwan and Boon Lott's Elephant Sanctuary in Thailand."
+        "title": "Our founder",
+        "text": "Trained since 2014, our founder Lena Quénard is a specialist in elephant foot care. Lena has worked alongside Elephant Aid International building “chain free corrals” at Tiger Tops Elephant Camp, The Government Breeding Center in Chitwan and Boon Lott’s Elephant Sanctuary / BLES, Thailand."
       },
       "mission": {
-        "title": "Our mission",
-        "text": "Rescue is only the beginning. We give retired elephants the care and freedom they need to live with dignity. Through our work in Nepal, we want to show how people and elephants can live alongside one another."
+        "title": "Elephant Support",
+        "text": "Feeding working elephants in times of need. During the time of Covid, Lena raised funds to feed elephants who were unable to work in tourism.\nFoot care for working elephants alongside the Nepali veterinarian technician Kiran Rijal.\nProvided positive reinforcement training for Mahouts\nRaised funds and repaired shelters for working elephants in the Chitwan National Park area.\nImproved the living conditions of Mahout in the community by ensuring the supply of running water, fans, rainwear, tools and clothing."
       },
       "sanctuary": {
         "title": "The Sauraha sanctuary",
         "text": "In 2024, the association opened a sanctuary in Sauraha, on the edge of Chitwan National Park, Nepal. Lucky Kali and Begam Kali live there, far from chains."
       }
+    },
+    "interviews": {
+      "label": "Interviews",
+      "kind": "Interview",
+      "items": [
+        {
+          "source": "OnlineKhabar",
+          "title": "It’s time for Nepali tourism entrepreneurs to make a decision about the future of elephants"
+        },
+        {
+          "source": "The Elephant Soul",
+          "title": "Expat Entrepreneur of the Month – Lena Quénard"
+        },
+        {
+          "source": "OnlineKhabar",
+          "title": "Service or visa misuse: A story of foreigners’ involvement in animal care in Nepal and subsequent threats"
+        }
+      ]
     },
     "governance": {
       "title": "Governance and transparency",
@@ -402,25 +434,133 @@
     "formIntro": "Write to us to arrange your visit to the sanctuary."
   },
   "VolunteerPage": {
+    "kicker": "Elephant Peace Sanctuary · Sauraha, Nepal",
     "title": "Volunteer",
-    "intro": "Want to give your time to the sanctuary and its elephants?",
-    "photoCaption": "From Association Moey’s volunteer programme in Nepal",
-    "conditions": {
-      "title": "Conditions",
-      "toBeConfirmed": "Volunteering conditions (duration, tasks, accommodation, costs) will be detailed by the association."
+    "intro": "By volunteering at our sanctuary in Nepal, you will play a vital role in the well-being and care of Lucky Kali and Begam Kali.",
+    "programmeCta": "Read the programme",
+    "pausePhotos": "Pause photos",
+    "playPhotos": "Play photos",
+    "benefits": {
+      "title": "Benefits of volunteering",
+      "paragraphs": [
+        "By volunteering at our Sanctuary in Nepal, you will play a vital role in the well-being and care of our matriarch elephant Lucky. Your contributions, including the programme fees, will directly support the sanctuary’s operations and future growth, ensuring the continued protection and care of these majestic animals.",
+        "Volunteering here offers you the chance to collaborate with a dedicated team and become part of a meaningful cause that benefits both wildlife and local communities. The experience will be life-changing, surrounded by passionate individuals committed to the preservation of nature."
+      ]
+    },
+    "videoTitle": "Volunteer programme video",
+    "videoPlay": "Play the volunteer programme video",
+    "videoPlaceholder": "The video loads only if you click.",
+    "requirements": {
+      "title": "Before you apply",
+      "intro": "While no prior experience is necessary, enthusiasm and a strong desire to make a difference are essential. Volunteers should be in good physical condition, able to handle Nepal’s climate conditions, and work harmoniously within a close-knit team. Adaptability and the ability to live and work in a group setting are key for making the most of your experience.",
+      "items": [
+        "This is a hands-off sanctuary: no touching, feeding, or riding the elephants, ever.",
+        "Minimum stay: 1 week.",
+        "Good physical condition required, 18 years or older.",
+        "Good level of English required.",
+        "Physical interaction is not part of the programme, for the well-being of the elephants and for your safety."
+      ]
+    },
+    "activities": {
+      "title": "A unique adventure at our elephant sanctuary",
+      "intro": "Every day brings new opportunities to connect with nature and contribute to meaningful work. Volunteer activities may include:",
+      "items": [
+        "Food preparation: Assisting our team in cutting vegetables, cooking rice, and preparing daily supplements and vitamins for the elephants.",
+        "Foraging for food: Exploring the local area to gather and load grass, branches, bamboo, and banana trees.",
+        "Food distribution: Helping feed the elephants with care and dedication.",
+        "Cleaning and maintenance: Ensuring the enclosures and sanctuary facilities are clean and well-maintained.",
+        "Sanctuary and area cleanup: Helping to clean the sanctuary, its surroundings, the nearby river, and its banks by collecting plastic, bottles, and other waste.",
+        "Elephant observation: Spending time observing the elephants’ natural behaviour to better understand their needs.",
+        "Foot care observation: Observing the foot care procedures carried out by our team.",
+        "Gardening: Contributing to the upkeep and growth of our vegetable garden.",
+        "Painting and repair work: Participating in general maintenance to preserve the sanctuary.",
+        "Patrolling the area: Accompanying our staff on patrols to safeguard the sanctuary and its surroundings."
+      ]
+    },
+    "role": {
+      "title": "Your role at the sanctuary",
+      "intro": "Your days blend guiding, day-to-day operations, and content creation. Every volunteer contributes differently, and your role adapts to your skills and the team’s needs. You will work 6 days a week, around 5 hours per day.",
+      "items": [
+        {
+          "title": "Guiding",
+          "text": "Guiding and assisting our guests is an important part of the role. You will help represent the sanctuary, sharing Lucky and Begam’s stories and our ethical approach to elephant welfare. Guiding is for volunteers staying at least 15 days, during the last days of their stay. Tours run daily in the morning."
+        },
+        {
+          "title": "Field and care",
+          "text": "Collect bamboo, grass, and banana trees for the elephants, prepare their meals, maintain the enclosures and garden, and contribute to the general upkeep of the sanctuary."
+        },
+        {
+          "title": "Content and awareness",
+          "text": "Document daily life through photos and video, and help tell the sanctuary’s story. Skills in social media, photography, video editing, graphic design, website updates, translation, or fundraising are especially welcome."
+        }
+      ]
+    },
+    "practical": {
+      "title": "Practical information",
+      "items": [
+        {
+          "title": "Contribution",
+          "text": "300 USD per week or 1,200 USD per month, including accommodation and three vegetarian Nepali meals per day. Transport is not included."
+        },
+        {
+          "title": "Accommodation",
+          "text": "You will stay at a nearby hotel, a short walk from the sanctuary. Rooms are shared, with a private bathroom and Wi-Fi. Each person has their own bed."
+        },
+        {
+          "title": "Sauraha",
+          "text": "You will live in Sauraha, at the edge of Chitwan National Park, alongside the Tharu community and an international volunteer team."
+        }
+      ]
+    },
+    "photos": {
+      "title": "Life at the sanctuary",
+      "captions": [
+        "Volunteers and daily life at the sanctuary",
+        "Care and observation at Elephant Peace Sanctuary",
+        "The sanctuary grounds in Sauraha"
+      ]
+    },
+    "documents": {
+      "title": "Download the volunteer programme",
+      "intro": "If you are interested in joining our volunteer programme and would like to apply, please review the document below and contact us.",
+      "pdf": "Volunteer programme (PDF)"
     },
     "whatsappCta": "Message on WhatsApp",
+    "emailCta": "Email Lena",
     "formTitle": "Offer your help",
-    "formIntro": "Introduce yourself and tell us how you would like to help."
+    "formIntro": "Introduce yourself, mention your skills, and tell us how you would like to help. Selected applicants will be invited for a brief video call.",
+    "applyNote": "Please submit your application to lena@association-moey.org."
+  },
+  "EducationPage": {
+    "kicker": "Association Moey",
+    "title": "Education",
+    "launching": "Launching soon",
+    "contactCta": "Contact us",
+    "pausePhotos": "Pause photos",
+    "playPhotos": "Play photos"
   },
   "ContactPage": {
     "title": "Contact",
+    "kicker": "Elephant Peace Sanctuary · Sauraha, Nepal",
     "intro": "Ask us about visiting the sanctuary, volunteering, sponsoring a project or the association’s work in Nepal.",
-    "emailLabel": "Email:",
-    "whatsappLabel": "WhatsApp:",
-    "addressLabel": "Address:",
+    "writeCta": "Write to us",
+    "pausePhotos": "Pause photos",
+    "playPhotos": "Play photos",
+    "formKicker": "Send a message",
+    "formTitle": "Write to us",
+    "formIntro": "Tell us about a visit, volunteering, sponsorship, or the association’s work. We will reply as soon as we can.",
+    "detailsTitle": "Contact the sanctuary",
+    "detailsIntro": "Elephant Peace Sanctuary",
+    "phoneLabel": "Phone",
+    "whatsappLabel": "WhatsApp",
+    "emailLabel": "Email",
+    "locationLabel": "Location",
+    "addressLabel": "Association address",
     "detailsToBeConfirmed": "The association's contact details will be published here soon.",
-    "formTitle": "Write to us"
+    "mapTitle": "Elephant Peace Sanctuary on Google Maps",
+    "showMap": "Show Google map",
+    "hideMap": "Hide Google map",
+    "directions": "Open in Google Maps"
   },
   "EnquiryForm": {
     "name": "Your name",
@@ -448,7 +588,7 @@
     "formIntro": "Give monthly or make a one-time donation. Choose a project or give where the need is greatest.",
     "careTitle": "Daily care for Lucky and Begam",
     "carePhotoAlt": "Begam standing at the sanctuary in Sauraha",
-    "monthlyNote": "Monthly giving helps most: it lets us plan meals and care for the long term.",
+    "monthlyNote": "Monthly giving helps most: it lets us plan food and care for the long term.",
     "majorGiftsTitle": "What your gift makes possible",
     "impactLink": "See what your gift supports",
     "contact": {
@@ -462,22 +602,25 @@
       "directions": "Open in Google Maps"
     },
     "sponsorship": {
-      "title": "Sponsor a project",
-      "description": "Individuals, companies, and organisations can sponsor projects that improve elephant welfare across Asia, from food and shelter to foot care and public education.",
+      "title": ".",
+      "description": ".",
       "cta": "Ask about sponsorship"
     },
     "otherWays": {
       "title": "Other ways to give",
-      "intro": "Scan a code to donate with PayPal or TWINT, or send a bank transfer directly to Association Moey.",
+      "intro": "Choose PayPal or TWINT to show the donation code, or send a bank transfer directly to Association Moey.",
       "jumpLink": "PayPal, TWINT and bank transfer",
       "paypalBadge": "Scan or donate online",
       "paypalScan": "Scan with your camera or the PayPal app to give to Association Moey.",
       "paypalAlt": "PayPal donation QR code for Association Moey",
+      "paypalButton": "PayPal",
       "paypalLink": "Open PayPal",
       "twintBadge": "Switzerland only",
       "twintScan": "Open your TWINT app and scan the code to give to Association Moey.",
       "twintAlt": "TWINT donation QR code for Association Moey",
+      "twintButton": "TWINT",
       "twintNote": "Scan from the TWINT app",
+      "closeQr": "Close",
       "bankTitle": "Bank transfer",
       "bankIntro": "Use the same beneficiary and IBAN whether you’re sending your gift from Switzerland or from abroad.",
       "accountHolder": "Beneficiary name",
@@ -511,7 +654,7 @@
       "general": "Where the need is most urgent",
       "feed-day": "Feed one elephant for a day",
       "vet-care": "Veterinary care",
-      "night-shelter": "A night shelter for Begam",
+      "night-shelter": ".",
       "lucky-kali": "Sponsor Lucky Kali",
       "begam-kali": "Sponsor Begam Kali"
     },

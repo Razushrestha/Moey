@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { ElephantPhoto } from "@/components/ui/elephant-photo";
+import { isBlankCopy, shownCopy } from "@/lib/content/copy";
 import { HomeSection, HomeSectionHeading } from "./home-section";
 
 /**
@@ -14,6 +15,8 @@ const ELEPHANTS = [
 
 export function ElephantProfiles() {
   const t = useTranslations("Home.elephants");
+  const readStory = shownCopy(t("readStory"));
+  const sponsor = shownCopy(t("sponsor"));
 
   return (
     <HomeSection id="elephants-title">
@@ -39,23 +42,31 @@ export function ElephantProfiles() {
               <h3 className="font-serif text-2xl text-forest-900">
                 {t(`${elephant.key}.name`)}
               </h3>
-              <p className="max-w-sm text-pretty leading-relaxed text-ink-700">
-                {t(`${elephant.key}.facts`)}
-              </p>
-              <p className="mt-auto flex flex-wrap justify-center gap-x-5">
-                <Link
-                  href={`/elephants/${elephant.slug}`}
-                  className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-forest-700 underline-offset-4 hover:underline"
-                >
-                  {t("readStory")} <span aria-hidden="true">→</span>
-                </Link>
-                <Link
-                  href={{ pathname: "/donate", query: { elephant: elephant.slug } }}
-                  className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-donate-700 underline-offset-4 hover:underline"
-                >
-                  {t("sponsor")} <span aria-hidden="true">→</span>
-                </Link>
-              </p>
+              {!isBlankCopy(t(`${elephant.key}.facts`)) && (
+                <p className="max-w-sm text-pretty leading-relaxed text-ink-700">
+                  {t(`${elephant.key}.facts`)}
+                </p>
+              )}
+              {(readStory || sponsor) && (
+                <p className="mt-auto flex flex-wrap justify-center gap-x-5">
+                  {readStory && (
+                    <Link
+                      href="/#elephants-title"
+                      className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-forest-700 underline-offset-4 hover:underline"
+                    >
+                      {readStory} <span aria-hidden="true">→</span>
+                    </Link>
+                  )}
+                  {sponsor && (
+                    <Link
+                      href={{ pathname: "/donate", query: { elephant: elephant.slug } }}
+                      className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-donate-700 underline-offset-4 hover:underline"
+                    >
+                      {sponsor} <span aria-hidden="true">→</span>
+                    </Link>
+                  )}
+                </p>
+              )}
             </div>
           </li>
         ))}

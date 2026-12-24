@@ -39,6 +39,10 @@
         "title": "Devenir bénévole",
         "description": "Donnez du temps au sanctuaire de l'Association Moey et à ses éléphants, à Sauraha, au Népal."
       },
+      "education": {
+        "title": "Éducation",
+        "description": "Le programme d’éducation de l’Association Moey arrive bientôt."
+      },
       "contact": {
         "title": "Contact",
         "description": "Contactez l'Association Moey : questions, visites du sanctuaire, bénévolat, partenariats."
@@ -60,6 +64,8 @@
     "visit": "Visiter",
     "gallery": "Galerie",
     "news": "Actualités",
+    "volunteer": "Bénévolat",
+    "education": "Éducation",
     "about": "À propos",
     "contact": "Contact",
     "privacy": "Confidentialité",
@@ -75,7 +81,14 @@
   "Footer": {
     "explore": "Explorer",
     "legal": "Informations",
-    "founded": "Association suisse à but non lucratif, fondée en 2013."
+    "founded": "Association suisse à but non lucratif, fondée en 2013.",
+    "phone": "980-3514837",
+    "email": "lena@association-moey.org",
+    "location": "Ratnanagar, province de Bagmati 44200",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "youtube": "YouTube",
+    "copyright": "All copyright reserved by Nepatronix"
   },
   "Home": {
     "hero": {
@@ -269,12 +282,18 @@
   },
   "AboutPage": {
     "title": "À propos",
+    "kicker": "Sanctuaire pour éléphants à Sauraha, Népal",
     "intro": "L'Association Moey est une association suisse à but non lucratif, fondée en 2013, qui vient en aide aux éléphants captifs d'Asie, principalement au Népal.",
     "photoCaption": "TODO(client) : photo de Moey ou de l'équipe fondatrice",
+    "moeyPhotoAlt": "Un jeune éléphant d’Asie dans une forêt verdoyante",
     "blocks": {
       "moey": {
         "title": "En mémoire de Moey",
         "text": "L'Association Moey a été fondée en 2013 par Lena Quénard, en mémoire de l'éléphant Moey.\nTODO(client) : raconter l'histoire complète de Moey."
+      },
+      "experience": {
+        "title": "Notre fondatrice",
+        "text": "Formée depuis 2014, Lena Quénard est spécialiste des soins des pieds des éléphants. Elle a travaillé aux côtés d'Elephant Aid International pour construire des enclos sans chaînes à Tiger Tops Elephant Camp, au Centre d'élevage gouvernemental de Chitwan et au Boon Lott's Elephant Sanctuary en Thaïlande."
       },
       "mission": {
         "title": "Notre mission",
@@ -284,6 +303,24 @@
         "title": "Le sanctuaire de Sauraha",
         "text": "En 2024, l'association a ouvert un sanctuaire à Sauraha, au bord du parc national de Chitwan, au Népal. Lucky Kali et Begam Kali y vivent, loin des chaînes."
       }
+    },
+    "interviews": {
+      "label": "Entretiens",
+      "kind": "Entretien",
+      "items": [
+        {
+          "source": "OnlineKhabar",
+          "title": "Il est temps pour les entrepreneurs du tourisme népalais de décider de l’avenir des éléphants"
+        },
+        {
+          "source": "The Elephant Soul",
+          "title": "Expat Entrepreneur of the Month – Lena Quénard"
+        },
+        {
+          "source": "OnlineKhabar",
+          "title": "Service ou abus de visa : l’engagement d’étrangers dans les soins aux animaux au Népal et les menaces qui ont suivi"
+        }
+      ]
     },
     "governance": {
       "title": "Gouvernance et transparence",
@@ -332,25 +369,133 @@
     "formIntro": "Écrivez-nous pour organiser votre visite du sanctuaire."
   },
   "VolunteerPage": {
+    "kicker": "Elephant Peace Sanctuary · Sauraha, Népal",
     "title": "Devenir bénévole",
-    "intro": "Envie de donner du temps au sanctuaire et à ses éléphants ?",
-    "photoCaption": "TODO(client) : photo illustrant le bénévolat",
-    "conditions": {
-      "title": "Conditions",
-      "toBeConfirmed": "Les conditions de volontariat (durée, missions, hébergement, frais) seront précisées par l'association."
+    "intro": "En vous engageant comme bénévole dans notre sanctuaire au Népal, vous jouerez un rôle essentiel dans le bien-être et les soins de Lucky Kali et Begam Kali.",
+    "programmeCta": "Lire le programme",
+    "pausePhotos": "Mettre les photos en pause",
+    "playPhotos": "Lire les photos",
+    "benefits": {
+      "title": "Les avantages du bénévolat",
+      "paragraphs": [
+        "En vous engageant comme bénévole dans notre sanctuaire au Népal, vous jouerez un rôle essentiel dans le bien-être et les soins de notre matriarche Lucky. Vos contributions, y compris les frais du programme, soutiendront directement les opérations et la croissance future du sanctuaire, garantissant ainsi la protection et les soins continus de ces animaux majestueux.",
+        "Faire du bénévolat ici vous offre l’opportunité de collaborer avec une équipe dévouée et de faire partie d’une cause significative qui profite à la fois à la faune et aux communautés locales. L’expérience sera transformative, entourée de personnes passionnées, engagées pour la préservation de la nature."
+      ]
+    },
+    "videoTitle": "Vidéo du programme de bénévolat",
+    "videoPlay": "Lire la vidéo du programme de bénévolat",
+    "videoPlaceholder": "La vidéo se charge uniquement si vous cliquez.",
+    "requirements": {
+      "title": "Avant de postuler",
+      "intro": "Aucune expérience préalable n’est nécessaire, mais l’enthousiasme et le désir sincère de faire une différence sont essentiels. Les bénévoles doivent être en bonne forme physique, capables de supporter les conditions climatiques du Népal, et de travailler harmonieusement au sein d’une équipe soudée.",
+      "items": [
+        "Le sanctuaire fonctionne sans contact : ne jamais toucher, nourrir ou monter les éléphants.",
+        "Séjour minimum : 1 semaine.",
+        "Bonne condition physique requise, 18 ans ou plus.",
+        "Bon niveau d’anglais requis.",
+        "Les interactions physiques ne font pas partie du programme, pour le bien-être des éléphants et pour votre sécurité."
+      ]
+    },
+    "activities": {
+      "title": "Une aventure unique dans notre sanctuaire",
+      "intro": "Chaque jour offre de nouvelles opportunités de se connecter à la nature et de contribuer à des actions significatives. Les activités des volontaires peuvent inclure :",
+      "items": [
+        "Préparation de la nourriture : aider à couper les légumes, cuire le riz et préparer les compléments et vitamines.",
+        "Collecte de nourriture : récolter et charger de l’herbe, des branches, du bambou et des bananiers.",
+        "Distribution de la nourriture : participer à l’alimentation des éléphants avec soin.",
+        "Nettoyage et entretien : assurer la propreté des enclos et des infrastructures.",
+        "Nettoyage du sanctuaire et des environs : collecter plastiques, bouteilles et autres déchets.",
+        "Observation des éléphants : observer leurs comportements naturels pour mieux comprendre leurs besoins.",
+        "Observation des soins des pieds : observer les soins effectués par notre équipe.",
+        "Jardinage : contribuer à l’entretien du potager.",
+        "Peinture et réparations : participer à l’entretien du sanctuaire.",
+        "Patrouille de la zone : accompagner l’équipe lors des patrouilles."
+      ]
+    },
+    "role": {
+      "title": "Votre rôle au sanctuaire",
+      "intro": "Vos journées mêlent accueil des visiteurs, travail quotidien et création de contenu. Chaque bénévole contribue différemment. Vous travaillerez 6 jours par semaine, environ 5 heures par jour.",
+      "items": [
+        {
+          "title": "Accueil",
+          "text": "Guider et accompagner les visiteurs fait partie du rôle. Vous représenterez le sanctuaire en partageant l’histoire de Lucky et Begam et notre approche éthique. L’accueil concerne les bénévoles restant au moins 15 jours, en fin de séjour. Les visites ont lieu chaque matin."
+        },
+        {
+          "title": "Terrain et soins",
+          "text": "Collecter bambou, herbe et bananiers, préparer les repas, entretenir les enclos et le jardin, et participer à l’entretien général du sanctuaire."
+        },
+        {
+          "title": "Contenu et sensibilisation",
+          "text": "Documenter la vie quotidienne en photo et vidéo. Les compétences en réseaux sociaux, photographie, montage, graphisme, site web, traduction ou collecte de fonds sont particulièrement bienvenues."
+        }
+      ]
+    },
+    "practical": {
+      "title": "Informations pratiques",
+      "items": [
+        {
+          "title": "Contribution",
+          "text": "300 USD par semaine ou 1 200 USD par mois, hébergement et trois repas végétariens népalais par jour inclus. Le transport n’est pas inclus."
+        },
+        {
+          "title": "Hébergement",
+          "text": "Vous logerez dans un hôtel proche, à quelques minutes à pied du sanctuaire. Les chambres sont partagées, avec salle de bain privée et Wi-Fi. Chaque personne a son propre lit."
+        },
+        {
+          "title": "Sauraha",
+          "text": "Vous vivrez à Sauraha, au bord du parc national de Chitwan, auprès de la communauté Tharu et d’une équipe internationale de bénévoles."
+        }
+      ]
+    },
+    "photos": {
+      "title": "La vie au sanctuaire",
+      "captions": [
+        "Bénévoles et vie quotidienne au sanctuaire",
+        "Soins et observation à Elephant Peace Sanctuary",
+        "Le sanctuaire à Sauraha"
+      ]
+    },
+    "documents": {
+      "title": "Télécharger le programme de bénévolat",
+      "intro": "Si vous souhaitez rejoindre notre programme de bénévolat, veuillez consulter le document ci-dessous et nous contacter.",
+      "pdf": "Programme de bénévolat (PDF)"
     },
     "whatsappCta": "Écrire sur WhatsApp",
+    "emailCta": "Écrire à Lena",
     "formTitle": "Proposer votre aide",
-    "formIntro": "Présentez-vous et dites-nous comment vous aimeriez aider."
+    "formIntro": "Présentez-vous, indiquez vos compétences et dites-nous comment vous aimeriez aider. Les candidatures retenues seront invitées à un court appel vidéo.",
+    "applyNote": "Merci d’envoyer votre candidature à lena@association-moey.org."
+  },
+  "EducationPage": {
+    "kicker": "Association Moey",
+    "title": "Éducation",
+    "launching": "Bientôt disponible",
+    "contactCta": "Nous contacter",
+    "pausePhotos": "Mettre les photos en pause",
+    "playPhotos": "Lire les photos"
   },
   "ContactPage": {
     "title": "Contact",
+    "kicker": "Elephant Peace Sanctuary · Sauraha, Népal",
     "intro": "Une question, une proposition, un projet ? Écrivez-nous.",
-    "emailLabel": "E-mail :",
-    "whatsappLabel": "WhatsApp :",
-    "addressLabel": "Adresse :",
+    "writeCta": "Nous écrire",
+    "pausePhotos": "Mettre les photos en pause",
+    "playPhotos": "Lire les photos",
+    "formKicker": "Envoyer un message",
+    "formTitle": "Nous écrire",
+    "formIntro": "Parlez-nous d’une visite, du bénévolat, d’un parrainage ou du travail de l’association. Nous vous répondrons dès que possible.",
+    "detailsTitle": "Contacter le sanctuaire",
+    "detailsIntro": "Elephant Peace Sanctuary",
+    "phoneLabel": "Téléphone",
+    "whatsappLabel": "WhatsApp",
+    "emailLabel": "E-mail",
+    "locationLabel": "Lieu",
+    "addressLabel": "Adresse de l’association",
     "detailsToBeConfirmed": "Les coordonnées de l'association seront publiées ici prochainement.",
-    "formTitle": "Nous écrire"
+    "mapTitle": "Elephant Peace Sanctuary sur Google Maps",
+    "showMap": "Afficher la carte Google",
+    "hideMap": "Masquer la carte Google",
+    "directions": "Ouvrir dans Google Maps"
   },
   "EnquiryForm": {
     "name": "Votre nom",
@@ -398,16 +543,19 @@
     },
     "otherWays": {
       "title": "Autres façons de donner",
-      "intro": "Scannez un code pour donner avec PayPal ou TWINT, ou faites un virement bancaire directement à l’Association Moey.",
+      "intro": "Choisissez PayPal ou TWINT pour afficher le code de don, ou faites un virement bancaire directement à l’Association Moey.",
       "jumpLink": "PayPal, TWINT et virement bancaire",
       "paypalBadge": "Scanner ou donner en ligne",
       "paypalScan": "Scannez le code avec votre appareil photo ou l’application PayPal pour donner à l’Association Moey.",
       "paypalAlt": "Code QR de don PayPal pour l’Association Moey",
+      "paypalButton": "PayPal",
       "paypalLink": "Ouvrir PayPal",
       "twintBadge": "Suisse uniquement",
       "twintScan": "Ouvrez l’application TWINT et scannez le code pour donner à l’Association Moey.",
       "twintAlt": "Code QR de don TWINT pour l’Association Moey",
+      "twintButton": "TWINT",
       "twintNote": "À scanner dans l’application TWINT",
+      "closeQr": "Fermer",
       "bankTitle": "Virement bancaire",
       "bankIntro": "Utilisez le même bénéficiaire et le même IBAN pour un don depuis la Suisse ou depuis l’étranger.",
       "accountHolder": "Nom du bénéficiaire",

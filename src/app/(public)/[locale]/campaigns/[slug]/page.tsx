@@ -8,6 +8,8 @@ import { getCampaign, getCampaigns } from "@/lib/data/cached";
 import type { CampaignView } from "@/lib/data/types";
 import { Section } from "@/components/ui/section";
 import { ProgressBar } from "@/components/ui/progress-bar";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbList } from "@/lib/seo/json-ld";
 
 export async function generateStaticParams() {
   const campaigns = await getCampaigns();
@@ -35,6 +37,7 @@ export async function generateMetadata({
   return pageMetadata(locale, `/campaigns/${slug}`, {
     title,
     description: campaign.body[locale as "fr" | "en"].slice(0, 160),
+    image: campaign.coverImage || "/logo.png",
   });
 }
 
@@ -57,6 +60,14 @@ function CampaignDetail({ campaign }: { campaign: CampaignView }) {
   const deadline = campaign.deadline ? new Date(campaign.deadline) : null;
 
   return (
+    <>
+      <JsonLd
+        data={breadcrumbList(locale, [
+          { name: "Home", path: "" },
+          { name: "Campaigns", path: "/campaigns" },
+          { name: campaign.title[locale], path: `/campaigns/${campaign.slug}` },
+        ])}
+      />
     <Section labelledBy="campaign-title">
       <div className="w-full max-w-5xl">
         <div>
@@ -130,5 +141,6 @@ function CampaignDetail({ campaign }: { campaign: CampaignView }) {
         </div>
       </div>
     </Section>
+    </>
   );
 }

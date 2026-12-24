@@ -1,10 +1,8 @@
-import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
+import { QrPaymentCards } from "@/components/donations/qr-payment-cards";
 import { CopyIbanButton } from "@/components/forms/copy-iban-button";
 import type { BankDetailsView } from "@/lib/data/types";
-
-const paypalUrl = "https://www.paypal.com/qrcodes/managed/73b767a6-acfd-463d-9ef3-2c22bded8a71?utm_source=hawk_quick_link";
 
 export function PaymentOptions({ bank, pledgeForm }: {
   bank: BankDetailsView;
@@ -16,32 +14,7 @@ export function PaymentOptions({ bank, pledgeForm }: {
 
   return (
     <div className="grid gap-4 sm:gap-5">
-      <div className="grid auto-rows-fr gap-4 sm:grid-cols-2 sm:gap-5">
-        <QrCard
-          id="paypal-qr-title"
-          title="PayPal"
-          description={t("paypalScan")}
-          image="/donate-paypal.png"
-          size={225}
-          alt={t("paypalAlt")}
-          badge={t("paypalBadge")}
-        >
-          <a href={paypalUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-forest-700 px-5 text-sm font-semibold text-forest-700 transition-colors hover:bg-forest-50">
-            {t("paypalLink")} <span aria-hidden="true">↗</span>
-          </a>
-        </QrCard>
-        <QrCard
-          id="twint-qr-title"
-          title="TWINT"
-          description={t("twintScan")}
-          image="/donate-twint.png"
-          size={345}
-          alt={t("twintAlt")}
-          badge={t("twintBadge")}
-        >
-          <p className="flex min-h-11 items-center justify-center text-sm text-ink-700">{t("twintNote")}</p>
-        </QrCard>
-      </div>
+      <QrPaymentCards />
 
       <section aria-labelledby="bank-transfer-title" className="min-w-0 rounded-2xl border border-sand-200 bg-white p-5 sm:p-7 lg:p-8">
         <header className="mx-auto max-w-xl text-center">
@@ -103,29 +76,6 @@ export function PaymentOptions({ bank, pledgeForm }: {
         )}
       </section>
     </div>
-  );
-}
-
-function QrCard({ id, title, badge, description, image, size, alt, children }: {
-  id: string;
-  title: string;
-  badge: string;
-  description: string;
-  image: string;
-  size: number;
-  alt: string;
-  children: ReactNode;
-}) {
-  return (
-    <section aria-labelledby={id} className="flex min-w-0 flex-col items-center rounded-2xl border border-sand-200 bg-white p-5 text-center sm:p-7">
-      <p className="rounded-full bg-forest-50 px-3 py-1 text-xs font-semibold tracking-wide text-forest-700">{badge}</p>
-      <h3 id={id} className="mt-3 font-serif text-2xl text-forest-900 sm:text-3xl">{title}</h3>
-      <p className="mt-2 max-w-xs text-sm text-pretty leading-relaxed text-ink-700">{description}</p>
-      <div className="mt-4 grid w-full flex-1 place-items-center pb-4">
-        <Image src={image} alt={alt} width={size} height={size} unoptimized className="h-auto w-48 max-w-full rounded-xl border border-sand-200" />
-      </div>
-      {children}
-    </section>
   );
 }
 

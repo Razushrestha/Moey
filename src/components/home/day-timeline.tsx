@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { isBlankCopy, shownCopy } from "@/lib/content/copy";
 import { HomeSection, HomeSectionHeading } from "./home-section";
 
 /**
@@ -77,14 +78,16 @@ export function DayTimeline() {
             <p className="mt-2 mb-2 max-w-sm text-pretty leading-relaxed text-ink-700 lg:text-sm">
               {t(`moments.${moment.key}.text`)}
             </p>
-            <p className="mt-auto">
-              <Link
-                href={moment.href}
-                className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-donate-700 underline-offset-4 hover:underline"
-              >
-                {t(`moments.${moment.key}.cta`)} <span aria-hidden="true">→</span>
-              </Link>
-            </p>
+            {!isBlankCopy(t(`moments.${moment.key}.cta`)) && (
+              <p className="mt-auto">
+                <Link
+                  href={moment.href}
+                  className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-donate-700 underline-offset-4 hover:underline"
+                >
+                  {shownCopy(t(`moments.${moment.key}.cta`))} <span aria-hidden="true">→</span>
+                </Link>
+              </p>
+            )}
           </li>
         ))}
       </ol>

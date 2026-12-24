@@ -160,7 +160,7 @@ function ThankYouView({
             {t("backHome")}
           </Link>
           <Link
-            href="/elephants"
+            href="/#elephants-title"
             className="font-semibold text-forest-700 underline-offset-4 hover:underline"
           >
             {t("seeElephants")}

@@ -193,8 +193,12 @@ test("gallery displays the saved Facebook photo and its source link", async ({ p
   await expect(photo).toHaveAttribute("src", /facebook-association-moey\.jpg/);
   await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth))
     .toBeGreaterThan(0);
-  await expect(credit.getByRole("link", { name: "Visit Association Moey on Facebook" }))
-    .toHaveAttribute("href", "https://www.facebook.com/asso.moey");
+  await expect(credit.getByRole("link", { name: "Facebook" }))
+    .toHaveAttribute("href", "https://www.facebook.com/asso.moey/");
+  await expect(credit.getByRole("link", { name: "Instagram" }))
+    .toHaveAttribute("href", "https://www.instagram.com/associationmoey/");
+  await expect(credit.getByRole("link", { name: "YouTube" }))
+    .toHaveAttribute("href", "https://www.youtube.com/@AssociationMoeyLenaQuenard");
 });
 
 test.describe("about and impact pages", () => {
@@ -231,9 +235,8 @@ test.describe("about and impact pages", () => {
       .poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth))
       .toBeGreaterThan(0);
     await expect(
-      page.getByRole("region", { name: "Governance and transparency" })
-        .getByRole("link", { name: "Contact us" }),
-    ).toHaveAttribute("href", "/en/contact");
+      page.getByRole("heading", { name: "Governance and transparency" }),
+    ).toHaveCount(0);
     const founder = page.locator("details").filter({ has: page.locator("summary").filter({ hasText: "Our Founder" }) });
     await page.getByRole("dialog").getByRole("button", { name: "Decline" }).click();
     await founder.locator("summary").click();
@@ -243,7 +246,7 @@ test.describe("about and impact pages", () => {
     );
     expect(hasHorizontalOverflow).toBe(false);
     await page.getByRole("link", { name: "Meet Lucky and Begam" }).click();
-    await expect(page).toHaveURL(/\/en\/elephants$/, { timeout: 15_000 });
+    await expect(page).toHaveURL(/\/en\/?#elephants-title$/, { timeout: 15_000 });
   });
 
   test("about page hero lets visitors stop photo motion", async ({ page, isMobile }) => {
@@ -284,17 +287,10 @@ test.describe("about and impact pages", () => {
 });
 
 test.describe("visit, volunteer and contact pages", () => {
-  test("visit page renders with an enquiry form", async ({ page }) => {
+  test("visit page is hidden and sends visitors to contact", async ({ page }) => {
     await page.goto("/en/visit");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      "Visit our sanctuary",
-    );
-    await expect(
-      page.getByRole("heading", { name: "Plan your visit" }),
-    ).toBeVisible();
-    await expect(page.getByLabel("Your name")).toBeVisible();
-    await expect(page.getByLabel("Your message")).toBeVisible();
-    await expect(page.getByRole("link", { name: "Get directions" })).toHaveAttribute("href", /maps\.app\.goo\.gl/);
+    await expect(page).toHaveURL(/\/en\/contact$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Contact");
   });
 
   test("volunteer page renders with an enquiry form", async ({ page, request }) => {
@@ -305,6 +301,10 @@ test.describe("visit, volunteer and contact pages", () => {
     await expect(
       page.getByRole("heading", { name: "Offer your help" }),
     ).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Benefits of volunteering" })).toBeVisible();
+    await expect(page.getByText(/programme fees, will directly support the sanctuary/)).toBeVisible();
+    await expect(page.getByText("Minimum stay: 1 week.")).toBeVisible();
+    await expect(page.getByText(/300 USD per week or 1,200 USD per month/)).toBeVisible();
     const guide = page.getByRole("link", { name: "Volunteer programme (PDF)" });
     await expect(guide).toHaveAttribute("href", /^\/wordpress\/.+\.pdf$/);
     const response = await request.head((await guide.getAttribute("href"))!);
