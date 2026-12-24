@@ -120,15 +120,14 @@ export default function AboutPage() {
             </div>
           </div>
           <figure className="relative min-w-0 overflow-hidden rounded-2xl bg-sand-100 shadow-[0_18px_40px_-24px_rgba(26,58,58,0.45)]">
-            <div className="relative aspect-[8/5]">
-              <Image
-                src="/Asian Elephant in a Lush Forest.png"
-                alt={t("moeyPhotoAlt")}
-                fill
-                sizes="(min-width: 76rem) 36rem, (min-width: 64rem) 48vw, 100vw"
-                className="object-cover object-center"
-              />
-            </div>
+            <Image
+              src="/moey-july-2012.jpg"
+              alt={t("moeyPhotoAlt")}
+              width={1024}
+              height={628}
+              sizes="(min-width: 76rem) 36rem, (min-width: 64rem) 48vw, 100vw"
+              className="h-auto w-full"
+            />
           </figure>
         </div>
         <div className="mx-auto mt-10 grid max-w-5xl border-y border-sand-200 md:grid-cols-2 md:grid-rows-[auto_1fr]">
@@ -222,7 +221,7 @@ export default function AboutPage() {
               {t("blocks.sanctuary.text")}
             </p>
             <Link
-              href="/#elephants-title"
+              href="/contact"
               className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-forest-900 transition-colors hover:bg-sand-100 focus-visible:outline-white"
             >
               {t("sanctuaryCta")}

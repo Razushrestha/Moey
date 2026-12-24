@@ -70,6 +70,7 @@ function VolunteerView({ whatsapp }: { whatsapp: string }) {
             title={t("videoTitle")}
             playLabel={t("videoPlay")}
             placeholderLabel={t("videoPlaceholder")}
+            thumbnailSrc="/volunteer-video.jpg"
           />
         </div>
       </section>
@@ -137,7 +138,6 @@ function VolunteerView({ whatsapp }: { whatsapp: string }) {
                   <div className="relative aspect-[4/3]">
                     <Image src={src} alt={photoCaptions[index] ?? ""} fill sizes="(min-width: 40rem) 20rem, 100vw" className="object-cover" />
                   </div>
-                  <figcaption className="px-3 py-3 text-center text-sm text-ink-700">{photoCaptions[index]}</figcaption>
                 </figure>
               </li>
             ))}

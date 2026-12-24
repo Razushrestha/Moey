@@ -246,7 +246,7 @@ test.describe("about and impact pages", () => {
     );
     expect(hasHorizontalOverflow).toBe(false);
     await page.getByRole("link", { name: "Meet Lucky and Begam" }).click();
-    await expect(page).toHaveURL(/\/en\/?#elephants-title$/, { timeout: 15_000 });
+    await expect(page).toHaveURL(/\/en\/contact\/?$/, { timeout: 15_000 });
   });
 
   test("about page hero lets visitors stop photo motion", async ({ page, isMobile }) => {

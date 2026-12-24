@@ -138,8 +138,8 @@
         },
         "night": {
           "label": "Night",
-          "title": "Begam's night shelter",
-          "text": "Begam needs a sheltered place to rest at night. We’re raising funds to build one.",
+          "title": "Night Shelters",
+          "text": "Begam needs a sheltered place to rest at night. We’re raising funds to build one. Lucky Kali and Begam Kali walk back to their own shelter. A soft bed of sand and fresh food are waiting for them so they can rest until morning.",
           "cta": "."
         }
       }
@@ -348,7 +348,7 @@
       "2024": "Sauraha sanctuary opens",
       "label": "Milestones in our history"
     },
-    "moeyPhotoAlt": "A young Asian elephant standing in a lush green forest",
+    "moeyPhotoAlt": "Moey standing in the forest after her rescue in July 2012",
     "sanctuaryPhotoAlt": "An elephant standing in a river beside dense forest",
     "sanctuaryCta": "Meet Lucky and Begam",
     "blocks": {
